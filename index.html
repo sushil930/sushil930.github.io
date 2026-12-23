@@ -484,9 +484,9 @@
       top: -28px;
       left: var(--tab-left);
       height: 36px;
-      min-width: clamp(92px, 15.5%, 144px);
-      max-width: 24%;
-      padding: 0 14px;
+      min-width: clamp(72px, 12.2%, 124px);
+      max-width: 15.5%;
+      padding: 0 10px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -579,9 +579,9 @@
       top: -28px;
       left: var(--tab-left);
       height: 29px;
-      min-width: clamp(92px, 15.5%, 144px);
-      max-width: 24%;
-      padding: 0 12px;
+      min-width: clamp(72px, 12.2%, 124px);
+      max-width: 15.5%;
+      padding: 0 9px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -1344,7 +1344,7 @@
 
       <div class="work-toolbar">
         <div class="filter-pills" role="group" aria-label="Filter projects by domain">
-          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (04)</button>
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (07)</button>
           <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
           <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">AI / Vision</button>
           <button type="button" class="filter-pill" data-filter="systems" aria-pressed="false">Systems &amp; 3D</button>
@@ -1797,19 +1797,31 @@
           </a>
 
           <div class="modal-actions">
-            <span class="modal-index-pos tabular-nums" id="modal-index-pos">File 01 / 04</span>
-            <a
-              href="https://github.com/sushil930"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md"
-              id="modal-repo-link"
-            >
-              <span>View Source on GitHub</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+            <span class="modal-index-pos tabular-nums" id="modal-index-pos">File 01 / 07</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden btn-secondary items-center gap-1.5 px-4 py-2.5 text-sm font-medium rounded-md"
+                id="modal-live-link"
+              >
+                <span>Live Demo</span>
+                <span aria-hidden="true" class="font-mono text-xs">↗</span>
+              </a>
+              <a
+                href="https://github.com/sushil930"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md"
+                id="modal-repo-link"
+              >
+                <span>View Source on GitHub</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -1851,54 +1863,32 @@
 
       const PROJECTS = [
         {
-          id: 'susi',
+          id: 'ai-career-forge',
           number: '01',
-          title: 'susi',
-          subtitle: 'Native Linux Desktop Media Player',
-          category: 'systems',
-          year: '2026',
-          role: 'Creator & Systems Engineer',
-          stack: ['Rust', 'GTK4', 'gtk4-rs', 'GNOME HIG', 'CSSProvider'],
-          repoUrl: 'https://github.com/sushil930/susi',
-          image: 'assets/plate-susi.webp',
-          imageAlt: 'susi native GTK4 desktop media player frame with floating dark translucent control dock',
-          multiplyOnPaper: true,
-          summary:
-            'A fast, minimalist open-source video player built natively for Fedora Linux in Rust and GTK4. Designed around a floating translucent GNOME-style control dock with zero visual bloat.',
-          architecture:
-            'Built on GtkPicture and MediaFile with custom CssProvider styling. Supports direct CLI file arguments, drag-and-drop playback, automatic folder playlist scanning, Picture-in-Picture mode, and instant PNG frame capture.',
-          highlights: [
-            'Custom floating translucent control dock with symbolic icons and keyboard-first seek (±10s), loop, and mute controls.',
-            'Native Picture-in-Picture (PiP) mode and instant screenshot export directly to ~/Pictures/Screenshots/.',
-            'Designed complete monochrome squircle identity and Freedesktop hicolor icon package.'
-          ]
-        },
-        {
-          id: 'plantscope',
-          number: '02',
-          title: 'PlantScope',
-          subtitle: 'Botanical Species Identification & Taxonomy Platform',
+          title: 'AI Career Forge',
+          subtitle: 'AI Resume Optimizer, Builder & Job Matching Platform',
           category: 'fullstack',
-          year: '2026',
+          year: '2025',
           role: 'Full-Stack & AI Engineer',
-          stack: ['React 19', 'TypeScript', 'Vite', 'Express', 'FastAPI'],
-          repoUrl: 'https://github.com/sushil930/PlantScope',
-          image: 'assets/plate-plantscope.webp',
-          imageAlt: 'Pressed botanical fern specimen on archival cotton paper with drafting calibration ticks',
+          stack: ['React', 'TypeScript', 'Express.js', 'Firebase', 'Gemini AI'],
+          repoUrl: 'https://github.com/sushil930/AI-Career-Forge',
+          liveUrl: 'https://ai-career-forge.vercel.app',
+          image: 'assets/plate-ai-career-forge.svg',
+          imageAlt: 'AI Career Forge resume parsing, Gemini match score gauge, and cover letter pipeline diagram',
           multiplyOnPaper: true,
           summary:
-            'A full-stack botanical identification and taxonomy verification web application pairing a React 19 + TypeScript client with Express and Python FastAPI microservices.',
+            'A full-stack career toolkit that parses PDF/DOCX resumes, runs AI-powered feedback and scoring with Google Generative AI, builds polished resumes, matches candidates against job descriptions, and generates tailored cover letters.',
           architecture:
-            'Combines Pl@ntNet visual classification with GBIF Taxon API verification to cross-validate scientific nomenclature, rank confidence scores, and run beta plant disease screening.',
+            'React + Vite + TypeScript client using shadcn/ui, Tailwind CSS, and TanStack Query connected to a TypeScript Express API. Firebase Auth ID tokens secure protected routes, Multer/Mammoth/pdf-parse handle document ingestion, and Firestore stores user resumes and match outputs.',
           highlights: [
-            'Dual-backend architecture decoupling Node/Express application routes from Python FastAPI inference services.',
-            'Automated taxonomic verification against GBIF backbone records to eliminate ambiguous common-name matches.',
-            'Clean responsive upload workflow with structured botanical metadata and disease screening readouts.'
+            'End-to-end resume upload, PDF/DOCX parsing, AI analysis & scoring, and job-description matching workflows.',
+            'Built-in AI resume builder with downloadable outputs, cover letter generator, and curated resume tips.',
+            'Authenticated user dashboard with Firebase Admin token verification and Firestore persistence.'
           ]
         },
         {
           id: 'vision-attend',
-          number: '03',
+          number: '02',
           title: 'VisionAttend',
           subtitle: 'Automated Facial Recognition Attendance System',
           category: 'ai',
@@ -1920,26 +1910,121 @@
           ]
         },
         {
-          id: 'smartpark-cv',
-          number: '04',
-          title: 'SmartPark CV',
-          subtitle: 'Parking Slot Occupancy Detection Pipeline',
+          id: 'neural-net-sim',
+          number: '03',
+          title: 'Neural Network Simulator',
+          subtitle: 'Interactive Backpropagation & Training Visualizer',
           category: 'ai',
           year: '2026',
-          role: 'Computer Vision Engineer',
-          stack: ['TensorFlow', 'MobileNetV2', 'OpenCV', 'scikit-learn', 'Gradio'],
-          repoUrl: 'https://github.com/sushil930',
-          image: 'assets/plate-smartpark-cv.webp',
-          imageAlt: 'Overhead aerial parking grid with occupied bays framed in vermilion and empty stalls outlined in dashed ivory',
-          multiplyOnPaper: false,
+          role: 'Creator & Frontend Engineer',
+          stack: ['React', 'TypeScript', 'Vite', 'Tailwind v4', 'SVG Animation'],
+          repoUrl: 'https://github.com/sushil930/Neural-Network-simulators',
+          liveUrl: 'https://neural-network-simulators.vercel.app',
+          image: 'assets/plate-neural-net.svg',
+          imageAlt: 'Interactive neural network topology diagram highlighting forward and backward propagation paths',
+          multiplyOnPaper: true,
           summary:
-            'Automated parking occupancy detection benchmarking an OpenCV + SVM classical baseline against a fine-tuned MobileNetV2 classifier on the COCO-format PKLot dataset.',
+            'An interactive feedforward neural network simulator built with React, Vite, TypeScript, Tailwind CSS v4, and animated SVG edges. Configure hidden layers, tune weights inline, and step through every training phase with live activations and gradients.',
           architecture:
-            'Trained on Kaggle GPU accelerators and verified on unseen 60-slot overhead frames, with a live Gradio interface overlaying per-slot occupancy coordinates and real-time vacancy counts.',
+            'Central useNeuralNetwork hook owns the simulation state machine, forward/error/backward/update phase scheduler, auto-play epochs, and buffered 500-entry training log. Pure math helpers implement sigmoid activations, derivatives, and MSE loss.',
           highlights: [
-            'Benchmarked classical HOG/OpenCV + SVM pipeline directly against fine-tuned MobileNetV2.',
-            'Verified across unseen 60-slot test frames with live coordinate polygon overlays.',
-            'Lightweight inference footprint suitable for edge camera feeds and cloud Gradio demos.'
+            'Draggable, zoomable SVG network canvas supporting 1–4 hidden layers (1–5 neurons each) with animated forward, backward, and update pulses.',
+            'Click any neuron to inspect net input, activation, gradient, and bias, or click any edge to edit its weight inline via popover.',
+            'Includes phase-filterable "Log & Formulas" education view, guided onboarding tutorial tour, and auto-play/step playback controls.'
+          ]
+        },
+        {
+          id: 'susi',
+          number: '04',
+          title: 'susi',
+          subtitle: 'Native Linux Desktop Media Player',
+          category: 'systems',
+          year: '2026',
+          role: 'Creator & Systems Engineer',
+          stack: ['Rust', 'GTK4', 'libmpv', 'OpenGL / GLArea', 'Linux Packaging'],
+          repoUrl: 'https://github.com/sushil930/susi',
+          image: 'assets/plate-susi.webp',
+          imageAlt: 'susi native GTK4 desktop media player frame with floating dark translucent control dock',
+          multiplyOnPaper: true,
+          summary:
+            'Lightweight, dark-themed GTK4 desktop video player for Linux powered by libmpv and OpenGL (GLArea). Ships prebuilt .deb, .rpm, .pkg.tar.zst, and universal tarball packages in GitHub Releases (v1.0.0).',
+          architecture:
+            'Hardware-accelerated decoding via libmpv (hwdec=auto-safe) rendered into a GTK4 GLArea, supporting both libmpv.so.2 and libmpv.so.1 across modern and LTS Linux distributions (GTK >= 4.6).',
+          highlights: [
+            'Embedded audio/subtitle switching, automatic folder subtitle discovery (.srt, .ass, .ssa, .vtt, .sub), and drag-and-drop playlists.',
+            'Gesture controls with auto-hiding dock/cursor after 2.5s idle, draggable borderless PiP, and PNG frame export to ~/Pictures/Screenshots.',
+            'Variable playback speed (0.25x–2.0x), cross-session resume memory, and native Debian/Fedora/Arch/universal installers.'
+          ]
+        },
+        {
+          id: 'docuguard-ai',
+          number: '05',
+          title: 'DocuGuard AI',
+          subtitle: 'Browser-Local Document Risk Classifier & Triage App',
+          category: 'ai',
+          year: '2026',
+          role: 'Full-Stack & AI Engineer',
+          stack: ['React', 'TypeScript', 'Django REST', 'scikit-learn', 'Gemini / Groq'],
+          repoUrl: 'https://github.com/sushil930/AI_Document_Risk_Classifier',
+          liveUrl: 'https://ai-document-risk-classifier.vercel.app',
+          image: 'assets/plate-docuguard.svg',
+          imageAlt: 'DocuGuard AI document triage flow from PDF/DOCX extraction to TF-IDF risk priority and IndexedDB storage',
+          multiplyOnPaper: true,
+          summary:
+            'A browser-local document triage and review application accepting PDF, DOCX, and TXT uploads. Extracts text and runs a local scikit-learn TF-IDF classifier via Django, then stores file copies, reports, and review decisions exclusively in browser IndexedDB.',
+          architecture:
+            'React + TypeScript + TanStack Query frontend paired with a transient Django REST API (PyMuPDF & python-docx extraction) that processes uploads in memory without persisting server-side document history. Optional structured LLM review and Ask AI Q&A use Google Gemini with Groq Cloud fallback.',
+          highlights: [
+            'Classifies documents into Low, Medium, or High review priority with class scores, influential terms, and similar-example explanations.',
+            'Includes manual-review queue, Markdown-enabled Ask AI chat, evaluation-report dashboard, and JSON/PDF report export.',
+            'Zero server-side document history for new uploads; provider API keys stay strictly server-side.'
+          ]
+        },
+        {
+          id: 'resoursehub',
+          number: '06',
+          title: 'GGV PYQ Hub',
+          subtitle: 'University Question Papers Portal & AI Digitization Engine',
+          category: 'fullstack',
+          year: '2026',
+          role: 'Full-Stack & AI Engineer',
+          stack: ['Next.js 16', 'React 19', 'TypeScript', 'Firebase', 'Gemini Vision'],
+          repoUrl: 'https://github.com/sushil930/resoursehub',
+          liveUrl: 'https://resoursehub.vercel.app',
+          image: 'assets/plate-resoursehub.svg',
+          imageAlt: 'GGV PYQ Hub catalog interface with KaTeX math rendering, Gemini Vision extraction, and PDF export',
+          multiplyOnPaper: true,
+          summary:
+            'Previous Year Question Papers portal for Guru Ghasidas Vishwavidyalaya (GGV) enabling students to browse, search, filter, bookmark, and export End Semester and Class Test papers with verbatim LaTeX math and Mermaid diagrams.',
+          architecture:
+            'Built with Next.js 16 (App Router), React 19, TypeScript, Astryx, and Firebase Firestore/Auth. Features an admin multi-page uploader backed by a hardened chunked /api/extract-paper pipeline supporting OpenAI-compatible Vision, Gemini 3 Flash, and Groq Vision with rate limiting.',
+          highlights: [
+            'Full-width multi-facet catalog with KaTeX math, GFM Markdown, Mermaid diagrams, and one-click PDF/print export via html2pdf.js.',
+            'Resilient multipart chunking (< 4 MiB, resumable retries) and strict Firebase Admin ID token verification on extraction routes.',
+            'Public student bookmarks, community contributions showcase, missing paper request workflow, and adaptive paper light/dark themes.'
+          ]
+        },
+        {
+          id: 'habit-flow',
+          number: '07',
+          title: 'Habit Flow',
+          subtitle: 'Offline-First Desktop Habit Tracker in Rust & Iced',
+          category: 'systems',
+          year: '2026',
+          role: 'Creator & Systems Engineer',
+          stack: ['Rust', 'Iced v0.13', 'SQLite', 'rusqlite', 'Lucide Icons'],
+          repoUrl: 'https://github.com/sushil930/HabitFlow-RustProject',
+          image: 'assets/plate-habitflow.svg',
+          imageAlt: 'Habit Flow Rust desktop UI showing Today checklist, 7-day completion matrix, and offline SQLite storage',
+          multiplyOnPaper: true,
+          summary:
+            'A calm, distraction-free, 100% offline desktop habit tracker built in Rust with the Iced GUI framework and embedded SQLite storage—no accounts, no cloud sync, and no tracking.',
+          architecture:
+            'Modular Rust workspace separating SQLite persistence (rusqlite), Iced state/views (Today, Weekly Grid, Stats, Archived, Settings), Lucide icon integration, and portable JSON backup/restore.',
+          highlights: [
+            'Today checklist, Weekly completion grid, and Statistics dashboard tracking current/longest streaks and 30-day completion rates.',
+            '11 habit categories with custom Lucide icons, habit archiving without history loss, and full JSON export/import.',
+            'Size-optimized release profile (LTO, symbol stripping, opt-level = "s") with zero console window flicker on Windows.'
           ]
         }
       ];
@@ -2171,11 +2256,25 @@
             { top: 10, rot: -1.8, x: -10, tab: 20 },
             { top: 19, rot: 1.8, x: 10, tab: 54 }
           ],
+          3: [
+            { top: 7, rot: -2.2, x: -11, tab: 14 },
+            { top: 15, rot: 0, x: 0, tab: 42 },
+            { top: 23, rot: 2.2, x: 11, tab: 68 }
+          ],
           4: [
             { top: 4.5, rot: -2.6, x: -12, tab: 6 },
             { top: 11.5, rot: -0.9, x: -4, tab: 29 },
             { top: 18.5, rot: 0.9, x: 4, tab: 52 },
             { top: 25.5, rot: 2.6, x: 12, tab: 73 }
+          ],
+          7: [
+            { top: 1.5, rot: -3.0, x: -15, tab: 2 },
+            { top: 5.5, rot: -2.0, x: -10, tab: 15.5 },
+            { top: 9.5, rot: -1.0, x: -5, tab: 29 },
+            { top: 13.5, rot: 0.0, x: 0, tab: 42.5 },
+            { top: 17.5, rot: 1.0, x: 5, tab: 56 },
+            { top: 21.5, rot: 2.0, x: 10, tab: 69.5 },
+            { top: 25.5, rot: 3.0, x: 15, tab: 83 }
           ]
         };
 
@@ -2238,6 +2337,7 @@
       const modalStackPills = document.getElementById('modal-stack-pills');
       const modalIndexPos = document.getElementById('modal-index-pos');
       const modalRepoLink = document.getElementById('modal-repo-link');
+      const modalLiveLink = document.getElementById('modal-live-link');
       const modalTitle = document.getElementById('modal-title');
       const modalSubtitle = document.getElementById('modal-subtitle');
       const modalSummary = document.getElementById('modal-summary');
@@ -2325,6 +2425,16 @@
         modalStackPills.innerHTML = p.stack.map((s) => `<span class="modal-stack-pill">${s}</span>`).join('');
         modalIndexPos.textContent = `File ${reindexed} / ${total}`;
         modalRepoLink.href = p.repoUrl;
+        if (modalLiveLink) {
+          if (p.liveUrl) {
+            modalLiveLink.href = p.liveUrl;
+            modalLiveLink.classList.remove('hidden');
+            modalLiveLink.classList.add('inline-flex');
+          } else {
+            modalLiveLink.classList.add('hidden');
+            modalLiveLink.classList.remove('inline-flex');
+          }
+        }
         renderModalCommit(p.repoUrl);
         modalTitle.textContent = p.title;
         modalSubtitle.textContent = p.subtitle;
