@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M-128K Reusable 3D Component — Minimal Demo</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: ui-monospace, monospace; background: #14120f; overflow: hidden; }
+  #stage { width: 100vw; height: 100vh; }
+  .hud {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+    background: rgba(244, 240, 230, 0.92); border: 1px solid rgba(34, 30, 23, 0.25);
+    border-radius: 10px; backdrop-filter: blur(8px); z-index: 10;
+  }
+  .hud button, .hud select {
+    padding: 6px 10px; border-radius: 6px; border: 1px solid #c7c0ad;
+    background: #f8f4eb; color: #221e17; font: 600 11px ui-monospace, monospace; cursor: pointer;
+  }
+  .hud button.on { background: #221e17; color: #f8f4eb; border-color: #221e17; }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <div class="hud">
+    <button data-view="threeq" class="on">¾</button>
+    <button data-view="front">FRONT</button>
+    <button data-view="left">LEFT</button>
+    <button data-view="right">RIGHT</button>
+    <button data-view="rear">REAR</button>
+    <button data-view="top">TOP</button>
+    <button id="wireBtn">WIREFRAME</button>
+    <button id="explodeBtn">EXPLODE</button>
+    <button id="gridBtn">GRID</button>
+    <select id="envSel">
+      <option value="studio">STUDIO</option>
+      <option value="noir">NOIR</option>
+      <option value="phosphor">PHOSPHOR</option>
+    </select>
+  </div>
+
+  <script type="module">
+    import { createVintageWorkstation } from './vintage-workstation-3d.js';
+
+    const rig = createVintageWorkstation(document.getElementById('stage'), {
+      view: 'threeq',
+      wireframe: false,
+      env: 'studio',
+      turntable: 0.5,
+      keyboardInput: true,
+    });
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        rig.setView(btn.dataset.view);
+      });
+    });
+
+    const wireBtn = document.getElementById('wireBtn');
+    wireBtn.addEventListener('click', () => {
+      const next = !rig.getState().wireframe;
+      rig.setWireframe(next);
+      wireBtn.classList.toggle('on', next);
+    });
+
+    const explodeBtn = document.getElementById('explodeBtn');
+    explodeBtn.addEventListener('click', () => {
+      const next = rig.getState().explode > 0 ? 0 : 1;
+      rig.setExplode(next);
+      explodeBtn.classList.toggle('on', next > 0);
+    });
+
+    const gridBtn = document.getElementById('gridBtn');
+    gridBtn.addEventListener('click', () => {
+      const next = !rig.getState().grid;
+      rig.setGrid(next);
+      gridBtn.classList.toggle('on', next);
+    });
+
+    document.getElementById('envSel').addEventListener('change', (e) => {
+      rig.setEnvironment(e.target.value);
+    });
+  </script>
+</body>
+</html>

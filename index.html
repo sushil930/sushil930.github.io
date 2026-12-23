@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Sushil Patel — Full-Stack &amp; AI Systems Engineer</title>
+  <meta name="description" content="Full-stack developer building fast web applications, applied computer vision pipelines, and native Linux tooling—with architectural clarity and measurable performance." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=2" />
+
+  <!-- Three.js Import Map for Hero 3D Workstation -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Iconify for official monochrome Simple Icons brand logos -->
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
+
+  <!-- Fonts: Instrument Sans (clean neo-grotesk) + IBM Plex Mono (retro technical metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp-theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #d4cdc2;
+      --bg-elevated: #ded8ce;
+      --bg-subtle: #c8c0b4;
+      --ink: #181613;
+      --ink-secondary: #3b3630;
+      --muted: #575148;
+      --line: rgba(24, 22, 19, 0.14);
+      --line-strong: rgba(24, 22, 19, 0.28);
+      --accent: #e8431d;
+      --accent-soft: rgba(232, 67, 29, 0.11);
+      --nav-bg: rgba(212, 205, 194, 0.88);
+      --shadow-card: 0 1px 2px rgba(24, 22, 19, 0.05);
+      --status-ok: #266b41;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141210;
+      --bg-elevated: #1b1815;
+      --bg-subtle: #221e1a;
+      --ink: #f1ebe0;
+      --ink-secondary: #c9c0b2;
+      --muted: #9a9184;
+      --line: rgba(241, 235, 224, 0.12);
+      --line-strong: rgba(241, 235, 224, 0.26);
+      --accent: #ff4d24;
+      --accent-soft: rgba(255, 77, 36, 0.14);
+      --nav-bg: rgba(20, 18, 16, 0.86);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --status-ok: #4ead73;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: clip;
+    }
+
+    /* Hairline technical helpers */
+    .rule-b { border-bottom: 1px solid var(--line); }
+    .rule-t { border-top: 1px solid var(--line); }
+    .rule-r { border-right: 1px solid var(--line); }
+    .rule-all { border: 1px solid var(--line); }
+    .surface { background-color: var(--bg-elevated); }
+    .surface-subtle { background-color: var(--bg-subtle); }
+    .ink { color: var(--ink); }
+    .ink-2 { color: var(--ink-secondary); }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+
+    /* Subtle L-brackets on hero technical frame */
+    .bracket-frame {
+      position: relative;
+      border: 1px solid var(--line);
+      background-color: var(--bg-elevated);
+    }
+    .bracket-frame::before,
+    .bracket-frame::after,
+    .bracket-frame > .bracket-bl,
+    .bracket-frame > .bracket-br {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+    .bracket-frame::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+    .bracket-frame::after {
+      top: -1px; right: -1px;
+      border-top: 2px solid var(--line-strong);
+      border-right: 2px solid var(--line-strong);
+    }
+    .bracket-frame > .bracket-bl {
+      bottom: -1px; left: -1px;
+      border-bottom: 2px solid var(--line-strong);
+      border-left: 2px solid var(--line-strong);
+    }
+    .bracket-frame > .bracket-br {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid var(--line-strong);
+      border-right: 2px solid var(--line-strong);
+    }
+
+    /* Sticky glass header tuned to beige paper */
+    .site-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Availability dot */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+    .pulse-dot {
+      animation: gentlePulse 2.4s ease-in-out infinite;
+      background-color: var(--status-ok);
+    }
+
+    /* Restrained focus style */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Project schematic cards */
+    .project-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+    }
+    .project-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+    .project-card:hover .project-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+    .project-arrow {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    /* Filter and scope buttons */
+    .pill-btn {
+      border: 1px solid var(--line);
+      background-color: transparent;
+      color: var(--ink-secondary);
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Primary & secondary buttons */
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Archive folder tab stamp */
+    .folder-stamp {
+      position: relative;
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-elevated);
+    }
+    .folder-stamp-tab {
+      position: absolute;
+      top: -9px;
+      left: 10px;
+      height: 9px;
+      padding: 0 8px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--line-strong);
+      border-bottom: none;
+      font-size: 9px;
+      line-height: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    /* Custom subtle form fields */
+    .field {
+      width: 100%;
+      background-color: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.9375rem;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .field::placeholder {
+      color: var(--muted);
+    }
+    .field:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--bg-elevated);
+    }
+
+    /* ========================================================================
+       01 / Selected Work — Realistic Interactive Manila Archival Folder
+       (Ported from Portfolio folder, mapped to current site tokens)
+       ======================================================================== */
+    :root {
+      --manila-crease-dark: rgba(108, 88, 46, 0.26);
+      --manila-crease-light: rgba(255, 250, 236, 0.50);
+      --sheet-ink: #141412;
+      --sheet-muted: #5A5952;
+      --stamp-ink: #B83314;
+      --accent-ink: #C63512;
+      --ease-folder: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    [data-theme="dark"] {
+      --accent-ink: #FF623D;
+    }
+
+    .work-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(32px, 4.5vw, 48px);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition:
+        border-color 0.16s var(--ease-folder),
+        background-color 0.16s var(--ease-folder),
+        color 0.16s var(--ease-folder),
+        transform 0.16s var(--ease-folder);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill:active {
+      transform: scale(0.98);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .work-hint {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .folder-stage-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: clamp(72px, 8vw, 128px);
+      padding-bottom: 24px;
+    }
+
+    .folder-stage {
+      position: relative;
+      width: 78%;
+      max-width: 980px;
+      aspect-ratio: 1 / 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      .folder-stage { width: 100%; }
+      .folder-stage-wrap { padding-top: 72px; }
+    }
+
+    .manila-back-plate {
+      position: absolute;
+      inset: 6% 0 0 0;
+      border-radius: 12px 12px 16px 16px;
+      background:
+        linear-gradient(155deg, rgba(214, 197, 156, 0.35) 0%, rgba(188, 168, 122, 0.42) 100%),
+        url('assets/manila-cover.webp') center / cover no-repeat;
+      border: 1px solid rgba(112, 92, 52, 0.40);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 236, 0.35),
+        0 24px 56px -18px rgba(17, 17, 16, 0.22),
+        0 8px 20px -10px rgba(17, 17, 16, 0.12);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .manila-back-plate {
+      box-shadow:
+        0 32px 68px -16px rgba(0, 0, 0, 0.65),
+        0 12px 24px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .manila-back-plate::before {
+      content: "";
+      position: absolute;
+      top: 12%;
+      bottom: 8%;
+      right: -8px;
+      width: 12px;
+      border-radius: 0 3px 3px 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(17, 17, 16, 0.06) 0 1px,
+          transparent 1px 12px
+        ),
+        linear-gradient(to right, #EAE7DC, #FAF9F4);
+      border: 1px solid rgba(17, 17, 16, 0.14);
+      border-left: none;
+      z-index: -1;
+    }
+
+    .manila-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      clip-path: inset(-280px -120px 1.5% -120px);
+    }
+
+    .project-sheet {
+      --sheet-top: 10%;
+      --sheet-z: 1;
+      --sheet-x: 0px;
+      --sheet-y: 0px;
+      --sheet-rot: 0deg;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --tab-left: 4%;
+      position: absolute;
+      left: 5.5%;
+      width: 89%;
+      aspect-ratio: 4 / 3;
+      top: var(--sheet-top);
+      z-index: var(--sheet-z);
+      pointer-events: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: opacity 0.28s var(--ease-folder);
+    }
+
+    .project-sheet.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .project-sheet.is-hidden .sheet-lift {
+      transform: perspective(1400px) translate3d(var(--sheet-x), 56px, 0) rotateZ(var(--sheet-rot)) scale(0.96);
+    }
+
+    .project-sheet.is-settling {
+      z-index: 7;
+    }
+
+    .project-sheet.is-hovered,
+    .project-sheet:focus-visible {
+      z-index: 9;
+    }
+
+    .project-sheet.is-pulling {
+      z-index: 9;
+    }
+
+    /* Stationary hit-test mirror of the resting tab so tilted tabs never yank out from under the cursor */
+    .sheet-tab-hit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transform-origin: center 80%;
+      transform: translate3d(var(--sheet-x), 0, 0) rotateZ(var(--sheet-rot));
+    }
+
+    .sheet-tab-hit__box {
+      position: absolute;
+      top: -28px;
+      left: var(--tab-left);
+      height: 36px;
+      min-width: clamp(92px, 15.5%, 144px);
+      max-width: 24%;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.68rem, 0.95vw, 0.75rem);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: auto;
+    }
+
+    .project-sheet.is-hidden .sheet-tab-hit__box,
+    .project-sheet.is-hidden .sheet-paper {
+      pointer-events: none;
+    }
+
+    /* Dedicated lift layer: smooth GPU pull-up transition isolated from pointermove tilt */
+    .sheet-lift {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transform-origin: center 80%;
+      transform:
+        translate3d(var(--sheet-x), var(--sheet-y), 0)
+        rotateZ(var(--sheet-rot));
+      transition: transform 0.48s var(--ease-folder);
+      will-change: transform;
+    }
+
+    .project-sheet.is-hovered .sheet-lift,
+    .project-sheet:focus-visible .sheet-lift {
+      transform:
+        translate3d(0px, -112px, 0)
+        rotateZ(0deg);
+    }
+
+    .project-sheet.is-pulling .sheet-lift {
+      transform:
+        translate3d(0px, -164px, 0)
+        rotateZ(0deg)
+        scale(1.018);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Inner paper card: visual styles + rAF-smoothed subtle 3D tilt (no CSS transform transition fighting pointermove) */
+    .sheet-paper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      pointer-events: auto;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(20, 20, 18, 0) 0 27px,
+          rgba(20, 20, 18, 0.032) 27px 28px
+        ),
+        linear-gradient(180deg, #FDFCF7 0%, #FAF7EE 58%, #F0ECE0 100%);
+      color: var(--sheet-ink);
+      border: 1px solid #D3CEBF;
+      border-radius: 6px 6px 4px 4px;
+      padding: clamp(16px, 2.2vw, 28px) clamp(16px, 2.5vw, 32px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 -2px 12px rgba(17, 17, 16, 0.08),
+        0 12px 28px -12px rgba(17, 17, 16, 0.18);
+      transform-origin: center 55%;
+      transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition:
+        box-shadow 0.38s var(--ease-folder),
+        border-color 0.22s var(--ease-folder);
+      will-change: transform;
+    }
+
+    .project-sheet.is-hovered .sheet-paper,
+    .project-sheet:focus-visible .sheet-paper {
+      border-color: rgba(20, 20, 18, 0.42);
+      box-shadow: 0 26px 52px -18px rgba(17, 17, 16, 0.28);
+    }
+
+    .project-sheet.is-pulling .sheet-paper {
+      border-color: rgba(20, 20, 18, 0.48);
+      box-shadow: 0 34px 64px -18px rgba(17, 17, 16, 0.32);
+    }
+
+    .sheet-tab {
+      position: absolute;
+      top: -28px;
+      left: var(--tab-left);
+      height: 29px;
+      min-width: clamp(92px, 15.5%, 144px);
+      max-width: 24%;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FAF7EE;
+      border: 1px solid #D3CEBF;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.68rem, 0.95vw, 0.75rem);
+      font-weight: 500;
+      color: var(--sheet-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: border-color 0.2s var(--ease-folder);
+    }
+
+    .sheet-tab__num { color: #C63512; font-weight: 500; }
+    .sheet-tab__name { overflow: hidden; text-overflow: ellipsis; }
+
+    .project-sheet.is-hovered .sheet-tab,
+    .project-sheet:focus-visible .sheet-tab {
+      border-color: rgba(20, 20, 18, 0.42);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(20, 20, 18, 0.10);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.68rem, 0.9vw, 0.75rem);
+      color: var(--sheet-muted);
+    }
+
+    .sheet-cat { color: #C63512; font-weight: 500; }
+
+    .sheet-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: clamp(8px, 1.2vw, 14px);
+    }
+
+    .sheet-title {
+      font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--sheet-ink);
+    }
+
+    .sheet-open-cue {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--sheet-muted);
+      flex-shrink: 0;
+      transition: color 0.16s var(--ease-folder);
+    }
+
+    .project-sheet.is-hovered .sheet-open-cue,
+    .project-sheet:focus-visible .sheet-open-cue {
+      color: #C63512;
+    }
+
+    .sheet-subtitle {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+      color: var(--sheet-muted);
+      line-height: 1.35;
+    }
+
+    .sheet-brief {
+      margin-top: 8px;
+      font-size: clamp(0.75rem, 1.05vw, 0.84rem);
+      line-height: 1.45;
+      color: rgba(20, 20, 18, 0.82);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sheet-plate {
+      display: block;
+      margin-top: clamp(10px, 1.3vw, 14px);
+      flex: 1;
+      min-height: 0;
+      border: 1px solid rgba(20, 20, 18, 0.14);
+      border-radius: 4px;
+      background: #F4F2EA;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sheet-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sheet-plate--multiply img { mix-blend-mode: multiply; }
+
+    .sheet-footer-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-stack {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-folio {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.6875rem;
+      color: var(--sheet-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-tag {
+      padding: 2px 8px;
+      border: 1px solid rgba(20, 20, 18, 0.14);
+      border-radius: var(--radius-sm);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.6875rem;
+      color: var(--sheet-ink);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .manila-front-cover {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 32%;
+      z-index: 10;
+      pointer-events: none;
+      transform-origin: bottom center;
+      transform: perspective(1400px) rotateX(0deg);
+      transition: transform 0.48s var(--ease-folder);
+      will-change: transform;
+      filter: drop-shadow(0 -6px 18px rgba(17, 17, 16, 0.10));
+    }
+
+    .folder-stage.is-folder-active .manila-front-cover {
+      transform: perspective(1400px) rotateX(-5.5deg);
+    }
+
+    .manila-cover-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .manila-spine-creases {
+      position: absolute;
+      top: 1.5%;
+      bottom: 2.2%;
+      left: 2.5%;
+      width: 12px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .manila-spine-creases::before,
+    .manila-spine-creases::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-left: 1px solid var(--manila-crease-dark);
+      border-right: 1px solid var(--manila-crease-light);
+    }
+
+    .manila-spine-creases::before { left: 0; }
+    .manila-spine-creases::after { left: 10px; }
+
+    .manila-paperclip {
+      position: absolute;
+      top: clamp(-24px, -2.5vw, -16px);
+      left: 10%;
+      width: clamp(24px, 3vw, 34px);
+      height: auto;
+      display: block;
+      transform: rotate(-4deg);
+      filter: drop-shadow(2px 4px 4px rgba(17, 17, 16, 0.28));
+      pointer-events: none;
+    }
+
+    .manila-binder-clip {
+      position: absolute;
+      right: clamp(-64px, -5.7vw, -43px);
+      top: 47%;
+      width: clamp(72px, 9.5vw, 106px);
+      height: auto;
+      display: block;
+      transform: translateY(-50%);
+      filter: drop-shadow(-3px 6px 8px rgba(17, 17, 16, 0.30));
+      pointer-events: none;
+    }
+
+    .manila-stamp {
+      position: absolute;
+      right: clamp(5%, 6.5%, 8%);
+      bottom: clamp(6%, 8%, 10%);
+      transform: rotate(-3.5deg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      color: var(--stamp-ink);
+      opacity: 0.88;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .manila-stamp__row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .manila-stamp__seal {
+      width: clamp(36px, 5vw, 48px);
+      height: clamp(36px, 5vw, 48px);
+      border: 1.75px solid var(--stamp-ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.72rem, 1.1vw, 0.88rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 0 0 2px rgba(184, 51, 20, 0.14);
+    }
+
+    .manila-stamp__box {
+      padding: 4px 10px;
+      border: 2px solid var(--stamp-ink);
+      border-radius: 2px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.68rem, 1.2vw, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .manila-stamp__meta {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: clamp(0.62rem, 0.95vw, 0.75rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(45, 36, 18, 0.82);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .manila-binder-clip { width: 68px; right: -22px; }
+      .sheet-tab { top: -24px; height: 25px; padding: 0 8px; min-width: 64px; font-size: 0.6875rem; }
+      .sheet-head, .sheet-brief, .sheet-footer-row { display: none; }
+      .sheet-paper { padding: 12px 16px; }
+      .project-sheet.is-hovered .sheet-lift,
+      .project-sheet:focus-visible .sheet-lift {
+        transform: translate3d(0px, -68px, 0) rotateZ(0deg);
+      }
+    }
+
+    /* Enlarged 4:3 Folder Dossier Modal */
+    dialog.folder-dialog {
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: 1040px;
+      width: min(92vw, 1040px);
+      overflow: visible;
+      color: var(--ink);
+    }
+
+    dialog.folder-dialog::backdrop {
+      background: rgba(11, 11, 10, 0.68);
+      animation: folder-fade-in 0.2s var(--ease-folder) forwards;
+    }
+
+    @keyframes folder-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .folder-modal-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-strong);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+      box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.36);
+      transform: translateY(12px);
+      opacity: 0;
+      animation: folder-modal-rise 0.3s var(--ease-folder) forwards;
+    }
+
+    @keyframes folder-modal-rise {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .folder-modal-tab {
+      position: absolute;
+      top: -36px;
+      left: -1px;
+      height: 36px;
+      padding: 0 20px 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-strong);
+      border-bottom: none;
+      border-radius: 8px 12px 0 0;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .folder-modal-tab__num { color: var(--accent-ink); font-weight: 500; }
+
+    .folder-modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px clamp(20px, 2.8vw, 32px);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .folder-modal-meta {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .folder-modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease-folder), background-color 0.16s var(--ease-folder);
+    }
+
+    .modal-ctrl-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-subtle);
+    }
+
+    .modal-ctrl-btn--close { font-weight: 500; }
+
+    .folder-modal-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      overflow: hidden;
+    }
+
+    .modal-visual-pane {
+      padding: clamp(20px, 2.6vw, 32px);
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-plate-frame {
+      flex: 1;
+      min-height: 220px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: #F4F2EA;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-stack-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-block-label {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .modal-stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-stack-pill {
+      padding: 4px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--ink);
+    }
+
+    .modal-content-pane {
+      padding: clamp(20px, 2.8vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .modal-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .modal-copy-block {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-copy-block p {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .modal-highlights {
+      margin-top: 8px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-highlights li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .modal-highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .modal-actions {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal-index-pos {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 880px), (max-height: 740px) {
+      .folder-modal-shell { aspect-ratio: auto; max-height: 88svh; }
+      .folder-modal-body { grid-template-columns: 1fr; overflow-y: auto; }
+      .modal-visual-pane { border-right: none; border-bottom: 1px solid var(--line); overflow-y: visible; }
+      .modal-content-pane { overflow-y: visible; }
+    }
+
+    /* ========================================================================
+       02 / The ToolKit — Modern Minimal Filterable Logo Grid
+       ======================================================================== */
+    .tk-tab {
+      position: relative;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      padding: 0.4rem 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+    .tk-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tk-tab:hover {
+      color: var(--ink);
+    }
+    .tk-tab[aria-pressed="true"] {
+      color: var(--ink);
+    }
+    .tk-tab[aria-pressed="true"]::after {
+      transform: scaleX(1);
+    }
+
+    .tk-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1.35rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: center;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tk-tile:hover {
+      background: var(--bg-elevated);
+      border-color: var(--line);
+      transform: translateY(-2px);
+    }
+    .tk-tile-icon {
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .tk-tile:hover .tk-tile-icon {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+    .tk-tile-name {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-secondary);
+      transition: color 0.2s ease;
+    }
+    .tk-tile:hover .tk-tile-name {
+      color: var(--ink);
+    }
+    .tk-tile.is-hidden {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tk-tile,
+      .tk-tile-icon {
+        transition: none;
+        transform: none !important;
+      }
+      .pulse-dot { animation: none; }
+      html { scroll-behavior: auto; }
+      .project-card, .project-arrow, .btn-primary, .btn-secondary { transition: none; }
+      .sheet-lift { transition-duration: 0.12s; }
+      .project-sheet.is-hovered .sheet-lift,
+      .project-sheet:focus-visible .sheet-lift {
+        transform: translate3d(0px, -36px, 0) rotateZ(0deg);
+      }
+      .project-sheet.is-pulling .sheet-lift {
+        transform: translate3d(0px, -48px, 0) rotateZ(0deg);
+      }
+      .folder-stage.is-folder-active .manila-front-cover {
+        transform: perspective(1400px) rotateX(-2deg);
+      }
+      .folder-modal-shell {
+        transform: none;
+        opacity: 1;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Sticky Navigation -->
+  <header class="site-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="224 225 1600 1600" width="28" height="28" class="w-7 h-7 shrink-0 block ink group-hover:text-[var(--accent)] transition-colors" fill="currentColor" aria-hidden="true">
+          <path d="M 1067.6 317.4 L 1544.8 589.3 Q 1585.0 612.2 1544.8 635.1 L 1066.9 907.5 Q 1023.3 932.3 979.7 907.5 L 501.8 635.1 Q 461.6 612.2 501.8 589.3 L 979.0 317.4 Q 1023.3 292.1 1067.6 317.4 Z"/>
+          <path d="M 440.1 683.5 L 961.2 980.6 Q 986.4 994.9 986.4 1023.9 L 986.4 1152.8 Q 986.4 1193.5 951.0 1173.4 L 619.4 984.3 Q 581.0 962.5 581.0 1003.8 L 581.0 1037.8 Q 581.0 1045.4 609.2 1061.5 L 941.2 1250.7 Q 986.4 1276.4 986.4 1328.4 L 986.4 1714.7 Q 986.4 1755.9 950.6 1735.5 L 436.5 1441.6 Q 396.5 1418.7 396.5 1372.6 L 396.5 1268.9 Q 396.5 1219.9 439.1 1244.2 L 773.4 1434.8 Q 803.5 1451.9 803.5 1411.4 L 803.5 1380.5 Q 803.5 1370.3 780.1 1357.0 L 444.9 1165.9 Q 396.5 1138.3 396.5 1082.6 L 396.5 708.8 Q 396.5 658.6 440.1 683.5 Z"/>
+          <path fill-rule="evenodd" d="M 1065.1 992.0 L 1572.4 703.0 Q 1650.4 658.5 1650.4 748.3 L 1650.4 1125.9 Q 1650.4 1202.9 1583.5 1241.1 L 1265.2 1422.6 Q 1243.0 1435.2 1243.0 1460.7 L 1243.0 1646.2 Q 1243.0 1652.0 1238.0 1654.9 L 1085.7 1741.1 Q 1060.1 1755.6 1060.1 1726.2 L 1060.1 1000.7 Q 1060.1 994.9 1065.1 992.0 Z M 1272.0 1055.5 L 1427.2 967.3 Q 1468.0 944.1 1468.0 991.1 L 1468.0 1091.1 Q 1468.0 1126.1 1437.7 1143.5 L 1280.3 1233.5 Q 1244.9 1253.7 1244.9 1213.0 L 1244.9 1102.1 Q 1244.9 1070.9 1272.0 1055.5 Z"/>
+        </svg>
+        <span class="font-semibold text-[22px] leading-none tracking-tight ink group-hover:text-[var(--accent)] transition-colors">Sushil Patel</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden sm:flex items-center gap-5 md:gap-6">
+        <a href="#work" class="text-[12px] font-mono ink-2 hover:text-[var(--accent)] transition-colors">Work</a>
+        <a href="#stack" class="text-[12px] font-mono ink-2 hover:text-[var(--accent)] transition-colors">Tools</a>
+        <a href="#about" class="text-[12px] font-mono ink-2 hover:text-[var(--accent)] transition-colors">About</a>
+        <a href="#contact" class="text-[12px] font-mono ink-2 hover:text-[var(--accent)] transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rule-all surface ink-2 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+          <span id="theme-label">Dark</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="sm:hidden px-2.5 py-1 rule-all surface font-mono text-[11px] uppercase tracking-wider ink">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden sm:hidden rule-t surface">
+      <div class="max-w-6xl mx-auto px-5 py-4 grid grid-cols-2 gap-3 font-mono text-xs">
+        <a href="#work" class="py-1.5 ink-2 hover:text-[var(--accent)]">Work</a>
+        <a href="#stack" class="py-1.5 ink-2 hover:text-[var(--accent)]">Tools</a>
+        <a href="#about" class="py-1.5 ink-2 hover:text-[var(--accent)]">About</a>
+        <a href="#contact" class="py-1.5 ink-2 hover:text-[var(--accent)]">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative w-full overflow-x-clip">
+      <!-- Unbounded 3D Retro Desktop Overlay (spans full page width cleanly on all viewports) -->
+      <div class="block absolute inset-x-0 -top-20 -bottom-24 z-30 pointer-events-none">
+        <div id="hero-workstation-slot" class="w-full h-full pointer-events-none">
+          <div id="hero-workstation" class="w-full h-full" aria-label="Interactive 3D retro desktop workstation"></div>
+        </div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-12 sm:pb-16 min-h-[520px] sm:min-h-[560px] lg:min-h-[600px] flex flex-col justify-between">
+        <div class="relative z-20 pointer-events-none my-auto py-4 sm:py-8">
+          <div class="max-w-[54%] sm:max-w-[52%]">
+            <h1 class="hero-reveal text-[clamp(1.85rem,5.4vw,4.7rem)] font-semibold leading-[1.0] tracking-[-0.035em] ink">
+              Building software<br />
+              for a better<br />
+              digital <span class="accent">world.</span>
+            </h1>
+
+            <p class="hero-reveal mt-5 sm:mt-6 max-w-[46ch] text-sm sm:text-[1.05rem] leading-relaxed ink-2">
+              I enjoy turning ideas into working products. My work spans web development, AI, and experimenting with new technologies to build things that are useful and thoughtfully made.
+            </p>
+
+            <div class="hero-reveal mt-7 sm:mt-8 flex flex-wrap items-center gap-3 pointer-events-auto">
+              <a href="#work" class="btn-primary inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium">
+                Explore my work
+                <span aria-hidden="true" class="font-mono text-xs">↗</span>
+              </a>
+              <a href="#contact" class="btn-secondary inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium">
+                Get in touch
+                <span aria-hidden="true" class="font-mono text-xs">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Footer Strip -->
+        <div class="hero-reveal relative z-20 pointer-events-none mt-8 pt-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-wide ink-2">
+            <span class="w-2 h-2 rounded-full pulse-dot shrink-0"></span>
+            <span>Based in Bilaspur Chhattisgarh · Open to internship &amp; job opportunities</span>
+          </div>
+          <div class="flex items-center gap-3 pointer-events-auto">
+            <p class="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] muted select-none">
+              Drag to orbit · Click screen or floppy
+            </p>
+            <button id="wireframe-toggle" type="button" aria-pressed="false" class="pill-btn font-mono text-[10px] uppercase tracking-[0.14em] px-3 py-1.5">
+              Wireframe
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Selected Work — Interactive Manila Archival Folder -->
+    <section id="work" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 rule-t" aria-labelledby="work-heading">
+      <div class="mb-8 sm:mb-10">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] ink max-w-[24ch]" id="work-heading">
+          Selected Projects
+        </h2>
+      </div>
+
+      <div class="work-toolbar">
+        <div class="filter-pills" role="group" aria-label="Filter projects by domain">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (04)</button>
+          <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">AI / Vision</button>
+          <button type="button" class="filter-pill" data-filter="systems" aria-pressed="false">Systems &amp; 3D</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <p class="work-hint" id="work-hint">Hover any folder tab to inspect · Click to open dossier</p>
+          <a href="projects.html" class="font-mono text-[11px] uppercase tracking-wider ink-2 underline underline-offset-4 decoration-[var(--line-strong)] hover:text-[var(--accent)] hover:decoration-[var(--accent)] transition-colors">
+            Full Archive ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="folder-stage-wrap">
+        <div class="folder-stage" id="folder-stage">
+          <div class="manila-back-plate" aria-hidden="true"></div>
+          <div class="manila-pocket" id="manila-pocket"></div>
+
+          <!-- Realistic Manila Front Cover (pointer-events: none) -->
+          <div class="manila-front-cover" aria-hidden="true">
+            <svg class="manila-cover-svg" viewBox="0 0 1000 680" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="manilaFolderClip">
+                  <path
+                    d="M 18 0
+                       L 304 0
+                       C 318 0 326 6 334 18
+                       L 360 54
+                       C 366 62 374 66 386 66
+                       L 982 66
+                       Q 1000 66 1000 84
+                       L 1000 660
+                       Q 1000 680 980 680
+                       L 20 680
+                       Q 0 680 0 660
+                       L 0 18
+                       Q 0 0 18 0 Z"
+                  />
+                </clipPath>
+                <linearGradient id="manilaEdgeShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,250,236,0.12)" />
+                  <stop offset="55%" stop-color="rgba(0,0,0,0)" />
+                  <stop offset="100%" stop-color="rgba(42,30,12,0.14)" />
+                </linearGradient>
+              </defs>
+
+              <image
+                href="assets/manila-cover.webp"
+                x="0"
+                y="0"
+                width="1000"
+                height="680"
+                preserveAspectRatio="xMidYMid slice"
+                clip-path="url(#manilaFolderClip)"
+              />
+              <path
+                d="M 18 0 L 304 0 C 318 0 326 6 334 18 L 360 54 C 366 62 374 66 386 66 L 982 66 Q 1000 66 1000 84 L 1000 660 Q 1000 680 980 680 L 20 680 Q 0 680 0 660 L 0 18 Q 0 0 18 0 Z"
+                fill="url(#manilaEdgeShade)"
+                stroke="#9E8A5C"
+                stroke-width="1.6"
+              />
+              <path
+                d="M 18 2 L 303 2 C 317 2 325 8 333 20 L 359 56 C 365 64 373 68 386 68 L 982 68"
+                fill="none"
+                stroke="rgba(255, 250, 236, 0.58)"
+                stroke-width="1.4"
+              />
+            </svg>
+
+            <div class="manila-spine-creases"></div>
+
+            <img
+              class="manila-paperclip"
+              src="assets/paperclip.png"
+              alt=""
+              width="89"
+              height="320"
+              decoding="async"
+            />
+
+            <img
+              class="manila-binder-clip"
+              src="assets/binder-clip.png"
+              alt=""
+              width="360"
+              height="222"
+              decoding="async"
+            />
+
+            <div class="manila-stamp">
+              <div class="manila-stamp__row">
+                <div class="manila-stamp__seal">SP</div>
+                <div class="manila-stamp__box">SELECTED WORK</div>
+              </div>
+              <div class="manila-stamp__meta tabular-nums" id="folder-archive-meta">
+                SUSHIL PATEL · ARCHIVE · 05 FILES
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / The ToolKit — Modern Minimal Filterable Logo Grid -->
+    <section id="stack" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 rule-t" aria-labelledby="toolkit-heading">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <h2 id="toolkit-heading" class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] ink">
+          The ToolKit
+        </h2>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2" role="group" aria-label="Filter toolkit">
+          <button type="button" class="tk-tab" data-tk-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="tk-tab" data-tk-filter="web" aria-pressed="false">Web</button>
+          <button type="button" class="tk-tab" data-tk-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="tk-tab" data-tk-filter="ai" aria-pressed="false">ML &amp; AI</button>
+          <button type="button" class="tk-tab" data-tk-filter="data" aria-pressed="false">Data</button>
+          <button type="button" class="tk-tab" data-tk-filter="dev" aria-pressed="false">Dev</button>
+          <button type="button" class="tk-tab" data-tk-filter="cloud" aria-pressed="false">Cloud</button>
+        </div>
+      </div>
+
+      <div id="tk-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 sm:gap-3"></div>
+    </section>
+
+    <!-- Extra: About + System Profile + Experience Timeline -->
+    <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 rule-t">
+      <div class="grid grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
+        <div class="col-span-7 reveal-card">
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] ink mb-6 max-w-[20ch]">
+            A curious mind, always learning.
+          </h2>
+          <p class="text-lg leading-relaxed ink font-medium max-w-[54ch] mb-5">
+            I'm Sushil Patel, currently pursuing my MCA in Data Science. I'm naturally curious and often find myself exploring things simply because I want to understand how they work.
+          </p>
+          <p class="text-[15px] leading-relaxed ink-2 max-w-[58ch] mb-4">
+            I enjoy learning new things, trying unfamiliar ideas, and figuring things out along the way. I don't believe in having everything planned out. I'd rather stay curious, keep improving, and see where that takes me.
+          </p>
+          <p class="text-[15px] leading-relaxed ink-2 max-w-[58ch]">
+            I value simplicity, honesty, and putting genuine thought into whatever I do. There's still a lot I want to learn and experience, and that's probably what keeps me going.
+          </p>
+        </div>
+
+        <div class="col-span-5 reveal-card flex items-center justify-center">
+          <canvas id="about-spiral" class="w-full max-w-[420px] aspect-square block select-none" aria-label="Generative concentric spiral rings artwork"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 05 / Contact -->
+    <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 rule-t">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 reveal-card">
+          <p class="font-mono text-[11px] uppercase tracking-[0.1em] ink-2 mb-4">
+            Open for full-stack roles, AI engineering, and select collaborations
+          </p>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.03] ink mb-6">
+            Let's build something <span class="accent">precise.</span>
+          </h2>
+          <p class="text-[15px] leading-relaxed ink-2 max-w-[46ch] mb-8">
+            Have a product to ship, an AI workflow to architect, or an engineering team to join? Copy my email directly or send a brief below.
+          </p>
+
+          <!-- Direct Email Copy Box -->
+          <div class="surface rule-all p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] muted mb-1">Direct Email</div>
+              <a href="mailto:Codewithsushil7236@gmail.com" class="font-mono text-sm ink hover:text-[var(--accent)] transition-colors break-all">
+                Codewithsushil7236@gmail.com
+              </a>
+            </div>
+            <button id="copy-email-btn" type="button" class="btn-secondary font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <!-- Socials -->
+          <ul class="rule-t divide-y divide-[var(--line)] font-mono text-xs">
+            <li>
+              <a href="https://github.com/sushil930" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between gap-4 hover:text-[var(--accent)] transition-colors">
+                <span class="muted uppercase tracking-wider">GitHub</span>
+                <span class="ink-2">github.com/sushil930 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/sushil-patel-dev" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between gap-4 hover:text-[var(--accent)] transition-colors">
+                <span class="muted uppercase tracking-wider">LinkedIn</span>
+                <span class="ink-2">linkedin.com/in/sushil-patel-dev ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://code-with-sushil.vercel.app" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between gap-4 hover:text-[var(--accent)] transition-colors">
+                <span class="muted uppercase tracking-wider">Archive Portfolio</span>
+                <span class="ink-2">code-with-sushil.vercel.app ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Inquiry Brief Form (opens mailto with pre-filled subject/body) -->
+        <div class="lg:col-span-6 reveal-card">
+          <form id="brief-form" class="bracket-frame p-6 sm:p-8 space-y-5">
+            <span class="bracket-bl"></span>
+            <span class="bracket-br"></span>
+            <div class="flex items-center justify-between rule-b pb-3">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] ink font-medium">Project / Role Brief</span>
+              <span class="font-mono text-[10px] muted">DISPATCH</span>
+            </div>
+
+            <div>
+              <span class="block font-mono text-[10px] uppercase tracking-[0.14em] muted mb-2.5">Scope</span>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Inquiry scope">
+                <button type="button" class="pill-btn scope-btn font-mono text-[11px] px-3 py-1.5" aria-pressed="true" data-scope="Full-Stack Role">Full-Stack Role</button>
+                <button type="button" class="pill-btn scope-btn font-mono text-[11px] px-3 py-1.5" aria-pressed="false" data-scope="AI Integration">AI Integration</button>
+                <button type="button" class="pill-btn scope-btn font-mono text-[11px] px-3 py-1.5" aria-pressed="false" data-scope="Web App Build">Web App Build</button>
+                <button type="button" class="pill-btn scope-btn font-mono text-[11px] px-3 py-1.5" aria-pressed="false" data-scope="Open Source">Open Source</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block font-mono text-[10px] uppercase tracking-[0.14em] muted mb-1.5">Name</label>
+                <input id="sender-name" type="text" required placeholder="Your name" class="field" />
+              </div>
+              <div>
+                <label for="sender-email" class="block font-mono text-[10px] uppercase tracking-[0.14em] muted mb-1.5">Email</label>
+                <input id="sender-email" type="email" required placeholder="you@company.com" class="field" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block font-mono text-[10px] uppercase tracking-[0.14em] muted mb-1.5">Brief</label>
+              <textarea id="sender-message" rows="4" required placeholder="Share timeline, goals, or role details..." class="field resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <button type="submit" class="btn-primary px-5 py-3 text-sm font-medium inline-flex items-center justify-center gap-2">
+                Open Email Draft
+                <span aria-hidden="true" class="font-mono text-xs">↗</span>
+              </button>
+              <span id="form-status" class="font-mono text-[11px] muted" aria-live="polite">Launches your mail client</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="rule-t">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] muted">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="ink-2">© 2026 Sushil Patel</span>
+        <span aria-hidden="true">·</span>
+        <span>Designed &amp; Engineered with Precision</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="projects.html" class="hover:text-[var(--accent)] transition-colors">Archive (10)</a>
+        <span>v2026.12</span>
+        <a href="#top" class="hover:text-[var(--accent)] transition-colors">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger (restrained motion) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    // Theme Toggle
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const label = document.getElementById('theme-label');
+
+      function syncLabel() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        label.textContent = isDark ? 'Light' : 'Dark';
+      }
+      syncLabel();
+
+      btn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          try { localStorage.setItem('sp-theme', 'light'); } catch (e) {}
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('sp-theme', 'dark'); } catch (e) {}
+        }
+        syncLabel();
+        window.dispatchEvent(new CustomEvent('sp-theme-change', {
+          detail: { theme: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' }
+        }));
+      });
+    })();
+
+    // Mobile Menu
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn.addEventListener('click', () => {
+        const open = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', open);
+        btn.setAttribute('aria-expanded', String(!open));
+        btn.textContent = open ? 'Menu' : 'Close';
+      });
+      menu.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = 'Menu';
+        });
+      });
+    })();
+
+    // Copy Email Button
+    (function () {
+      const btn = document.getElementById('copy-email-btn');
+      const email = 'Codewithsushil7236@gmail.com';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = 'Copied ✓';
+          btn.style.borderColor = 'var(--accent)';
+          btn.style.color = 'var(--accent)';
+        } catch (e) {
+          btn.textContent = 'Copy manually';
+        }
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 2200);
+      });
+    })();
+
+    // Inquiry Scope Selection & Mailto Draft
+    (function () {
+      let selectedScope = 'Full-Stack Role';
+      const scopeBtns = document.querySelectorAll('.scope-btn');
+      scopeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scopeBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          selectedScope = btn.getAttribute('data-scope');
+        });
+      });
+
+      const form = document.getElementById('brief-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const email = document.getElementById('sender-email').value.trim();
+        const msg = document.getElementById('sender-message').value.trim();
+        const subject = encodeURIComponent(`[${selectedScope}] Inquiry from ${name}`);
+        const body = encodeURIComponent(
+          `Hi Sushil,\n\nScope: ${selectedScope}\nFrom: ${name} (${email})\n\n${msg}\n`
+        );
+        window.location.href = `mailto:Codewithsushil7236@gmail.com?subject=${subject}&body=${body}`;
+        status.textContent = 'Draft prepared in mail client ✓';
+        status.style.color = 'var(--accent)';
+      });
+    })();
+
+    // Restrained GSAP Motion (respects prefers-reduced-motion)
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || typeof gsap === 'undefined') return;
+
+      gsap.from('.hero-reveal', {
+        y: 16,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
+      });
+
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.reveal-card').forEach((el) => {
+          gsap.from(el, {
+            y: 18,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+      }
+    })();
+  </script>
+
+  <!-- Enlarged 4:3 Folder Dossier Modal -->
+  <dialog id="project-modal" class="folder-dialog" aria-labelledby="modal-title" aria-describedby="modal-summary">
+    <div class="folder-modal-shell">
+      <div class="folder-modal-tab">
+        <span class="folder-modal-tab__num tabular-nums" id="modal-tab-num">01</span>
+        <span id="modal-tab-cat">Systems &amp; 3D</span>
+      </div>
+
+      <div class="folder-modal-topbar">
+        <div class="folder-modal-meta tabular-nums" id="modal-meta">Creator &amp; Systems Engineer · 2026</div>
+        <div class="folder-modal-controls">
+          <button type="button" class="modal-ctrl-btn" id="modal-prev" aria-label="Previous project (Left arrow)">
+            <span aria-hidden="true">&larr;</span>
+            <span>Prev</span>
+          </button>
+          <button type="button" class="modal-ctrl-btn" id="modal-next" aria-label="Next project (Right arrow)">
+            <span>Next</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="modal-ctrl-btn modal-ctrl-btn--close" id="modal-close" aria-label="Close dossier (Escape)">
+            <span>Close</span>
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="folder-modal-body">
+        <div class="modal-visual-pane">
+          <div class="modal-plate-frame" id="modal-visual-frame"></div>
+
+          <div class="modal-stack-block">
+            <span class="modal-block-label">Technology stack</span>
+            <div class="modal-stack-pills" id="modal-stack-pills"></div>
+          </div>
+
+          <a
+            id="modal-latest-commit"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden font-mono text-[11px] leading-snug py-1 group items-center gap-2 min-w-0 hover:text-[var(--accent)] transition-colors"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="muted group-hover:text-[var(--accent)] transition-colors shrink-0" aria-hidden="true">
+              <line x1="6" y1="3" x2="6" y2="15" />
+              <circle cx="18" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <path d="M18 9a9 9 0 0 1-9 9" />
+            </svg>
+            <span class="accent shrink-0" id="modal-commit-sha"></span>
+            <span class="ink-2 truncate min-w-0 flex-1" id="modal-commit-msg"></span>
+            <span class="muted shrink-0" id="modal-commit-time"></span>
+          </a>
+
+          <div class="modal-actions">
+            <span class="modal-index-pos tabular-nums" id="modal-index-pos">File 01 / 04</span>
+            <a
+              href="https://github.com/sushil930"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-md"
+              id="modal-repo-link"
+            >
+              <span>View Source on GitHub</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-content-pane">
+          <div>
+            <h2 class="modal-title" id="modal-title">susi</h2>
+            <p class="modal-subtitle" id="modal-subtitle">Native Linux Desktop Media Player</p>
+          </div>
+
+          <div class="modal-copy-block">
+            <h3 class="modal-block-label">Overview</h3>
+            <p id="modal-summary"></p>
+          </div>
+
+          <div class="modal-copy-block">
+            <h3 class="modal-block-label">Architecture</h3>
+            <p id="modal-architecture"></p>
+          </div>
+
+          <div class="modal-copy-block">
+            <h3 class="modal-block-label">Key highlights</h3>
+            <ul class="modal-highlights" id="modal-highlights"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Manila Folder Projects Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      const CATEGORY_LABELS = {
+        fullstack: 'Full-Stack',
+        ai: 'AI / Vision',
+        systems: 'Systems & 3D'
+      };
+
+      const PROJECTS = [
+        {
+          id: 'susi',
+          number: '01',
+          title: 'susi',
+          subtitle: 'Native Linux Desktop Media Player',
+          category: 'systems',
+          year: '2026',
+          role: 'Creator & Systems Engineer',
+          stack: ['Rust', 'GTK4', 'gtk4-rs', 'GNOME HIG', 'CSSProvider'],
+          repoUrl: 'https://github.com/sushil930/susi',
+          image: 'assets/plate-susi.webp',
+          imageAlt: 'susi native GTK4 desktop media player frame with floating dark translucent control dock',
+          multiplyOnPaper: true,
+          summary:
+            'A fast, minimalist open-source video player built natively for Fedora Linux in Rust and GTK4. Designed around a floating translucent GNOME-style control dock with zero visual bloat.',
+          architecture:
+            'Built on GtkPicture and MediaFile with custom CssProvider styling. Supports direct CLI file arguments, drag-and-drop playback, automatic folder playlist scanning, Picture-in-Picture mode, and instant PNG frame capture.',
+          highlights: [
+            'Custom floating translucent control dock with symbolic icons and keyboard-first seek (±10s), loop, and mute controls.',
+            'Native Picture-in-Picture (PiP) mode and instant screenshot export directly to ~/Pictures/Screenshots/.',
+            'Designed complete monochrome squircle identity and Freedesktop hicolor icon package.'
+          ]
+        },
+        {
+          id: 'plantscope',
+          number: '02',
+          title: 'PlantScope',
+          subtitle: 'Botanical Species Identification & Taxonomy Platform',
+          category: 'fullstack',
+          year: '2026',
+          role: 'Full-Stack & AI Engineer',
+          stack: ['React 19', 'TypeScript', 'Vite', 'Express', 'FastAPI'],
+          repoUrl: 'https://github.com/sushil930/PlantScope',
+          image: 'assets/plate-plantscope.webp',
+          imageAlt: 'Pressed botanical fern specimen on archival cotton paper with drafting calibration ticks',
+          multiplyOnPaper: true,
+          summary:
+            'A full-stack botanical identification and taxonomy verification web application pairing a React 19 + TypeScript client with Express and Python FastAPI microservices.',
+          architecture:
+            'Combines Pl@ntNet visual classification with GBIF Taxon API verification to cross-validate scientific nomenclature, rank confidence scores, and run beta plant disease screening.',
+          highlights: [
+            'Dual-backend architecture decoupling Node/Express application routes from Python FastAPI inference services.',
+            'Automated taxonomic verification against GBIF backbone records to eliminate ambiguous common-name matches.',
+            'Clean responsive upload workflow with structured botanical metadata and disease screening readouts.'
+          ]
+        },
+        {
+          id: 'vision-attend',
+          number: '03',
+          title: 'VisionAttend',
+          subtitle: 'Automated Facial Recognition Attendance System',
+          category: 'ai',
+          year: '2026',
+          role: 'ML & Backend Engineer',
+          stack: ['FastAPI', 'InsightFace', 'ONNX Runtime', 'OpenCV', 'Gradio'],
+          repoUrl: 'https://github.com/sushil930/Vision-Based-Automated-Attendance-System',
+          image: 'assets/plate-vision-attend.webp',
+          imageAlt: 'Monochrome sculptural profile inside matte viewfinder frame with five vermilion landmark calibration dots',
+          multiplyOnPaper: true,
+          summary:
+            'Real-time multi-face detection and identity verification system built for CPU-constrained environments using InsightFace (buffalo_l), SCRFD, and ArcFace embeddings.',
+          architecture:
+            'Extracts 512-dimensional normalized embeddings via ONNX Runtime, matches incoming frames against a registered gallery using vectorized cosine similarity, and exports auditable CSV attendance logs.',
+          highlights: [
+            'High-accuracy face detection (SCRFD) and recognition (ArcFace) running reliably on CPU via ONNX Runtime.',
+            'Configurable cosine-similarity threshold to balance false-accept and false-reject rates.',
+            'Instant structured CSV attendance export paired with an interactive Gradio & FastAPI interface.'
+          ]
+        },
+        {
+          id: 'smartpark-cv',
+          number: '04',
+          title: 'SmartPark CV',
+          subtitle: 'Parking Slot Occupancy Detection Pipeline',
+          category: 'ai',
+          year: '2026',
+          role: 'Computer Vision Engineer',
+          stack: ['TensorFlow', 'MobileNetV2', 'OpenCV', 'scikit-learn', 'Gradio'],
+          repoUrl: 'https://github.com/sushil930',
+          image: 'assets/plate-smartpark-cv.webp',
+          imageAlt: 'Overhead aerial parking grid with occupied bays framed in vermilion and empty stalls outlined in dashed ivory',
+          multiplyOnPaper: false,
+          summary:
+            'Automated parking occupancy detection benchmarking an OpenCV + SVM classical baseline against a fine-tuned MobileNetV2 classifier on the COCO-format PKLot dataset.',
+          architecture:
+            'Trained on Kaggle GPU accelerators and verified on unseen 60-slot overhead frames, with a live Gradio interface overlaying per-slot occupancy coordinates and real-time vacancy counts.',
+          highlights: [
+            'Benchmarked classical HOG/OpenCV + SVM pipeline directly against fine-tuned MobileNetV2.',
+            'Verified across unseen 60-slot test frames with live coordinate polygon overlays.',
+            'Lightweight inference footprint suitable for edge camera feeds and cloud Gradio demos.'
+          ]
+        }
+      ];
+
+      const folderStageEl = document.getElementById('folder-stage');
+      const manilaPocketEl = document.getElementById('manila-pocket');
+      const archiveMetaEl = document.getElementById('folder-archive-meta');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-pill'));
+      const modalEl = document.getElementById('project-modal');
+      if (!folderStageEl || !manilaPocketEl) return;
+
+      const isReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouch = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+      let visibleProjects = [...PROJECTS];
+      let activeModalIndex = 0;
+      let lastFocused = null;
+      const sheetNodes = new Map();
+      const settleTimers = new Map();
+      const tiltState = new Map();
+      let coverCloseTimer = null;
+      let tiltRafId = 0;
+
+      function ensureTiltLoop() {
+        if (tiltRafId) return;
+        const step = () => {
+          let active = false;
+          tiltState.forEach((st, id) => {
+            const dx = st.tx - st.x;
+            const dy = st.ty - st.y;
+            if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+              st.x += dx * 0.16;
+              st.y += dy * 0.16;
+              active = true;
+            } else {
+              st.x = st.tx;
+              st.y = st.ty;
+            }
+            st.el.style.setProperty('--tilt-x', `${st.x.toFixed(2)}deg`);
+            st.el.style.setProperty('--tilt-y', `${st.y.toFixed(2)}deg`);
+          });
+          tiltRafId = active ? requestAnimationFrame(step) : 0;
+        };
+        tiltRafId = requestAnimationFrame(step);
+      }
+
+      function setSheetTilt(id, tx, ty) {
+        const st = tiltState.get(id);
+        if (!st) return;
+        st.tx = tx;
+        st.ty = ty;
+        ensureTiltLoop();
+      }
+
+      function cancelSettle(id) {
+        const t = settleTimers.get(id);
+        if (t) {
+          clearTimeout(t);
+          settleTimers.delete(id);
+        }
+      }
+
+      function settleSheet(id, node) {
+        cancelSettle(id);
+        if (!node.classList.contains('is-hidden')) {
+          node.classList.add('is-settling');
+          settleTimers.set(id, setTimeout(() => {
+            node.classList.remove('is-settling');
+            settleTimers.delete(id);
+          }, 480));
+        } else {
+          node.classList.remove('is-settling');
+        }
+      }
+
+      function openFolderCover() {
+        if (coverCloseTimer) {
+          clearTimeout(coverCloseTimer);
+          coverCloseTimer = null;
+        }
+        folderStageEl.classList.add('is-folder-active');
+      }
+
+      function scheduleCloseFolderCover() {
+        if (coverCloseTimer) clearTimeout(coverCloseTimer);
+        coverCloseTimer = setTimeout(() => {
+          coverCloseTimer = null;
+          if (!manilaPocketEl.querySelector('.project-sheet.is-hovered, .project-sheet.is-pulling')) {
+            folderStageEl.classList.remove('is-folder-active');
+          }
+        }, 100);
+      }
+
+      function buildPlate(project) {
+        const img = document.createElement('img');
+        img.src = project.image;
+        img.alt = project.imageAlt;
+        img.width = 1344;
+        img.height = 756;
+        img.decoding = 'async';
+        img.loading = 'eager';
+        return img;
+      }
+
+      function clearHovers(exceptId) {
+        sheetNodes.forEach((n, id) => {
+          if (id === exceptId) return;
+          if (n.classList.contains('is-hovered')) {
+            n.classList.remove('is-hovered');
+            setSheetTilt(id, 0, 0);
+            settleSheet(id, n);
+          }
+        });
+      }
+
+      folderStageEl.addEventListener('pointerleave', () => {
+        clearHovers();
+        scheduleCloseFolderCover();
+      });
+
+      PROJECTS.forEach((project) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'project-sheet';
+        btn.dataset.id = project.id;
+        btn.dataset.category = project.category;
+        btn.setAttribute('aria-label', `Open ${project.title}: ${project.subtitle}`);
+
+        const catLabel = CATEGORY_LABELS[project.category] || project.category;
+        const tagsHtml = project.stack.slice(0, 4).map((t) => `<span class="sheet-tag">${t}</span>`).join('');
+
+        btn.innerHTML = `
+          <span class="sheet-tab-hit" aria-hidden="true">
+            <span class="sheet-tab-hit__box">
+              <span class="tabular-nums" data-tab-hit-num>${project.number}</span>
+              <span>${project.title}</span>
+            </span>
+          </span>
+          <span class="sheet-lift">
+            <span class="sheet-paper">
+              <span class="sheet-tab">
+                <span class="sheet-tab__num tabular-nums" data-tab-num>${project.number}</span>
+                <span class="sheet-tab__name">${project.title}</span>
+              </span>
+              <span class="sheet-head">
+                <span>${project.role} &middot; <span class="tabular-nums">${project.year}</span></span>
+                <span class="sheet-cat">${catLabel}</span>
+              </span>
+              <span class="sheet-title-row">
+                <span class="sheet-title">${project.title}</span>
+                <span class="sheet-open-cue">Open &nearr;</span>
+              </span>
+              <span class="sheet-subtitle">${project.subtitle}</span>
+              <span class="sheet-brief">${project.summary}</span>
+              <span class="sheet-plate${project.multiplyOnPaper ? ' sheet-plate--multiply' : ''}" data-plate-slot></span>
+              <span class="sheet-footer-row">
+                <span class="sheet-stack">${tagsHtml}</span>
+                <span class="sheet-folio tabular-nums" data-folio-ref>Ref. SP-26/${project.number}</span>
+              </span>
+            </span>
+          </span>
+        `;
+
+        const plateSlot = btn.querySelector('[data-plate-slot]');
+        if (plateSlot) plateSlot.appendChild(buildPlate(project));
+
+        const paperEl = btn.querySelector('.sheet-paper');
+        if (paperEl) {
+          tiltState.set(project.id, { el: paperEl, x: 0, y: 0, tx: 0, ty: 0 });
+        }
+
+        btn.addEventListener('pointerenter', () => {
+          if (btn.classList.contains('is-hidden')) return;
+          cancelSettle(project.id);
+          clearHovers(project.id);
+          btn.classList.remove('is-settling');
+          btn.classList.add('is-hovered');
+          openFolderCover();
+        });
+
+        btn.addEventListener('pointermove', (e) => {
+          if (btn.classList.contains('is-hidden') || isReduced() || isTouch || !paperEl) return;
+          if (!btn.classList.contains('is-hovered')) return;
+          const rect = paperEl.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+          const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+          setSheetTilt(project.id, ny * -2.6, nx * 2.6);
+        });
+
+        btn.addEventListener('pointerleave', () => {
+          if (!btn.classList.contains('is-hovered')) return;
+          btn.classList.remove('is-hovered');
+          setSheetTilt(project.id, 0, 0);
+          settleSheet(project.id, btn);
+          scheduleCloseFolderCover();
+        });
+
+        btn.addEventListener('focus', () => {
+          if (!btn.classList.contains('is-hidden')) {
+            cancelSettle(project.id);
+            btn.classList.remove('is-settling');
+            openFolderCover();
+          }
+        });
+        btn.addEventListener('blur', () => {
+          setSheetTilt(project.id, 0, 0);
+          scheduleCloseFolderCover();
+        });
+        btn.addEventListener('click', () => {
+          if (!btn.classList.contains('is-hidden')) openDossier(project.id, btn);
+        });
+
+        sheetNodes.set(project.id, btn);
+        manilaPocketEl.appendChild(btn);
+      });
+
+      function applyFilter(filterId) {
+        visibleProjects = PROJECTS.filter((p) => filterId === 'all' || p.category === filterId);
+        const count = visibleProjects.length;
+        const padded = String(count).padStart(2, '0');
+        if (archiveMetaEl) {
+          archiveMetaEl.textContent = `SUSHIL PATEL · ARCHIVE · ${padded} ${count === 1 ? 'FILE' : 'FILES'}`;
+        }
+
+        const fanConfig = {
+          1: [{ top: 15, rot: 0, x: 0, tab: 42 }],
+          2: [
+            { top: 10, rot: -1.8, x: -10, tab: 20 },
+            { top: 19, rot: 1.8, x: 10, tab: 54 }
+          ],
+          4: [
+            { top: 4.5, rot: -2.6, x: -12, tab: 6 },
+            { top: 11.5, rot: -0.9, x: -4, tab: 29 },
+            { top: 18.5, rot: 0.9, x: 4, tab: 52 },
+            { top: 25.5, rot: 2.6, x: 12, tab: 73 }
+          ]
+        };
+
+        const slots = fanConfig[count] || visibleProjects.map((_, i) => ({
+          top: 8 + i * 7,
+          rot: (i - (count - 1) / 2) * 2,
+          x: (i - (count - 1) / 2) * 8,
+          tab: 10 + i * Math.floor(72 / Math.max(1, count))
+        }));
+
+        let idx = 0;
+        PROJECTS.forEach((project) => {
+          const node = sheetNodes.get(project.id);
+          if (!node) return;
+          const match = filterId === 'all' || project.category === filterId;
+          if (!match) {
+            cancelSettle(project.id);
+            node.classList.add('is-hidden');
+            node.classList.remove('is-hovered', 'is-settling', 'is-pulling');
+            setSheetTilt(project.id, 0, 0);
+            node.setAttribute('tabindex', '-1');
+            node.setAttribute('aria-hidden', 'true');
+            return;
+          }
+          const slot = slots[idx];
+          const reindexed = String(idx + 1).padStart(2, '0');
+          const tabNum = node.querySelector('[data-tab-num]');
+          if (tabNum) tabNum.textContent = reindexed;
+          const tabHitNum = node.querySelector('[data-tab-hit-num]');
+          if (tabHitNum) tabHitNum.textContent = reindexed;
+          const folioRef = node.querySelector('[data-folio-ref]');
+          if (folioRef) folioRef.textContent = `Ref. SP-26/${reindexed}`;
+
+          node.classList.remove('is-hidden');
+          node.removeAttribute('tabindex');
+          node.removeAttribute('aria-hidden');
+          node.style.setProperty('--sheet-top', `${slot.top}%`);
+          node.style.setProperty('--sheet-rot', `${slot.rot}deg`);
+          node.style.setProperty('--sheet-x', `${slot.x}px`);
+          node.style.setProperty('--sheet-z', String(idx + 1));
+          node.style.setProperty('--tab-left', `${slot.tab}%`);
+          idx++;
+        });
+
+        filterButtons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === filterId ? 'true' : 'false');
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+      });
+      applyFilter('all');
+
+      // Dossier Modal
+      const modalTabNum = document.getElementById('modal-tab-num');
+      const modalTabCat = document.getElementById('modal-tab-cat');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalVisualFrame = document.getElementById('modal-visual-frame');
+      const modalStackPills = document.getElementById('modal-stack-pills');
+      const modalIndexPos = document.getElementById('modal-index-pos');
+      const modalRepoLink = document.getElementById('modal-repo-link');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSubtitle = document.getElementById('modal-subtitle');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalArchitecture = document.getElementById('modal-architecture');
+      const modalHighlights = document.getElementById('modal-highlights');
+      const modalPrevBtn = document.getElementById('modal-prev');
+      const modalNextBtn = document.getElementById('modal-next');
+      const modalCloseBtn = document.getElementById('modal-close');
+      const modalCommitEl = document.getElementById('modal-latest-commit');
+      const modalCommitSha = document.getElementById('modal-commit-sha');
+      const modalCommitMsg = document.getElementById('modal-commit-msg');
+      const modalCommitTime = document.getElementById('modal-commit-time');
+      let pullingBtn = null;
+      let pullingTimer = null;
+
+      function formatRelativeTime(iso) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        if (diffSec < 60) return 'just now';
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+        if (diffSec < 604800) return `${Math.floor(diffSec / 86400)}d ago`;
+        if (diffSec < 2592000) return `${Math.floor(diffSec / 604800)}w ago`;
+        return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      async function fetchLatestCommit(repoUrl) {
+        const match = String(repoUrl || '').match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)\/?$/i);
+        if (!match) return null;
+        const slug = `${match[1]}/${match[2]}`;
+        const cacheKey = `sp-commit:${slug}`;
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.ts < 5 * 60 * 1000) return cached.data;
+        } catch (e) {}
+        try {
+          const res = await fetch(`https://api.github.com/repos/${slug}/commits?per_page=1`, {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!res.ok) return null;
+          const items = await res.json();
+          const item = Array.isArray(items) ? items[0] : null;
+          if (!item || !item.sha || !item.commit) return null;
+          const data = {
+            sha: item.sha.slice(0, 7),
+            message: String(item.commit.message || '').split('\n')[0].trim(),
+            date: item.commit.author?.date || item.commit.committer?.date || '',
+            url: item.html_url || repoUrl
+          };
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch (e) {}
+          return data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function renderModalCommit(repoUrl) {
+        if (!modalCommitEl) return;
+        modalCommitEl.classList.add('hidden');
+        modalCommitEl.classList.remove('flex');
+        const expectedUrl = repoUrl;
+        fetchLatestCommit(repoUrl).then((data) => {
+          if (!data || modalRepoLink.href !== expectedUrl) return;
+          modalCommitEl.href = data.url;
+          modalCommitSha.textContent = data.sha;
+          modalCommitMsg.textContent = data.message || 'Latest commit';
+          modalCommitTime.textContent = data.date ? formatRelativeTime(data.date) : '';
+          modalCommitEl.classList.remove('hidden');
+          modalCommitEl.classList.add('flex');
+        });
+      }
+
+      function populateModal(index) {
+        if (!visibleProjects.length) return;
+        const safe = ((index % visibleProjects.length) + visibleProjects.length) % visibleProjects.length;
+        activeModalIndex = safe;
+        const p = visibleProjects[safe];
+        const reindexed = String(safe + 1).padStart(2, '0');
+        const total = String(visibleProjects.length).padStart(2, '0');
+
+        modalTabNum.textContent = reindexed;
+        modalTabCat.textContent = CATEGORY_LABELS[p.category] || p.category;
+        modalMeta.textContent = `${p.role} · ${p.year}`;
+        modalVisualFrame.innerHTML = '';
+        modalVisualFrame.appendChild(buildPlate(p));
+        modalStackPills.innerHTML = p.stack.map((s) => `<span class="modal-stack-pill">${s}</span>`).join('');
+        modalIndexPos.textContent = `File ${reindexed} / ${total}`;
+        modalRepoLink.href = p.repoUrl;
+        renderModalCommit(p.repoUrl);
+        modalTitle.textContent = p.title;
+        modalSubtitle.textContent = p.subtitle;
+        modalSummary.textContent = p.summary;
+        modalArchitecture.textContent = p.architecture;
+        modalHighlights.innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join('');
+      }
+
+      function releasePullingSheet() {
+        if (!pullingBtn) return;
+        const btn = pullingBtn;
+        const id = btn.dataset.id;
+        pullingBtn = null;
+        btn.classList.remove('is-pulling', 'is-hovered');
+        if (id) {
+          setSheetTilt(id, 0, 0);
+          settleSheet(id, btn);
+        }
+        scheduleCloseFolderCover();
+      }
+
+      function openDossier(projectId, triggerBtn) {
+        if (!modalEl) return;
+        if (pullingTimer) {
+          clearTimeout(pullingTimer);
+          pullingTimer = null;
+        }
+        lastFocused = triggerBtn || document.activeElement;
+        const idx = Math.max(0, visibleProjects.findIndex((p) => p.id === projectId));
+        const launch = () => {
+          populateModal(idx);
+          if (typeof modalEl.showModal === 'function') modalEl.showModal();
+          else modalEl.setAttribute('open', '');
+          document.body.style.overflow = 'hidden';
+          if (modalCloseBtn) modalCloseBtn.focus({ preventScroll: true });
+        };
+        if (triggerBtn && triggerBtn.classList.contains('project-sheet') && !isReduced()) {
+          pullingBtn = triggerBtn;
+          cancelSettle(projectId);
+          setSheetTilt(projectId, 0, 0);
+          triggerBtn.classList.remove('is-settling');
+          triggerBtn.classList.add('is-pulling');
+          openFolderCover();
+          pullingTimer = setTimeout(() => {
+            pullingTimer = null;
+            launch();
+          }, 240);
+        } else {
+          launch();
+        }
+      }
+
+      window.openProjectDossier = function (projectId, triggerBtn) {
+        if (!visibleProjects.some((p) => p.id === projectId)) applyFilter('all');
+        openDossier(projectId, triggerBtn);
+      };
+
+      function closeDossier() {
+        if (!modalEl) return;
+        if (pullingTimer) {
+          clearTimeout(pullingTimer);
+          pullingTimer = null;
+        }
+        if (typeof modalEl.close === 'function' && modalEl.open) modalEl.close();
+        else modalEl.removeAttribute('open');
+        document.body.style.overflow = '';
+        releasePullingSheet();
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus({ preventScroll: true });
+        }
+      }
+
+      if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => populateModal(activeModalIndex - 1));
+      if (modalNextBtn) modalNextBtn.addEventListener('click', () => populateModal(activeModalIndex + 1));
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeDossier);
+      if (modalEl) {
+        modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeDossier(); });
+        modalEl.addEventListener('close', () => {
+          document.body.style.overflow = '';
+          releasePullingSheet();
+        });
+        modalEl.addEventListener('cancel', (e) => { e.preventDefault(); closeDossier(); });
+        modalEl.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); populateModal(activeModalIndex - 1); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); populateModal(activeModalIndex + 1); }
+          else if (e.key === 'Escape') { e.preventDefault(); closeDossier(); }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Interactive 3D Retro Desktop (Hero) -->
+  <script type="module">
+    import { createVintageWorkstation } from './vintage-workstation-3d.js';
+
+    const stage = document.getElementById('hero-workstation');
+    if (stage) {
+      const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+      const rig = createVintageWorkstation(stage, {
+        view: 'hero',
+        env: isDark() ? 'noir' : 'studio',
+        mode: 'hello',
+        message: 'hello.',
+        transparentBg: true,
+        enableZoom: false,
+        viewOffsetX: (w, h) => (w / Math.max(h, 1) < 1.15 ? -0.15 : -0.19),
+        viewOffsetY: 0,
+        turntable: 0.45,
+        grain: false,
+        keyboardInput: true,
+        interactive: true,
+        quality: 'high',
+      });
+
+      window.addEventListener('sp-theme-change', (e) => {
+        rig.setEnvironment(e.detail?.theme === 'dark' ? 'noir' : 'studio');
+      });
+
+      const wireBtn = document.getElementById('wireframe-toggle');
+      if (wireBtn) {
+        wireBtn.addEventListener('click', () => {
+          const next = !rig.getState().wireframe;
+          rig.setWireframe(next);
+          wireBtn.setAttribute('aria-pressed', String(next));
+          wireBtn.textContent = next ? 'Wireframe: On' : 'Wireframe';
+        });
+      }
+
+      // Smart pointer passthrough: canvas sits visually on top (z-30),
+      // while transparent areas let clicks/hovers pass straight through to hero buttons.
+      let dragging = false;
+      const syncPointer = (e) => {
+        if (dragging) return;
+        const hit = rig.hitTest(e.clientX, e.clientY);
+        rig.canvas.style.pointerEvents = hit ? 'auto' : 'none';
+      };
+      rig.canvas.addEventListener('pointerdown', () => { dragging = true; });
+      const endDrag = (e) => {
+        dragging = false;
+        syncPointer(e);
+      };
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      window.addEventListener('pointermove', syncPointer, { passive: true });
+      rig.canvas.style.pointerEvents = 'none';
+
+      window.addEventListener('beforeunload', () => rig.dispose());
+    }
+  </script>
+
+  <!-- Theme-Reactive Organic Concentric Spiral Artwork (About) -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('about-spiral');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Deterministic 2D value noise for smooth organic wood-grain / wave rings
+      function hash2(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+      function noise2(x, y) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy);
+        const b = hash2(ix + 1, iy);
+        const c = hash2(ix, iy + 1);
+        const d = hash2(ix + 1, iy + 1);
+        return (a + (b - a) * ux) + ((c + (d - c) * ux) - (a + (b - a) * ux)) * uy;
+      }
+      function fbm(x, y) {
+        return (
+          0.56 * noise2(x, y) +
+          0.28 * noise2(x * 2.15 + 7.3, y * 2.15 - 4.1) +
+          0.16 * noise2(x * 4.4 - 3.7, y * 4.4 + 9.2)
+        );
+      }
+
+      let w = 0, h = 0, dpr = 1;
+      let inkRgb = '24, 22, 19';
+      let isDark = false;
+      let phase = 0;
+      let pointer = { x: 0.5, y: 0.5, active: false, strength: 0 };
+      let visible = true;
+      let rafId = 0;
+      const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function syncThemeColor() {
+        isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        inkRgb = isDark ? '241, 235, 224' : '24, 22, 19';
+      }
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw(phase);
+      }
+
+      function draw(tPhase) {
+        if (!w || !h) return;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const maxR = Math.min(w, h) * 0.475;
+        const turns = 42;
+        const stepsPerTurn = 110;
+        const totalSteps = turns * stepsPerTurn;
+        const px = pointer.x * w;
+        const py = pointer.y * h;
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Draw segmented batches so opacity & stroke weight softly attenuate outward like the reference
+        const batchSize = 24;
+        let prevX = cx;
+        let prevY = cy;
+
+        for (let i = 1; i <= totalSteps; i += batchSize) {
+          const end = Math.min(totalSteps, i + batchSize);
+          const midU = ((i + end) * 0.5) / totalSteps;
+
+          // Smooth outer vignette fade (crisp inner core, misty outer rim)
+          const radialFade = midU < 0.14
+            ? 0.92
+            : Math.max(0, Math.pow(1 - (midU - 0.14) / 0.86, 1.45) * 0.92);
+
+          // Subtle filament shimmer on select arcs
+          const arcTheta = (midU * turns) * Math.PI * 2;
+          const filament = fbm(Math.cos(arcTheta) * 2.2 + midU * 3.0, Math.sin(arcTheta) * 2.2 - tPhase * 0.25);
+          const alpha = Math.min(0.98, Math.max(0.015, radialFade * (0.68 + filament * 0.52)));
+          const baseWidth = isDark ? 0.92 : 1.02;
+
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+
+          let x = prevX, y = prevY;
+          for (let s = i; s <= end; s++) {
+            const u = s / totalSteps;
+            const theta = u * turns * Math.PI * 2 + tPhase * 0.08;
+            const rBase = u * maxR;
+
+            const ca = Math.cos(theta);
+            const sa = Math.sin(theta);
+
+            // Coherent low-freq undulation across neighboring turns + delicate fine jitter
+            const nMacro = fbm(ca * 1.65 + u * 2.2 + tPhase * 0.06, sa * 1.65 + u * 2.2 - tPhase * 0.05) - 0.5;
+            const nFine = noise2(ca * 6.5 + u * 11.0, sa * 6.5 - u * 9.0) - 0.5;
+            const wobble = (nMacro * 0.085 + nFine * 0.018) * rBase * (0.35 + u * 0.9);
+
+            let r = rBase + wobble;
+            x = cx + ca * r;
+            y = cy + sa * r;
+
+            if (pointer.strength > 0.01) {
+              const dx = x - px;
+              const dy = y - py;
+              const dist = Math.hypot(dx, dy);
+              const influence = Math.max(0, 1 - dist / (maxR * 0.42));
+              if (influence > 0) {
+                const push = Math.sin(influence * Math.PI) * 5.5 * pointer.strength;
+                x += (dx / (dist || 1)) * push;
+                y += (dy / (dist || 1)) * push;
+              }
+            }
+
+            ctx.lineTo(x, y);
+          }
+
+          ctx.strokeStyle = `rgba(${inkRgb}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = baseWidth * (0.75 + (1 - midU) * 0.4 + (filament > 0.68 ? 0.35 : 0));
+          ctx.stroke();
+
+          prevX = x;
+          prevY = y;
+        }
+      }
+
+      function tick() {
+        if (!visible || reduced()) {
+          rafId = 0;
+          return;
+        }
+        phase += 0.012;
+        pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.08;
+        draw(phase);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function ensureRunning() {
+        if (!rafId && visible && !reduced()) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        pointer.x = (e.clientX - r.left) / r.width;
+        pointer.y = (e.clientY - r.top) / r.height;
+        pointer.active = true;
+      });
+      canvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      window.addEventListener('sp-theme-change', () => {
+        syncThemeColor();
+        draw(phase);
+      });
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        new IntersectionObserver((entries) => {
+          visible = entries[0].isIntersecting;
+          if (visible) {
+            draw(phase);
+            ensureRunning();
+          }
+        }, { threshold: 0.05 }).observe(canvas);
+      }
+
+      new ResizeObserver(resize).observe(canvas);
+      syncThemeColor();
+      resize();
+      ensureRunning();
+    })();
+  </script>
+
+  <!-- The ToolKit: Modern Minimal Filterable Logo Grid -->
+  <script>
+    (function () {
+      const grid = document.getElementById('tk-grid');
+      const filterBtns = Array.from(document.querySelectorAll('[data-tk-filter]'));
+      if (!grid) return;
+
+      const KILO_SVG = '<svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M23 26v-2h3v-5l-2-2h-4v2h-3v5l2 2zm-3-6h3v3h-3zm-8-3h3v3h-3zm14-5h-3V9l-3-3h-3v3h3v3h-3v3h9z"/><path d="M0 0v32h32V0zm29 29H3V3h26z"/><path d="M15 26v-3H9v-6H6v6.188L8.813 26zM12 6h3v3h-3z"/><path d="M9 12h3v3h3v-3l-3-3H9V6H6v9h3z"/></svg>';
+      const ZAI_SVG = '<svg viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="currentColor" /><path d="M8.5 9.5H19.5L9 18.5H19.5" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" /></svg>';
+
+      const TOOLS = [
+        // Web (Frontend + Backend)
+        { name: 'React 19', group: 'web', icon: 'simple-icons:react' },
+        { name: 'Next.js', group: 'web', icon: 'simple-icons:nextdotjs' },
+        { name: 'TypeScript', group: 'web', icon: 'simple-icons:typescript' },
+        { name: 'Tailwind CSS', group: 'web', icon: 'simple-icons:tailwindcss' },
+        { name: 'Three.js', group: 'web', icon: 'simple-icons:threedotjs' },
+        { name: 'Vite', group: 'web', icon: 'simple-icons:vite' },
+        { name: 'Node.js', group: 'web', icon: 'simple-icons:nodedotjs' },
+        { name: 'Express', group: 'web', icon: 'simple-icons:express' },
+        { name: 'Python', group: 'web', icon: 'simple-icons:python' },
+        { name: 'FastAPI', group: 'web', icon: 'simple-icons:fastapi' },
+        { name: 'Django', group: 'web', icon: 'simple-icons:django' },
+        { name: 'Flask', group: 'web', icon: 'simple-icons:flask' },
+        // Mobile
+        { name: 'React Native', group: 'mobile', icon: 'simple-icons:react' },
+        { name: 'Expo Go', group: 'mobile', icon: 'simple-icons:expo' },
+        // ML, Vision, AI Assistants & Research
+        { name: 'TensorFlow', group: 'ai', icon: 'simple-icons:tensorflow' },
+        { name: 'Keras', group: 'ai', icon: 'simple-icons:keras' },
+        { name: 'OpenCV', group: 'ai', icon: 'simple-icons:opencv' },
+        { name: 'ONNX Runtime', group: 'ai', icon: 'simple-icons:onnx' },
+        { name: 'scikit-learn', group: 'ai', icon: 'simple-icons:scikitlearn' },
+        { name: 'Gradio', group: 'ai', icon: 'simple-icons:gradio' },
+        { name: 'Gemini API', group: 'ai', icon: 'simple-icons:googlegemini' },
+        { name: 'ChatGPT', group: 'ai', icon: 'simple-icons:openai' },
+        { name: 'Gemini', group: 'ai', icon: 'simple-icons:googlegemini' },
+        { name: 'Qwen Chat', group: 'ai', icon: 'simple-icons:qwen' },
+        { name: 'Z.ai', group: 'ai', svg: ZAI_SVG },
+        { name: 'Kaggle', group: 'ai', icon: 'simple-icons:kaggle' },
+        { name: 'Google Colab', group: 'ai', icon: 'simple-icons:googlecolab' },
+        // Data
+        { name: 'PostgreSQL', group: 'data', icon: 'simple-icons:postgresql' },
+        { name: 'MongoDB', group: 'data', icon: 'simple-icons:mongodb' },
+        { name: 'Supabase', group: 'data', icon: 'simple-icons:supabase' },
+        { name: 'Firebase', group: 'data', icon: 'simple-icons:firebase' },
+        // Dev
+        { name: 'Git', group: 'dev', icon: 'simple-icons:git' },
+        { name: 'Rust', group: 'dev', icon: 'simple-icons:rust' },
+        { name: 'GTK4-rs', group: 'dev', icon: 'simple-icons:gtk' },
+        { name: 'Antigravity', group: 'dev', icon: 'thesvg:antigravity-google' },
+        { name: 'Kilo Code', group: 'dev', svg: KILO_SVG },
+        // Cloud
+        { name: 'Google Cloud', group: 'cloud', icon: 'simple-icons:googlecloud' },
+        { name: 'Vercel', group: 'cloud', icon: 'simple-icons:vercel' },
+        { name: 'Render', group: 'cloud', icon: 'simple-icons:render' },
+        { name: 'Netlify', group: 'cloud', icon: 'simple-icons:netlify' },
+        { name: 'Cloudflare', group: 'cloud', icon: 'simple-icons:cloudflare' },
+      ];
+
+      grid.innerHTML = TOOLS.map((t) => {
+        const iconMarkup = t.svg
+          ? t.svg
+          : `<iconify-icon icon="${t.icon}" width="28" height="28" aria-hidden="true"></iconify-icon>`;
+        return `
+          <div class="tk-tile" data-tk-group="${t.group}">
+            <span class="tk-tile-icon">${iconMarkup}</span>
+            <span class="tk-tile-name">${t.name}</span>
+          </div>
+        `;
+      }).join('');
+
+      const tiles = Array.from(grid.querySelectorAll('.tk-tile'));
+      const isReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.tkFilter;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          tiles.forEach((tile) => {
+            const match = f === 'all' || tile.dataset.tkGroup === f;
+            tile.classList.toggle('is-hidden', !match);
+            if (match && !isReduced() && typeof gsap !== 'undefined') {
+              gsap.fromTo(tile, { y: 6, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' });
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

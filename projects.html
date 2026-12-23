@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Project Archive — Sushil Patel</title>
+  <meta name="description" content="Complete engineering archive of Sushil Patel — full-stack web platforms, applied AI &amp; computer vision pipelines, and native Linux tooling." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp-theme');
+        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #d4cdc2;
+      --bg-elevated: #ded8ce;
+      --bg-subtle: #c8c0b4;
+      --ink: #181613;
+      --ink-secondary: #3b3630;
+      --muted: #575148;
+      --line: rgba(24, 22, 19, 0.14);
+      --line-strong: rgba(24, 22, 19, 0.28);
+      --accent: #e8431d;
+      --nav-bg: rgba(212, 205, 194, 0.88);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141210;
+      --bg-elevated: #1b1815;
+      --bg-subtle: #221e1a;
+      --ink: #f1ebe0;
+      --ink-secondary: #c9c0b2;
+      --muted: #9a9184;
+      --line: rgba(241, 235, 224, 0.12);
+      --line-strong: rgba(241, 235, 224, 0.26);
+      --accent: #ff4d24;
+      --nav-bg: rgba(20, 18, 16, 0.86);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .rule-b { border-bottom: 1px solid var(--line); }
+    .rule-t { border-top: 1px solid var(--line); }
+    .rule-all { border: 1px solid var(--line); }
+    .surface { background-color: var(--bg-elevated); }
+    .surface-subtle { background-color: var(--bg-subtle); }
+    .ink { color: var(--ink); }
+    .ink-2 { color: var(--ink-secondary); }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+
+    .site-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Underline filter tabs (matches home The ToolKit language) */
+    .arch-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 2px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.18s ease;
+      cursor: pointer;
+    }
+    .arch-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s var(--ease-editorial);
+    }
+    .arch-tab:hover {
+      color: var(--ink);
+    }
+    .arch-tab[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .arch-tab[aria-pressed="true"]::after {
+      transform: scaleX(1);
+    }
+    .arch-tab[aria-pressed="true"] .arch-tab__count {
+      color: var(--accent);
+    }
+
+    /* Quiet search input */
+    .arch-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line-strong);
+      transition: border-color 0.2s ease;
+    }
+    .arch-search-wrap:focus-within {
+      border-bottom-color: var(--accent);
+    }
+    .arch-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 7px 28px 7px 24px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .arch-search-input::placeholder {
+      color: var(--muted);
+    }
+    .arch-search-input:focus {
+      outline: none;
+    }
+
+    /* Accordion ledger rows (hairline editorial structure, zero heavy card walls) */
+    .arch-row {
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.2s ease;
+    }
+    .arch-row.is-hidden {
+      display: none;
+    }
+    .arch-row[data-open="true"] {
+      background-color: var(--bg-elevated);
+    }
+    .arch-row-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px 34px;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 14px;
+      transition: background-color 0.18s ease;
+    }
+    .arch-row[data-open="false"]:hover .arch-row-head {
+      background-color: rgba(24, 22, 19, 0.035);
+    }
+    [data-theme="dark"] .arch-row[data-open="false"]:hover .arch-row-head {
+      background-color: rgba(241, 235, 224, 0.035);
+    }
+    .arch-row-trigger {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1.55fr) minmax(0, 1fr) 118px;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .arch-row-num {
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .arch-row-trigger:hover .arch-row-num,
+    .arch-row[data-open="true"] .arch-row-num {
+      color: var(--accent);
+    }
+    .arch-plus {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: color 0.18s ease, transform 0.32s var(--ease-editorial);
+    }
+    .arch-row-head:hover .arch-plus,
+    .arch-row[data-open="true"] .arch-plus {
+      color: var(--accent);
+    }
+    .arch-plus::before,
+    .arch-plus::after {
+      content: "";
+      position: absolute;
+      background-color: currentColor;
+      transition: transform 0.28s var(--ease-editorial), opacity 0.2s ease;
+    }
+    .arch-plus::before {
+      width: 11px;
+      height: 1.5px;
+    }
+    .arch-plus::after {
+      width: 1.5px;
+      height: 11px;
+    }
+    .arch-row[data-open="true"] .arch-plus::after {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    /* Smooth CSS-grid inline drawer */
+    .arch-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s var(--ease-editorial);
+    }
+    .arch-row[data-open="true"] .arch-drawer {
+      grid-template-rows: 1fr;
+    }
+    .arch-drawer-inner {
+      overflow: hidden;
+    }
+    .arch-drawer-content {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.28s ease 0.04s, transform 0.34s var(--ease-editorial);
+    }
+    .arch-row[data-open="true"] .arch-drawer-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .arch-note-rail {
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .arch-drawer,
+      .arch-drawer-content,
+      .arch-tab::after,
+      .arch-plus::after {
+        transition: none;
+      }
+      .arch-drawer-content {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Sticky Navigation -->
+  <header class="site-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="224 225 1600 1600" width="28" height="28" class="w-7 h-7 shrink-0 block ink group-hover:text-[var(--accent)] transition-colors" fill="currentColor" aria-hidden="true">
+            <path d="M 1067.6 317.4 L 1544.8 589.3 Q 1585.0 612.2 1544.8 635.1 L 1066.9 907.5 Q 1023.3 932.3 979.7 907.5 L 501.8 635.1 Q 461.6 612.2 501.8 589.3 L 979.0 317.4 Q 1023.3 292.1 1067.6 317.4 Z"/>
+            <path d="M 440.1 683.5 L 961.2 980.6 Q 986.4 994.9 986.4 1023.9 L 986.4 1152.8 Q 986.4 1193.5 951.0 1173.4 L 619.4 984.3 Q 581.0 962.5 581.0 1003.8 L 581.0 1037.8 Q 581.0 1045.4 609.2 1061.5 L 941.2 1250.7 Q 986.4 1276.4 986.4 1328.4 L 986.4 1714.7 Q 986.4 1755.9 950.6 1735.5 L 436.5 1441.6 Q 396.5 1418.7 396.5 1372.6 L 396.5 1268.9 Q 396.5 1219.9 439.1 1244.2 L 773.4 1434.8 Q 803.5 1451.9 803.5 1411.4 L 803.5 1380.5 Q 803.5 1370.3 780.1 1357.0 L 444.9 1165.9 Q 396.5 1138.3 396.5 1082.6 L 396.5 708.8 Q 396.5 658.6 440.1 683.5 Z"/>
+            <path fill-rule="evenodd" d="M 1065.1 992.0 L 1572.4 703.0 Q 1650.4 658.5 1650.4 748.3 L 1650.4 1125.9 Q 1650.4 1202.9 1583.5 1241.1 L 1265.2 1422.6 Q 1243.0 1435.2 1243.0 1460.7 L 1243.0 1646.2 Q 1243.0 1652.0 1238.0 1654.9 L 1085.7 1741.1 Q 1060.1 1755.6 1060.1 1726.2 L 1060.1 1000.7 Q 1060.1 994.9 1065.1 992.0 Z M 1272.0 1055.5 L 1427.2 967.3 Q 1468.0 944.1 1468.0 991.1 L 1468.0 1091.1 Q 1468.0 1126.1 1437.7 1143.5 L 1280.3 1233.5 Q 1244.9 1253.7 1244.9 1213.0 L 1244.9 1102.1 Q 1244.9 1070.9 1272.0 1055.5 Z"/>
+          </svg>
+          <span class="font-semibold text-[22px] leading-none tracking-tight ink group-hover:text-[var(--accent)] transition-colors">Sushil Patel</span>
+        </a>
+        <span class="muted font-mono text-xs">/</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.14em] ink-2">Archive</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rule-all surface ink-2 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+          ← Home
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rule-all surface ink-2 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-20">
+    <!-- Asymmetric Editorial Header -->
+    <section class="pb-10 grid grid-cols-12 gap-8 items-end">
+      <div class="col-span-7">
+        <h1 class="text-5xl font-semibold tracking-[-0.035em] leading-[1.02] ink">
+          Project Archive<span class="accent">.</span>
+        </h1>
+        <p class="mt-4 text-[15px] leading-relaxed ink-2 max-w-[54ch]">
+          Engineering dossiers across full-stack web platforms, applied AI &amp; computer vision pipelines, interactive simulators, and native Linux tooling. Click any row to inspect its architecture, stack, and live repository activity.
+        </p>
+      </div>
+
+      <div class="col-span-5 flex flex-col items-end text-right font-mono">
+        <div class="flex items-baseline gap-6 pb-3 rule-b w-full justify-end">
+          <div>
+            <div class="text-2xl font-medium tracking-tight ink tabular-nums">10</div>
+            <div class="text-[10px] uppercase tracking-[0.14em] muted">Projects</div>
+          </div>
+          <div>
+            <div class="text-2xl font-medium tracking-tight ink tabular-nums">05</div>
+            <div class="text-[10px] uppercase tracking-[0.14em] muted">Live Demos</div>
+          </div>
+          <div>
+            <div class="text-2xl font-medium tracking-tight ink tabular-nums">2025–26</div>
+            <div class="text-[10px] uppercase tracking-[0.14em] muted">Timeline</div>
+          </div>
+        </div>
+        <div class="pt-2.5 text-[11px] muted">
+          Press <kbd class="px-1.5 py-0.5 rule-all surface ink text-[10px]">/</kbd> to filter · Click a row to expand
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Underline Filter Bar + Live Search -->
+    <section aria-label="Filter and search archive" class="rule-t rule-b flex items-center justify-between gap-6">
+      <div class="flex items-center gap-7" role="group" aria-label="Filter projects by category">
+        <button type="button" class="arch-tab filter-btn" aria-pressed="true" data-filter="all">
+          <span>All</span>
+          <span class="arch-tab__count tabular-nums">10</span>
+        </button>
+        <button type="button" class="arch-tab filter-btn" aria-pressed="false" data-filter="fullstack">
+          <span>Full-Stack</span>
+          <span class="arch-tab__count tabular-nums">04</span>
+        </button>
+        <button type="button" class="arch-tab filter-btn" aria-pressed="false" data-filter="ai">
+          <span>AI / Vision</span>
+          <span class="arch-tab__count tabular-nums">04</span>
+        </button>
+        <button type="button" class="arch-tab filter-btn" aria-pressed="false" data-filter="systems">
+          <span>Systems</span>
+          <span class="arch-tab__count tabular-nums">02</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <div class="arch-search-wrap w-60">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-1 muted pointer-events-none" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="archive-search"
+            type="text"
+            placeholder="Filter title or stack…"
+            aria-label="Filter archived projects by title, stack, or keyword"
+            class="arch-search-input"
+            autocomplete="off"
+          />
+          <button
+            id="archive-search-clear"
+            type="button"
+            aria-label="Clear search query"
+            class="hidden absolute right-1 font-mono text-xs muted hover:text-[var(--accent)] cursor-pointer"
+          >×</button>
+        </div>
+
+        <button
+          id="expand-all-btn"
+          type="button"
+          class="font-mono text-[11px] uppercase tracking-[0.12em] ink-2 hover:text-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
+        >
+          Expand all
+        </button>
+
+        <span class="font-mono text-[11px] muted tabular-nums whitespace-nowrap">
+          <span id="visible-count" class="ink font-medium">10</span> / 10
+        </span>
+      </div>
+    </section>
+
+    <!-- Ledger Column Labels -->
+    <div
+      class="grid items-center gap-4 px-3.5 py-2.5 rule-b font-mono text-[10px] uppercase tracking-[0.14em] muted"
+      style="grid-template-columns: minmax(0, 1fr) 168px 34px;"
+      aria-hidden="true"
+    >
+      <div class="grid items-center gap-5" style="grid-template-columns: 56px minmax(0, 1.55fr) minmax(0, 1fr) 118px;">
+        <span>No.</span>
+        <span>Project</span>
+        <span>Stack</span>
+        <span>Domain</span>
+      </div>
+      <span class="text-right">Links</span>
+      <span class="text-right pr-1">View</span>
+    </div>
+
+    <!-- Interactive Archive Ledger -->
+    <section id="archive-ledger" aria-label="Archived engineering projects">
+      <div id="dossier-list"></div>
+
+      <!-- Zero-Results State -->
+      <div id="empty-state" class="hidden py-16 text-center rule-b">
+        <p class="font-mono text-xs uppercase tracking-[0.14em] muted mb-2">No matching entries</p>
+        <p class="text-base ink-2 mb-5">Nothing in the archive matches <span id="empty-query" class="ink font-medium"></span>.</p>
+        <button id="reset-filters-btn" type="button" class="btn-secondary font-mono text-[11px] uppercase tracking-wider px-4 py-2 cursor-pointer">
+          Reset search &amp; filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Architectural Closing Strip -->
+    <section class="mt-16 pt-10 flex items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight ink">Have a product or engineering role in mind?</h2>
+        <p class="text-sm muted mt-1">Open to full-stack engineering, applied AI/CV, and systems work.</p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="index.html" class="btn-secondary px-5 py-2.5 text-sm font-medium">← Back to Home</a>
+        <a href="index.html#contact" class="btn-primary px-5 py-2.5 text-sm font-medium">Get in Touch ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rule-t mt-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex items-center justify-between gap-4 font-mono text-[11px] muted">
+      <div class="flex items-center gap-x-4">
+        <span class="ink-2">© 2026 Sushil Patel</span>
+        <span aria-hidden="true">·</span>
+        <span>Designed &amp; Engineered with Precision</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-[var(--accent)] transition-colors">Home</a>
+        <span>v2026.12</span>
+        <a href="#top" class="hover:text-[var(--accent)] transition-colors">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const label = document.getElementById('theme-label');
+      function syncLabel() {
+        label.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+      }
+      syncLabel();
+      btn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          try { localStorage.setItem('sp-theme', 'light'); } catch (e) {}
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('sp-theme', 'dark'); } catch (e) {}
+        }
+        syncLabel();
+      });
+    })();
+
+    // Archive Data & Ledger Controller
+    (function () {
+      const CATEGORY_LABELS = {
+        fullstack: 'Full-Stack',
+        ai: 'AI / Vision',
+        systems: 'Systems'
+      };
+
+      const PROJECTS = [
+      {
+            "id": "susi",
+            "number": "01",
+            "category": "systems",
+            "fileTag": "FILE 01 / SYSTEMS",
+            "year": "2026",
+            "meta": [
+                  [
+                        "Role",
+                        "Creator &amp; Systems Engineer"
+                  ],
+                  [
+                        "Category",
+                        "Systems &amp; 3D"
+                  ],
+                  [
+                        "Platform",
+                        "Linux x86_64 · v1.0.0"
+                  ]
+            ],
+            "title": "susi",
+            "subtitle": "Native Linux Desktop Media Player",
+            "summary": "Lightweight, dark-themed GTK4 desktop video player for Linux powered by <code class=\"font-mono text-xs ink\">libmpv</code> and OpenGL (<code class=\"font-mono text-xs ink\">GLArea</code>). Ships prebuilt <code class=\"font-mono text-xs ink\">.deb</code>, <code class=\"font-mono text-xs ink\">.rpm</code>, <code class=\"font-mono text-xs ink\">.pkg.tar.zst</code>, and universal tarball packages in GitHub Releases (<code class=\"font-mono text-xs ink\">v1.0.0</code>).",
+            "archLabel": "Architecture",
+            "archBody": "Hardware-accelerated decoding via <code class=\"font-mono text-xs ink\">libmpv</code> (<code class=\"font-mono text-xs ink\">hwdec=auto-safe</code>) rendered into a GTK4 <code class=\"font-mono text-xs ink\">GLArea</code>, supporting both <code class=\"font-mono text-xs ink\">libmpv.so.2</code> and <code class=\"font-mono text-xs ink\">libmpv.so.1</code> across modern and LTS Linux distributions (<code class=\"font-mono text-xs ink\">GTK &gt;= 4.6</code>). Includes automated packaging scripts and SHA-256 verified release workflows.",
+            "highlights": [
+                  "Embedded audio/subtitle track switching, automatic folder subtitle discovery (<code class=\"font-mono text-xs ink\">.srt</code>, <code class=\"font-mono text-xs ink\">.ass</code>, <code class=\"font-mono text-xs ink\">.ssa</code>, <code class=\"font-mono text-xs ink\">.vtt</code>, <code class=\"font-mono text-xs ink\">.sub</code>), and drag-and-drop playlists.",
+                  "Gesture controls with auto-hiding dock/cursor after 2.5s idle, draggable borderless Picture-in-Picture (PiP), and PNG frame export to <code class=\"font-mono text-xs ink\">~/Pictures/Screenshots</code>.",
+                  "Variable playback speed (<code class=\"font-mono text-xs ink\">0.25x–2.0x</code>), cross-session resume memory, full keyboard shortcuts, and native Debian/Fedora/Arch/universal installers."
+            ],
+            "stack": [
+                  "Rust",
+                  "GTK4",
+                  "libmpv",
+                  "OpenGL / GLArea",
+                  "Linux Packaging"
+            ],
+            "links": [
+                  {
+                        "href": "https://github.com/sushil930/susi/releases/tag/v1.0.0",
+                        "label": "v1.0.0 Release ↗"
+                  },
+                  {
+                        "href": "https://github.com/sushil930/susi",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"14\" y=\"12\" width=\"212\" height=\"106\" rx=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.28\" stroke-width=\"1.2\"/>\n                <rect x=\"26\" y=\"24\" width=\"188\" height=\"58\" rx=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.16\" stroke-dasharray=\"3 3\"/>\n                <polygon points=\"113,40 113,66 134,53\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n                <rect x=\"40\" y=\"90\" width=\"160\" height=\"20\" rx=\"10\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.32\" stroke-width=\"1\"/>\n                <circle cx=\"58\" cy=\"100\" r=\"3\" fill=\"currentColor\" fill-opacity=\"0.55\"/>\n                <line x1=\"70\" y1=\"100\" x2=\"152\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\"0.2\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n                <line x1=\"70\" y1=\"100\" x2=\"116\" y2=\"100\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n                <circle cx=\"116\" cy=\"100\" r=\"3\" fill=\"var(--accent)\"/>\n                <rect x=\"166\" y=\"96\" width=\"18\" height=\"8\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1\"/>\n                <text x=\"120\" y=\"127\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">GTK4 · LIBMPV · GLAREA · PIP</text>\n              </svg>"
+      },
+      {
+            "id": "plantscope",
+            "number": "02",
+            "category": "fullstack",
+            "fileTag": "FILE 02 / FULL-STACK",
+            "year": "2026",
+            "meta": [
+                  [
+                        "Role",
+                        "Full-Stack &amp; AI Engineer"
+                  ],
+                  [
+                        "Category",
+                        "Full-Stack"
+                  ],
+                  [
+                        "APIs",
+                        "Pl@ntNet · GBIF"
+                  ]
+            ],
+            "title": "PlantScope",
+            "subtitle": "Botanical Species Identification &amp; Taxonomy Platform",
+            "summary": "A full-stack botanical identification and taxonomy verification web application pairing a React 19 + TypeScript client with Express and Python FastAPI microservices.",
+            "archLabel": "Architecture",
+            "archBody": "Combines Pl@ntNet visual classification with GBIF Taxon API verification to cross-validate scientific nomenclature, rank confidence scores, and run beta plant disease screening.",
+            "highlights": [
+                  "Dual-backend architecture decoupling Node/Express application routes from Python FastAPI inference services.",
+                  "Automated taxonomic verification against GBIF backbone records to eliminate ambiguous common-name matches.",
+                  "Clean responsive upload workflow with structured botanical metadata and disease screening readouts."
+            ],
+            "stack": [
+                  "React 19",
+                  "TypeScript",
+                  "Vite",
+                  "Express",
+                  "FastAPI"
+            ],
+            "links": [
+                  {
+                        "href": "https://github.com/sushil930/PlantScope",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"10\" y=\"42\" width=\"54\" height=\"44\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"37\" y=\"61\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"8\" fill=\"currentColor\" fill-opacity=\"0.75\">REACT</text>\n                <text x=\"37\" y=\"73\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">VITE · TS</text>\n\n                <line x1=\"64\" y1=\"64\" x2=\"90\" y2=\"64\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\"/>\n                <polygon points=\"88,60 95,64 88,68\" fill=\"currentColor\" fill-opacity=\"0.45\"/>\n\n                <rect x=\"95\" y=\"22\" width=\"58\" height=\"32\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"124\" y=\"41\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7.5\" fill=\"currentColor\" fill-opacity=\"0.75\">EXPRESS</text>\n\n                <rect x=\"95\" y=\"74\" width=\"58\" height=\"32\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n                <text x=\"124\" y=\"93\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7.5\" fill=\"var(--accent)\">FASTAPI</text>\n\n                <line x1=\"153\" y1=\"38\" x2=\"178\" y2=\"56\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.1\"/>\n                <line x1=\"153\" y1=\"90\" x2=\"178\" y2=\"72\" stroke=\"var(--accent)\" stroke-opacity=\"0.85\" stroke-width=\"1.1\"/>\n\n                <rect x=\"178\" y=\"42\" width=\"52\" height=\"44\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"204\" y=\"61\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7.5\" fill=\"currentColor\" fill-opacity=\"0.75\">GBIF</text>\n                <text x=\"204\" y=\"73\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">TAXON API</text>\n                <text x=\"120\" y=\"125\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">DUAL-BACKEND TAXONOMY VERIFICATION</text>\n              </svg>"
+      },
+      {
+            "id": "vision-attend",
+            "number": "03",
+            "category": "ai",
+            "fileTag": "FILE 03 / AI / VISION",
+            "year": "2026",
+            "meta": [
+                  [
+                        "Role",
+                        "ML &amp; Backend Engineer"
+                  ],
+                  [
+                        "Category",
+                        "AI / Vision"
+                  ],
+                  [
+                        "Runtime",
+                        "CPU / ONNX Runtime"
+                  ]
+            ],
+            "title": "VisionAttend",
+            "subtitle": "Automated Facial Recognition Attendance System",
+            "summary": "Real-time multi-face detection and identity verification system built for CPU-constrained environments using InsightFace (buffalo_l), SCRFD, and ArcFace embeddings.",
+            "archLabel": "Architecture",
+            "archBody": "Extracts 512-dimensional normalized embeddings via ONNX Runtime, matches incoming frames against a registered gallery using vectorized cosine similarity, and exports auditable CSV attendance logs.",
+            "highlights": [
+                  "High-accuracy face detection (SCRFD) and recognition (ArcFace) running reliably on CPU via ONNX Runtime.",
+                  "Configurable cosine-similarity threshold to balance false-accept and false-reject rates.",
+                  "Instant structured CSV attendance export paired with an interactive Gradio &amp; FastAPI interface."
+            ],
+            "stack": [
+                  "FastAPI",
+                  "InsightFace",
+                  "ONNX Runtime",
+                  "OpenCV",
+                  "Gradio"
+            ],
+            "links": [
+                  {
+                        "href": "https://github.com/sushil930/Vision-Based-Automated-Attendance-System",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"26\" y=\"18\" width=\"76\" height=\"84\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.18\" stroke-dasharray=\"2 2\"/>\n                <path d=\"M26 32 V18 H40 M88 18 H102 V32 M26 88 V102 H40 M88 102 H102 V88\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n                <circle cx=\"64\" cy=\"54\" r=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\"/>\n                <path d=\"M44 84 Q64 68 84 84\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\"/>\n                <line x1=\"114\" y1=\"60\" x2=\"128\" y2=\"60\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n                <g fill=\"currentColor\" fill-opacity=\"0.35\">\n                  <rect x=\"136\" y=\"34\" width=\"6\" height=\"52\" rx=\"1\"/>\n                  <rect x=\"148\" y=\"46\" width=\"6\" height=\"40\" rx=\"1\" fill=\"var(--accent)\" fill-opacity=\"0.9\"/>\n                  <rect x=\"160\" y=\"28\" width=\"6\" height=\"58\" rx=\"1\"/>\n                  <rect x=\"172\" y=\"54\" width=\"6\" height=\"32\" rx=\"1\"/>\n                  <rect x=\"184\" y=\"38\" width=\"6\" height=\"48\" rx=\"1\" fill=\"var(--accent)\" fill-opacity=\"0.65\"/>\n                  <rect x=\"196\" y=\"48\" width=\"6\" height=\"38\" rx=\"1\"/>\n                  <rect x=\"208\" y=\"36\" width=\"6\" height=\"50\" rx=\"1\"/>\n                </g>\n                <text x=\"120\" y=\"122\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">SCRFD → 512-D ARCFACE → COSINE CSV LOG</text>\n              </svg>"
+      },
+      {
+            "id": "ai-career-forge",
+            "number": "04",
+            "category": "fullstack",
+            "fileTag": "FILE 04 / FULL-STACK / AI",
+            "year": "2025",
+            "meta": [
+                  [
+                        "Role",
+                        "Full-Stack &amp; AI Engineer"
+                  ],
+                  [
+                        "Category",
+                        "Full-Stack"
+                  ],
+                  [
+                        "Backend",
+                        "Express TS · Firestore"
+                  ]
+            ],
+            "title": "AI Career Forge",
+            "subtitle": "AI Resume Optimizer, Builder &amp; Job Matching Platform",
+            "summary": "A full-stack career toolkit that parses PDF/DOCX resumes, runs AI-powered feedback and scoring with Google Generative AI, builds polished resumes, matches candidates against job descriptions, and generates tailored cover letters from a unified dashboard.",
+            "archLabel": "Architecture",
+            "archBody": "React + Vite + TypeScript client using shadcn/ui, Tailwind CSS, and TanStack Query connected to a TypeScript Express API. Firebase Auth ID tokens secure protected routes via middleware, Multer/Mammoth/<code class=\"font-mono text-xs ink\">pdf-parse</code> handle document ingestion, and Firestore stores user resumes and match outputs.",
+            "highlights": [
+                  "End-to-end resume upload, PDF/DOCX parsing, AI analysis &amp; scoring, and job-description matching workflows.",
+                  "Built-in AI resume builder with downloadable outputs, cover letter generator, and curated resume tips.",
+                  "Authenticated user dashboard with Firebase Admin token verification and Firestore persistence."
+            ],
+            "stack": [
+                  "React",
+                  "TypeScript",
+                  "Express.js",
+                  "Firebase",
+                  "Gemini AI",
+                  "shadcn/ui"
+            ],
+            "links": [
+                  {
+                        "href": "https://ai-career-forge.vercel.app",
+                        "label": "Live Demo ↗"
+                  },
+                  {
+                        "href": "https://github.com/sushil930/AI-Career-Forge",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <!-- Resume doc -->\n                <rect x=\"14\" y=\"20\" width=\"52\" height=\"68\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.32\" stroke-width=\"1.2\"/>\n                <rect x=\"22\" y=\"30\" width=\"22\" height=\"4\" rx=\"1\" fill=\"var(--accent)\" fill-opacity=\"0.8\"/>\n                <line x1=\"22\" y1=\"42\" x2=\"58\" y2=\"42\" stroke=\"currentColor\" stroke-opacity=\"0.28\" stroke-width=\"1.4\"/>\n                <line x1=\"22\" y1=\"50\" x2=\"54\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/>\n                <line x1=\"22\" y1=\"58\" x2=\"56\" y2=\"58\" stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/>\n                <text x=\"40\" y=\"79\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6\" fill=\"currentColor\" fill-opacity=\"0.52\">PDF/DOCX</text>\n\n                <line x1=\"66\" y1=\"54\" x2=\"88\" y2=\"54\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\"/>\n                <polygon points=\"86,50 92,54 86,58\" fill=\"currentColor\" fill-opacity=\"0.45\"/>\n\n                <!-- Gemini Engine -->\n                <rect x=\"92\" y=\"24\" width=\"58\" height=\"60\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n                <text x=\"121\" y=\"47\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"var(--accent)\">GEMINI</text>\n                <text x=\"121\" y=\"59\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"5.6\" fill=\"currentColor\" fill-opacity=\"0.56\">PARSE · SCORE</text>\n                <text x=\"121\" y=\"70\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"5.6\" fill=\"currentColor\" fill-opacity=\"0.56\">JD MATCH</text>\n\n                <line x1=\"150\" y1=\"54\" x2=\"170\" y2=\"54\" stroke=\"var(--accent)\" stroke-opacity=\"0.85\" stroke-width=\"1.2\"/>\n                <polygon points=\"168,50 174,54 168,58\" fill=\"var(--accent)\"/>\n\n                <!-- Outputs -->\n                <rect x=\"174\" y=\"20\" width=\"52\" height=\"30\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"200\" y=\"34\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"currentColor\" fill-opacity=\"0.8\">RESUME</text>\n                <text x=\"200\" y=\"43\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"5.4\" fill=\"currentColor\" fill-opacity=\"0.48\">BUILDER</text>\n\n                <rect x=\"174\" y=\"58\" width=\"52\" height=\"30\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"200\" y=\"72\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"currentColor\" fill-opacity=\"0.8\">COVER</text>\n                <text x=\"200\" y=\"81\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"5.4\" fill=\"currentColor\" fill-opacity=\"0.48\">LETTER</text>\n\n                <text x=\"120\" y=\"122\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.4\" fill=\"currentColor\" fill-opacity=\"0.45\">FIREBASE AUTH · FIRESTORE · EXPRESS</text>\n              </svg>"
+      },
+      {
+            "id": "smartpark-cv",
+            "number": "05",
+            "category": "ai",
+            "fileTag": "FILE 05 / AI / VISION",
+            "year": "2026",
+            "meta": [
+                  [
+                        "Role",
+                        "Computer Vision Engineer"
+                  ],
+                  [
+                        "Category",
+                        "AI / Vision"
+                  ],
+                  [
+                        "Dataset",
+                        "PKLot (COCO Format)"
+                  ]
+            ],
+            "title": "SmartPark CV",
+            "subtitle": "Parking Slot Occupancy Detection Pipeline",
+            "summary": "Automated parking occupancy detection benchmarking an OpenCV + SVM classical baseline against a fine-tuned MobileNetV2 classifier on the COCO-format PKLot dataset.",
+            "archLabel": "Architecture",
+            "archBody": "Trained on Kaggle GPU accelerators and verified on unseen 60-slot overhead frames, with a live Gradio interface overlaying per-slot occupancy coordinates and real-time vacancy counts.",
+            "highlights": [
+                  "Benchmarked classical HOG/OpenCV + SVM pipeline directly against fine-tuned MobileNetV2.",
+                  "Verified across unseen 60-slot test frames with live coordinate polygon overlays.",
+                  "Lightweight inference footprint suitable for edge camera feeds and cloud Gradio demos."
+            ],
+            "stack": [
+                  "TensorFlow",
+                  "MobileNetV2",
+                  "OpenCV",
+                  "scikit-learn",
+                  "Gradio"
+            ],
+            "links": [
+                  {
+                        "href": "https://github.com/sushil930",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <!-- Overhead parking bays grid -->\n                <g font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" text-anchor=\"middle\">\n                  <!-- Row 1 -->\n                  <rect x=\"20\" y=\"18\" width=\"36\" height=\"36\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\"/>\n                  <text x=\"38\" y=\"39\" fill=\"currentColor\" fill-opacity=\"0.55\">FREE</text>\n                  <rect x=\"61\" y=\"18\" width=\"36\" height=\"36\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\"/>\n                  <text x=\"79\" y=\"39\" fill=\"var(--accent)\">OCC</text>\n                  <rect x=\"102\" y=\"18\" width=\"36\" height=\"36\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\"/>\n                  <text x=\"120\" y=\"39\" fill=\"var(--accent)\">OCC</text>\n                  <rect x=\"143\" y=\"18\" width=\"36\" height=\"36\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\"/>\n                  <text x=\"161\" y=\"39\" fill=\"currentColor\" fill-opacity=\"0.55\">FREE</text>\n                  <rect x=\"184\" y=\"18\" width=\"36\" height=\"36\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\"/>\n                  <text x=\"202\" y=\"39\" fill=\"var(--accent)\">OCC</text>\n                  <!-- Lane line -->\n                  <line x1=\"20\" y1=\"64\" x2=\"220\" y2=\"64\" stroke=\"currentColor\" stroke-opacity=\"0.2\" stroke-dasharray=\"6 4\"/>\n                  <!-- Row 2 -->\n                  <rect x=\"20\" y=\"74\" width=\"36\" height=\"36\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\"/>\n                  <text x=\"38\" y=\"95\" fill=\"var(--accent)\">OCC</text>\n                  <rect x=\"61\" y=\"74\" width=\"36\" height=\"36\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\"/>\n                  <text x=\"79\" y=\"95\" fill=\"currentColor\" fill-opacity=\"0.55\">FREE</text>\n                  <rect x=\"102\" y=\"74\" width=\"36\" height=\"36\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\"/>\n                  <text x=\"120\" y=\"95\" fill=\"currentColor\" fill-opacity=\"0.55\">FREE</text>\n                  <rect x=\"143\" y=\"74\" width=\"36\" height=\"36\" fill=\"var(--accent)\" fill-opacity=\"0.14\" stroke=\"var(--accent)\"/>\n                  <text x=\"161\" y=\"95\" fill=\"var(--accent)\">OCC</text>\n                  <rect x=\"184\" y=\"74\" width=\"36\" height=\"36\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\"/>\n                  <text x=\"202\" y=\"95\" fill=\"currentColor\" fill-opacity=\"0.55\">FREE</text>\n                </g>\n                <text x=\"120\" y=\"124\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">PKLOT 60-SLOT OCCUPANCY POLYGONS</text>\n              </svg>"
+      },
+      {
+            "id": "docuguard-ai",
+            "number": "06",
+            "category": "ai",
+            "fileTag": "FILE 06 / AI / NLP",
+            "year": "2026",
+            "meta": [
+                  [
+                        "Role",
+                        "Full-Stack &amp; AI Engineer"
+                  ],
+                  [
+                        "Category",
+                        "AI / Vision"
+                  ],
+                  [
+                        "Storage",
+                        "Browser IndexedDB"
+                  ]
+            ],
+            "title": "DocuGuard AI",
+            "subtitle": "Browser-Local Document Risk Classifier &amp; Triage App",
+            "summary": "A browser-local document triage and review application accepting PDF, DOCX, and TXT uploads. Extracts text and runs a local scikit-learn TF-IDF classifier via Django, then stores file copies, extracted text, reports, and review decisions exclusively in the browser's IndexedDB.",
+            "archLabel": "Architecture",
+            "archBody": "React + TypeScript + TanStack Query frontend paired with a transient Django REST API (PyMuPDF &amp; <code class=\"font-mono text-xs ink\">python-docx</code> extraction) that processes uploads in memory without persisting server-side document history. Optional structured LLM review and Ask AI Q&amp;A support Google Gemini with Groq Cloud fallback.",
+            "highlights": [
+                  "Classifies documents into Low, Medium, or High review priority with class scores, influential terms, and similar-example explanations.",
+                  "Includes manual-review queue, Markdown-enabled Ask AI chat, evaluation-report dashboard, and JSON/PDF report export.",
+                  "Zero server-side document history for new uploads; provider API keys stay strictly server-side with mocked automated test suites."
+            ],
+            "stack": [
+                  "React",
+                  "TypeScript",
+                  "Django REST",
+                  "scikit-learn",
+                  "Gemini / Groq"
+            ],
+            "links": [
+                  {
+                        "href": "https://ai-document-risk-classifier.vercel.app",
+                        "label": "Live Demo ↗"
+                  },
+                  {
+                        "href": "https://github.com/sushil930/AI_Document_Risk_Classifier",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"12\" y=\"26\" width=\"46\" height=\"62\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.32\" stroke-width=\"1.2\"/>\n                <line x1=\"20\" y1=\"40\" x2=\"50\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\"0.28\" stroke-width=\"1.4\"/>\n                <line x1=\"20\" y1=\"50\" x2=\"46\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/>\n                <line x1=\"20\" y1=\"60\" x2=\"48\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1.2\"/>\n                <text x=\"35\" y=\"79\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"currentColor\" fill-opacity=\"0.55\">PDF/DOCX</text>\n\n                <line x1=\"58\" y1=\"57\" x2=\"80\" y2=\"57\" stroke=\"currentColor\" stroke-opacity=\"0.35\" stroke-width=\"1.2\"/>\n                <polygon points=\"78,53 84,57 78,61\" fill=\"currentColor\" fill-opacity=\"0.45\"/>\n\n                <rect x=\"84\" y=\"20\" width=\"68\" height=\"32\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/>\n                <text x=\"118\" y=\"34\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"var(--accent)\">TF-IDF</text>\n                <text x=\"118\" y=\"44\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"5.8\" fill=\"currentColor\" fill-opacity=\"0.5\">CLASSIFIER</text>\n\n                <rect x=\"84\" y=\"62\" width=\"68\" height=\"32\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"118\" y=\"76\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.8\" fill=\"currentColor\" fill-opacity=\"0.78\">GEMINI/GROQ</text>\n                <text x=\"118\" y=\"86\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"5.6\" fill=\"currentColor\" fill-opacity=\"0.48\">OPT. REVIEW</text>\n\n                <line x1=\"152\" y1=\"36\" x2=\"174\" y2=\"50\" stroke=\"var(--accent)\" stroke-opacity=\"0.85\" stroke-width=\"1.1\"/>\n                <line x1=\"152\" y1=\"78\" x2=\"174\" y2=\"64\" stroke=\"currentColor\" stroke-opacity=\"0.32\" stroke-width=\"1.1\"/>\n\n                <rect x=\"174\" y=\"34\" width=\"54\" height=\"46\" rx=\"3\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1.2\"/>\n                <text x=\"201\" y=\"54\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.8\" fill=\"currentColor\" fill-opacity=\"0.78\">INDEXED</text>\n                <text x=\"201\" y=\"66\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.8\" fill=\"var(--accent)\">DB</text>\n                <text x=\"120\" y=\"122\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">LOCAL-FIRST TRIAGE · NO SERVER HISTORY</text>\n              </svg>"
+      },
+      {
+            "id": "neural-net-sim",
+            "number": "07",
+            "category": "ai",
+            "fileTag": "FILE 07 / AI / VISUALIZER",
+            "year": "2026",
+            "meta": [
+                  [
+                        "Role",
+                        "Creator &amp; Frontend Engineer"
+                  ],
+                  [
+                        "Category",
+                        "AI / Vision"
+                  ],
+                  [
+                        "Engine",
+                        "Custom SVG Backprop"
+                  ]
+            ],
+            "title": "Neural Network Simulator",
+            "subtitle": "Interactive Backpropagation &amp; Training Visualizer",
+            "summary": "An interactive feedforward neural network simulator built with React, Vite, TypeScript, Tailwind CSS v4, and animated SVG edges. Configure hidden layers, tune weights inline, and step through every training phase with live activations and gradients.",
+            "archLabel": "Architecture",
+            "archBody": "Central <code class=\"font-mono text-xs ink\">useNeuralNetwork</code> hook owns the simulation state machine, forward/error/backward/update phase scheduler, auto-play epochs, and buffered 500-entry training log. Pure math helpers implement sigmoid activations, derivatives, and MSE loss.",
+            "highlights": [
+                  "Draggable, zoomable SVG network canvas supporting 1–4 hidden layers (1–5 neurons each) with animated forward, backward, and update pulses.",
+                  "Click any neuron to inspect net input, activation, gradient, and bias, or click any edge to edit its weight inline via popover.",
+                  "Includes phase-filterable “Log &amp; Formulas” education view, guided onboarding tutorial tour, and auto-play/step playback controls."
+            ],
+            "stack": [
+                  "React",
+                  "TypeScript",
+                  "Vite",
+                  "Tailwind v4",
+                  "SVG Animation"
+            ],
+            "links": [
+                  {
+                        "href": "https://neural-network-simulators.vercel.app",
+                        "label": "Live Demo ↗"
+                  },
+                  {
+                        "href": "https://github.com/sushil930/Neural-Network-simulators",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <!-- edges -->\n                <g stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1.1\">\n                  <line x1=\"48\" y1=\"34\" x2=\"118\" y2=\"24\"/><line x1=\"48\" y1=\"34\" x2=\"118\" y2=\"56\"/><line x1=\"48\" y1=\"34\" x2=\"118\" y2=\"88\"/>\n                  <line x1=\"48\" y1=\"78\" x2=\"118\" y2=\"24\"/><line x1=\"48\" y1=\"78\" x2=\"118\" y2=\"56\"/><line x1=\"48\" y1=\"78\" x2=\"118\" y2=\"88\"/>\n                  <line x1=\"118\" y1=\"24\" x2=\"190\" y2=\"56\"/><line x1=\"118\" y1=\"56\" x2=\"190\" y2=\"56\"/><line x1=\"118\" y1=\"88\" x2=\"190\" y2=\"56\"/>\n                </g>\n                <line x1=\"48\" y1=\"34\" x2=\"118\" y2=\"56\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n                <line x1=\"118\" y1=\"56\" x2=\"190\" y2=\"56\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n                <!-- nodes -->\n                <circle cx=\"48\" cy=\"34\" r=\"9\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>\n                <circle cx=\"48\" cy=\"78\" r=\"9\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>\n                <circle cx=\"118\" cy=\"24\" r=\"9\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>\n                <circle cx=\"118\" cy=\"56\" r=\"9\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n                <circle cx=\"118\" cy=\"88\" r=\"9\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>\n                <circle cx=\"190\" cy=\"56\" r=\"10\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/>\n                <text x=\"120\" y=\"122\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.3\" fill=\"currentColor\" fill-opacity=\"0.45\">FWD → ERROR → BACKWARD → UPDATE</text>\n              </svg>"
+      },
+      {
+            "id": "cpu-scheduler-pro",
+            "number": "08",
+            "category": "systems",
+            "fileTag": "FILE 08 / SYSTEMS / OS",
+            "year": "2025",
+            "meta": [
+                  [
+                        "Role",
+                        "Creator &amp; Frontend Engineer"
+                  ],
+                  [
+                        "Category",
+                        "Systems &amp; 3D"
+                  ],
+                  [
+                        "Algorithms",
+                        "9 OS Schedulers"
+                  ]
+            ],
+            "title": "CPU Scheduler Pro",
+            "subtitle": "Interactive Operating System Scheduling Visualizer",
+            "summary": "An interactive OS scheduling visualizer built to demonstrate process management tick-by-tick with real-time Gantt charts, dynamic ready queues, live turnaround/waiting/response metrics, and exportable HTML reports.",
+            "archLabel": "Supported Algorithms",
+            "archBody": "Implements 9 classic and real-time schedulers: FCFS, SJF, SRTF, Round Robin, Priority (Non-Preemptive &amp; Preemptive), HRRN (starvation prevention), Earliest Deadline First (EDF), and Rate Monotonic Scheduling (RMS).",
+            "highlights": [
+                  "Playback controls (Play, Pause, Step Forward, Reset, Speed slider) with live <code class=\"font-mono text-xs ink\">READY</code>, <code class=\"font-mono text-xs ink\">RUNNING</code>, <code class=\"font-mono text-xs ink\">WAITING</code>, and <code class=\"font-mono text-xs ink\">COMPLETED</code> state indicators.",
+                  "Custom process editor (Arrival, Burst, Priority, Deadlines, Periods) plus random dataset generator for rapid edge-case testing.",
+                  "Instant exportable HTML reports containing Gantt charts, execution logs, lifecycle stats, and scheduling formulas."
+            ],
+            "stack": [
+                  "React 18",
+                  "TypeScript",
+                  "Vite",
+                  "Tailwind CSS"
+            ],
+            "links": [
+                  {
+                        "href": "https://cpu-scheduler-pro.vercel.app",
+                        "label": "Live Demo ↗"
+                  },
+                  {
+                        "href": "https://github.com/sushil930/cpu-scheduler-pro",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"14\" y=\"28\" width=\"212\" height=\"24\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.22\" stroke-width=\"1\"/>\n                <rect x=\"16\" y=\"30\" width=\"44\" height=\"20\" rx=\"1.5\" fill=\"var(--accent)\" fill-opacity=\"0.88\"/>\n                <text x=\"38\" y=\"43\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"#FAF9F4\">P1</text>\n                <rect x=\"62\" y=\"30\" width=\"32\" height=\"20\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\"0.22\"/>\n                <text x=\"78\" y=\"43\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"currentColor\" fill-opacity=\"0.8\">P2</text>\n                <rect x=\"96\" y=\"30\" width=\"56\" height=\"20\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\"0.14\"/>\n                <text x=\"124\" y=\"43\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"currentColor\" fill-opacity=\"0.75\">P3</text>\n                <rect x=\"154\" y=\"30\" width=\"38\" height=\"20\" rx=\"1.5\" fill=\"var(--accent)\" fill-opacity=\"0.45\"/>\n                <text x=\"173\" y=\"43\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"currentColor\">P1</text>\n                <rect x=\"194\" y=\"30\" width=\"30\" height=\"20\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\"0.18\"/>\n                <text x=\"209\" y=\"43\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"7\" fill=\"currentColor\" fill-opacity=\"0.75\">P4</text>\n                <!-- timeline ticks -->\n                <line x1=\"16\" y1=\"62\" x2=\"224\" y2=\"62\" stroke=\"currentColor\" stroke-opacity=\"0.3\" stroke-width=\"1\"/>\n                <g font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"currentColor\" fill-opacity=\"0.48\">\n                  <text x=\"16\" y=\"72\">0</text><text x=\"58\" y=\"72\">4</text><text x=\"93\" y=\"72\">7</text><text x=\"150\" y=\"72\">12</text><text x=\"190\" y=\"72\">16</text><text x=\"218\" y=\"72\">19</text>\n                </g>\n                <rect x=\"14\" y=\"84\" width=\"64\" height=\"20\" rx=\"2\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.24\" stroke-width=\"1\"/>\n                <text x=\"46\" y=\"96.5\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.72\">TAT · WT · RT</text>\n                <rect x=\"88\" y=\"84\" width=\"64\" height=\"20\" rx=\"2\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.24\" stroke-width=\"1\"/>\n                <text x=\"120\" y=\"96.5\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.72\">9 ALGOS</text>\n                <rect x=\"162\" y=\"84\" width=\"64\" height=\"20\" rx=\"2\" fill=\"var(--bg-elevated)\" stroke=\"var(--accent)\" stroke-width=\"1\"/>\n                <text x=\"194\" y=\"96.5\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"var(--accent)\">HTML EXPORT</text>\n                <text x=\"120\" y=\"124\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">REAL-TIME GANTT &amp; READY QUEUE</text>\n              </svg>"
+      },
+      {
+            "id": "passkey-forge",
+            "number": "09",
+            "category": "fullstack",
+            "fileTag": "FILE 09 / WEB / SECURITY",
+            "year": "2025",
+            "meta": [
+                  [
+                        "Role",
+                        "Creator &amp; Security Tool Dev"
+                  ],
+                  [
+                        "Category",
+                        "Full-Stack"
+                  ],
+                  [
+                        "Runtime",
+                        "Zero-Server Client"
+                  ]
+            ],
+            "title": "PassKey Forge",
+            "subtitle": "Client-Side Password Security &amp; Analysis Toolkit",
+            "summary": "A zero-server password security toolkit running entirely in the browser. Combines real-time <code class=\"font-mono text-xs ink\">zxcvbn</code> strength analysis, entropy &amp; crack-time estimation, cryptographically secure Web Crypto generation, and privacy-preserving breach checking.",
+            "archLabel": "Architecture",
+            "archBody": "Single-file vanilla JavaScript (<code class=\"font-mono text-xs ink\">PasswordToolkit</code> class) architecture with zero build step, debounced analysis (100ms), result caching, XSS-safe input escaping, and WCAG AA accessibility. Uses HaveIBeenPwned k-anonymity so only the first 5 characters of a SHA-1 hash ever leave the device.",
+            "highlights": [
+                  "Generates 6–64 char passwords across Standard, Passphrase, PIN, and Memorable syllable modes using <code class=\"font-mono text-xs ink\">crypto.getRandomValues()</code>.",
+                  "Real-time entropy in bits and crack-time projections across throttled online, unthrottled online, slow offline, and fast offline attack models.",
+                  "Dark/light theme persistence, responsive layout, clipboard fallbacks, and sub-50ms password analysis with zero tracking."
+            ],
+            "stack": [
+                  "Vanilla JS (ES6+)",
+                  "Web Crypto API",
+                  "zxcvbn",
+                  "HIBP k-Anonymity",
+                  "Tailwind CSS"
+            ],
+            "links": [
+                  {
+                        "href": "https://passkeyforge.netlify.app",
+                        "label": "Live Demo ↗"
+                  },
+                  {
+                        "href": "https://github.com/sushil930/PassKeyForge",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"20\" y=\"28\" width=\"200\" height=\"32\" rx=\"4\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.32\" stroke-width=\"1.2\"/>\n                <text x=\"34\" y=\"48\" font-family=\"IBM Plex Mono, monospace\" font-size=\"11\" letter-spacing=\"3\" fill=\"currentColor\" fill-opacity=\"0.72\">••••••••••••</text>\n                <rect x=\"176\" y=\"36\" width=\"32\" height=\"16\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1\"/>\n                <text x=\"192\" y=\"46.5\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"var(--accent)\">COPY</text>\n                <!-- strength bar -->\n                <rect x=\"20\" y=\"70\" width=\"47\" height=\"5\" rx=\"2\" fill=\"var(--accent)\"/>\n                <rect x=\"71\" y=\"70\" width=\"47\" height=\"5\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.75\"/>\n                <rect x=\"122\" y=\"70\" width=\"47\" height=\"5\" rx=\"2\" fill=\"var(--accent)\" fill-opacity=\"0.5\"/>\n                <rect x=\"173\" y=\"70\" width=\"47\" height=\"5\" rx=\"2\" fill=\"currentColor\" fill-opacity=\"0.16\"/>\n                <text x=\"20\" y=\"92\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.58\">ENTROPY · ZXCVBN · HIBP K-ANON</text>\n                <text x=\"120\" y=\"122\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">100% CLIENT-SIDE · WEB CRYPTO API</text>\n              </svg>"
+      },
+      {
+            "id": "totp-vault",
+            "number": "10",
+            "category": "fullstack",
+            "fileTag": "FILE 10 / EXTENSION / 2FA",
+            "year": "2025",
+            "meta": [
+                  [
+                        "Role",
+                        "Creator &amp; Extension Dev"
+                  ],
+                  [
+                        "Category",
+                        "Full-Stack"
+                  ],
+                  [
+                        "Platform",
+                        "Chrome Extension"
+                  ]
+            ],
+            "title": "TOTP Vault",
+            "subtitle": "Encrypted 2FA Authenticator Chrome Extension",
+            "summary": "A lightweight, dark-mode Chrome extension for generating and managing Time-based One-Time Passwords (TOTP) directly inside the browser toolbar — eliminating the need to reach for a phone during 2FA sign-ins.",
+            "archLabel": "Architecture",
+            "archBody": "Built with HTML5, CSS3, and ES6+ JavaScript using <code class=\"font-mono text-xs ink\">otplib</code> for RFC-compliant TOTP code generation. Secrets are encrypted client-side via the native Web Crypto API before persisting to <code class=\"font-mono text-xs ink\">chrome.storage.local</code>.",
+            "highlights": [
+                  "Web Crypto API encryption protects stored TOTP secrets inside Chrome's local extension storage.",
+                  "One-click account card copy with instant confirmation feedback and live visual refresh countdown progress bar.",
+                  "Simple account setup form, confirmation-guarded deletion, and clean dark-themed popup UI."
+            ],
+            "stack": [
+                  "JavaScript (ES6+)",
+                  "Web Crypto API",
+                  "otplib",
+                  "Chrome Storage API",
+                  "HTML5 / CSS3"
+            ],
+            "links": [
+                  {
+                        "href": "https://github.com/sushil930/TOTP-Vault",
+                        "label": "View on GitHub ↗"
+                  }
+            ],
+            "svg": "<svg viewBox=\"0 0 240 130\" class=\"w-full max-w-[240px] h-auto\" aria-hidden=\"true\">\n                <rect x=\"44\" y=\"14\" width=\"152\" height=\"94\" rx=\"6\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-opacity=\"0.32\" stroke-width=\"1.2\"/>\n                <rect x=\"56\" y=\"28\" width=\"128\" height=\"30\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.18\" stroke-width=\"1\"/>\n                <text x=\"66\" y=\"40\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"currentColor\" fill-opacity=\"0.52\">GITHUB</text>\n                <text x=\"66\" y=\"52\" font-family=\"IBM Plex Mono, monospace\" font-size=\"11\" font-weight=\"500\" letter-spacing=\"1.5\" fill=\"currentColor\" fill-opacity=\"0.85\">482 910</text>\n                <rect x=\"56\" y=\"66\" width=\"128\" height=\"28\" rx=\"3\" fill=\"none\" stroke=\"var(--accent)\" stroke-opacity=\"0.55\" stroke-width=\"1\"/>\n                <text x=\"66\" y=\"77\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.2\" fill=\"var(--accent)\">GOOGLE</text>\n                <text x=\"66\" y=\"88\" font-family=\"IBM Plex Mono, monospace\" font-size=\"10.5\" font-weight=\"500\" letter-spacing=\"1.5\" fill=\"currentColor\" fill-opacity=\"0.82\">731 044</text>\n                <!-- timer bar -->\n                <rect x=\"56\" y=\"99\" width=\"128\" height=\"3\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\"0.14\"/>\n                <rect x=\"56\" y=\"99\" width=\"84\" height=\"3\" rx=\"1.5\" fill=\"var(--accent)\"/>\n                <text x=\"120\" y=\"124\" text-anchor=\"middle\" font-family=\"IBM Plex Mono, monospace\" font-size=\"6.5\" fill=\"currentColor\" fill-opacity=\"0.45\">ENCRYPTED 2FA · CHROME EXTENSION</text>\n              </svg>"
+      }
+];
+
+      const listEl = document.getElementById('dossier-list');
+      const emptyEl = document.getElementById('empty-state');
+      const emptyQueryEl = document.getElementById('empty-query');
+      const countEl = document.getElementById('visible-count');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const searchInput = document.getElementById('archive-search');
+      const clearBtn = document.getElementById('archive-search-clear');
+      const expandAllBtn = document.getElementById('expand-all-btn');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      const rowNodes = new Map();
+      const loadedCommits = new Set();
+
+      function escapeHtml(str) {
+        const span = document.createElement('span');
+        span.textContent = String(str || '');
+        return span.innerHTML;
+      }
+
+      function formatRelativeTime(iso) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+        if (diffSec < 60) return 'just now';
+        if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
+        if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+        if (diffSec < 604800) return Math.floor(diffSec / 86400) + 'd ago';
+        if (diffSec < 2592000) return Math.floor(diffSec / 604800) + 'w ago';
+        return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      async function fetchLatestCommit(slug) {
+        const cacheKey = 'sp-commit:' + slug;
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.ts < 5 * 60 * 1000) return cached.data;
+        } catch (e) {}
+        try {
+          const res = await fetch('https://api.github.com/repos/' + slug + '/commits?per_page=1', {
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!res.ok) return null;
+          const items = await res.json();
+          const item = Array.isArray(items) ? items[0] : null;
+          if (!item || !item.sha || !item.commit) return null;
+          const data = {
+            sha: item.sha.slice(0, 7),
+            message: String(item.commit.message || '').split('\n')[0].trim(),
+            date: (item.commit.author && item.commit.author.date) || (item.commit.committer && item.commit.committer.date) || '',
+            url: item.html_url || ('https://github.com/' + slug)
+          };
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
+          return data;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function loadCommitForRow(project, rowEl) {
+        if (loadedCommits.has(project.id)) return;
+        const ghLink = (project.links || []).find((l) => /^https?:\/\/github\.com\/[^/]+\/[^/#?]+\/?$/i.test(l.href));
+        if (!ghLink) return;
+        const m = ghLink.href.match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)\/?$/i);
+        if (!m) return;
+        const slug = m[1] + '/' + m[2];
+        loadedCommits.add(project.id);
+
+        const slot = rowEl.querySelector('[data-commit-slot]');
+        if (!slot) return;
+        fetchLatestCommit(slug).then((data) => {
+          if (!data) return;
+          slot.href = data.url;
+          slot.title = 'Latest commit on ' + slug;
+          slot.innerHTML =
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="muted group-hover:text-[var(--accent)] transition-colors shrink-0" aria-hidden="true">' +
+            '<line x1="6" y1="3" x2="6" y2="15"></line>' +
+            '<circle cx="18" cy="6" r="3"></circle>' +
+            '<circle cx="6" cy="18" r="3"></circle>' +
+            '<path d="M18 9a9 9 0 0 1-9 9"></path>' +
+            '</svg>' +
+            '<span class="muted uppercase tracking-[0.08em] text-[10px] shrink-0">Latest commit</span>' +
+            '<span class="accent shrink-0">' + escapeHtml(data.sha) + '</span>' +
+            '<span class="ink-2 truncate min-w-0 flex-1">' + escapeHtml(data.message || 'Updated repository') + '</span>' +
+            (data.date ? '<span class="muted shrink-0">' + escapeHtml(formatRelativeTime(data.date)) + '</span>' : '') +
+            '<span class="muted group-hover:text-[var(--accent)] transition-colors shrink-0" aria-hidden="true">↗</span>';
+          slot.classList.remove('hidden');
+          slot.classList.add('flex');
+        });
+      }
+
+      function setRowOpen(rowEl, project, open) {
+        rowEl.setAttribute('data-open', open ? 'true' : 'false');
+        const btn = rowEl.querySelector('.arch-row-trigger');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) loadCommitForRow(project, rowEl);
+        syncExpandAllLabel();
+      }
+
+      function syncExpandAllLabel() {
+        const visibleRows = Array.from(rowNodes.values()).filter((el) => !el.classList.contains('is-hidden'));
+        const allOpen = visibleRows.length > 0 && visibleRows.every((el) => el.getAttribute('data-open') === 'true');
+        expandAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      }
+
+      // Render ledger rows
+      const hashTarget = window.location.hash.replace(/^#/, '');
+      PROJECTS.forEach((p, i) => {
+        const row = document.createElement('article');
+        row.id = p.id;
+        row.className = 'arch-row';
+        row.dataset.category = p.category;
+        row.dataset.search = [p.title, p.subtitle, p.summary, p.archBody, p.stack.join(' '), CATEGORY_LABELS[p.category]].join(' ').toLowerCase();
+
+        const initialOpen = hashTarget ? hashTarget === p.id : i === 0;
+        row.setAttribute('data-open', initialOpen ? 'true' : 'false');
+
+        const quickLinksHtml = p.links.map((l) => {
+          const shortLabel = l.label.includes('Live Demo') ? 'Demo ↗' : (l.label.includes('Release') ? 'v1.0.0 ↗' : 'GitHub ↗');
+          return '<a href="' + l.href + '" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] ink-2 hover:text-[var(--accent)] transition-colors whitespace-nowrap">' + shortLabel + '</a>';
+        }).join('<span class="muted">·</span>');
+
+        const metaHtml = p.meta.map(([k, v]) => (
+          '<div class="flex justify-between gap-3 py-1.5 rule-b text-[11px] font-mono">' +
+          '<span class="muted">' + escapeHtml(k) + '</span>' +
+          '<span class="ink text-right">' + escapeHtml(v) + '</span>' +
+          '</div>'
+        )).join('');
+
+        const highlightsHtml = p.highlights.map((h) => (
+          '<li class="flex gap-3 text-sm leading-relaxed ink-2"><span class="font-mono accent shrink-0">→</span><span>' + h + '</span></li>'
+        )).join('');
+
+        const stackHtml = p.stack.map((s) => (
+          '<span class="px-2 py-0.5 font-mono text-[10px] rule-all surface ink-2">' + escapeHtml(s) + '</span>'
+        )).join('');
+
+        const actionBtnsHtml = p.links.map((l, li) => {
+          const cls = li === p.links.length - 1 ? 'btn-primary' : 'btn-secondary';
+          return '<a href="' + l.href + '" target="_blank" rel="noopener noreferrer" class="' + cls + ' font-mono text-[11px] uppercase tracking-wider px-4 py-2 text-center">' + l.label + '</a>';
+        }).join('');
+
+        row.innerHTML =
+          '<h2 class="sr-only">' + escapeHtml(p.title) + ' — ' + escapeHtml(p.subtitle) + '</h2>' +
+          '<div class="arch-row-head">' +
+            '<button type="button" class="arch-row-trigger group" aria-expanded="' + (initialOpen ? 'true' : 'false') + '" aria-controls="drawer-' + p.id + '">' +
+              '<span class="block font-mono">' +
+                '<span class="block arch-row-num text-xs font-medium tabular-nums">' + p.number + '</span>' +
+                '<span class="block text-[10px] muted mt-0.5">' + p.year + '</span>' +
+              '</span>' +
+              '<span class="block min-w-0">' +
+                '<span class="block text-[20px] font-semibold tracking-[-0.02em] leading-snug ink group-hover:text-[var(--accent)] transition-colors truncate">' + escapeHtml(p.title) + '</span>' +
+                '<span class="block text-[13px] muted truncate mt-0.5">' + escapeHtml(p.subtitle) + '</span>' +
+              '</span>' +
+              '<span class="block font-mono text-[11px] ink-2 truncate">' + escapeHtml(p.stack.slice(0, 3).join(' · ')) + '</span>' +
+              '<span class="block font-mono text-[10px] uppercase tracking-[0.12em] accent">' + (CATEGORY_LABELS[p.category] || p.category) + '</span>' +
+            '</button>' +
+            '<div class="flex items-center justify-end gap-2">' + quickLinksHtml + '</div>' +
+            '<button type="button" class="arch-plus justify-self-end cursor-pointer" aria-label="Toggle details for ' + escapeHtml(p.title) + '"></button>' +
+          '</div>' +
+          '<div class="arch-drawer" id="drawer-' + p.id + '">' +
+            '<div class="arch-drawer-inner">' +
+              '<div class="arch-drawer-content px-3.5 pb-9 pt-4 rule-t grid grid-cols-12 gap-8">' +
+                '<div class="col-span-4 flex flex-col justify-between gap-6">' +
+                  '<div class="surface-subtle rule-all p-5 flex flex-col gap-3">' +
+                    '<div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] muted">' +
+                      '<span>' + escapeHtml(p.fileTag) + '</span>' +
+                      '<span>' + p.year + '</span>' +
+                    '</div>' +
+                    '<div class="py-2 flex items-center justify-center">' + p.svg + '</div>' +
+                  '</div>' +
+                  '<div>' + metaHtml + '</div>' +
+                '</div>' +
+                '<div class="col-span-8 flex flex-col justify-between gap-6">' +
+                  '<div class="space-y-5">' +
+                    '<p class="text-[15px] leading-relaxed ink-2 max-w-[66ch]">' + p.summary + '</p>' +
+                    '<div class="arch-note-rail">' +
+                      '<div class="font-mono text-[10px] uppercase tracking-[0.14em] muted mb-1.5">' + escapeHtml(p.archLabel) + '</div>' +
+                      '<p class="text-sm leading-relaxed ink-2">' + p.archBody + '</p>' +
+                    '</div>' +
+                    '<div>' +
+                      '<div class="font-mono text-[10px] uppercase tracking-[0.14em] muted mb-2.5">Key Highlights</div>' +
+                      '<ul class="space-y-2">' + highlightsHtml + '</ul>' +
+                    '</div>' +
+                    '<a href="#" target="_blank" rel="noopener noreferrer" data-commit-slot class="hidden font-mono text-[11px] leading-snug py-1 group items-center gap-2 min-w-0 hover:text-[var(--accent)] transition-colors"></a>' +
+                  '</div>' +
+                  '<div class="pt-4 rule-t flex items-center justify-between gap-4">' +
+                    '<div class="flex flex-wrap gap-1.5">' + stackHtml + '</div>' +
+                    '<div class="flex items-center gap-2 shrink-0">' + actionBtnsHtml + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        const triggerBtn = row.querySelector('.arch-row-trigger');
+        const plusBtn = row.querySelector('.arch-plus');
+        const toggle = () => {
+          const isOpen = row.getAttribute('data-open') === 'true';
+          setRowOpen(row, p, !isOpen);
+        };
+        if (triggerBtn) triggerBtn.addEventListener('click', toggle);
+        if (plusBtn) plusBtn.addEventListener('click', toggle);
+
+        listEl.appendChild(row);
+        rowNodes.set(p.id, row);
+        if (initialOpen) loadCommitForRow(p, row);
+      });
+
+      if (hashTarget && rowNodes.has(hashTarget)) {
+        const targetRow = rowNodes.get(hashTarget);
+        setTimeout(() => targetRow.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+
+      window.addEventListener('hashchange', () => {
+        const targetId = window.location.hash.replace(/^#/, '');
+        const project = PROJECTS.find((p) => p.id === targetId);
+        const targetRow = rowNodes.get(targetId);
+        if (project && targetRow) {
+          setRowOpen(targetRow, project, true);
+          targetRow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      function applyFilters() {
+        let visible = 0;
+        const q = searchQuery.trim().toLowerCase();
+        PROJECTS.forEach((p) => {
+          const row = rowNodes.get(p.id);
+          if (!row) return;
+          const catMatch = activeFilter === 'all' || p.category === activeFilter;
+          const textMatch = !q || row.dataset.search.includes(q);
+          const show = catMatch && textMatch;
+          row.classList.toggle('is-hidden', !show);
+          if (show) visible++;
+        });
+
+        countEl.textContent = String(visible).padStart(2, '0');
+        const isEmpty = visible === 0;
+        emptyEl.classList.toggle('hidden', !isEmpty);
+        if (isEmpty && emptyQueryEl) {
+          emptyQueryEl.textContent = q ? '"' + searchQuery.trim() + '"' : 'this filter';
+        }
+        syncExpandAllLabel();
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        clearBtn.classList.toggle('hidden', !searchQuery);
+        applyFilters();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearBtn.classList.add('hidden');
+        applyFilters();
+        searchInput.focus();
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        activeFilter = 'all';
+        searchInput.value = '';
+        searchQuery = '';
+        clearBtn.classList.add('hidden');
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false'));
+        applyFilters();
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        const visibleRows = PROJECTS.filter((p) => !rowNodes.get(p.id).classList.contains('is-hidden'));
+        const allOpen = visibleRows.every((p) => rowNodes.get(p.id).getAttribute('data-open') === 'true');
+        visibleRows.forEach((p) => setRowOpen(rowNodes.get(p.id), p, !allOpen));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          const tag = (document.activeElement && document.activeElement.tagName) || '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+          if (searchInput.value) {
+            searchInput.value = '';
+            searchQuery = '';
+            clearBtn.classList.add('hidden');
+            applyFilters();
+          } else {
+            searchInput.blur();
+          }
+        }
+      });
+
+      syncExpandAllLabel();
+    })();
+  </script>
+</body>
+</html>
