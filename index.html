@@ -8,16 +8,18 @@
     name="description"
     content="Sushil Patel — Full-Stack Engineer based in Bilaspur. A little obsessive about getting things right."
   />
+  <link rel="icon" type="image/webp" href="assets/avatar-popout.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,50..100,0..1;1,9..144,300..500,50..100,0..1&display=swap"
     rel="stylesheet"
   />
 
   <style>
     :root {
+      /* Palette */
       --bg-light: #f3f2ef;
       --bg-mid: #e6e5e2;
       --bg-deep: #d6d5d1;
@@ -26,7 +28,30 @@
       --muted: #52524e;
       --rim: #131312;
       --cta-bg: #111110;
+      --cta-hover: #1b1b19;
       --cta-ink: #f7f7f4;
+
+      /* Typography tokens */
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-display: clamp(1.4rem, 5.2vw, 4.75rem);
+      --text-body: clamp(0.95rem, 1.25vw, 1.05rem);
+      --text-cta: 0.9rem;
+      --leading-display: 1.26;
+      --leading-body: 1.62;
+      --tracking-display: -0.025em;
+      --tracking-body: -0.005em;
+
+      --text-kicker: 0.74rem;
+      --text-chip: 0.74rem;
+      --text-card-body: 0.86rem;
+      --text-card-cta: 0.76rem;
+
+      /* Shape, spacing & motion tokens */
+      --radius-card: 20px;
+      --radius-plate: 13px;
+      --space-tagline: clamp(1.55rem, 2.8vw, 2.3rem);
+      --space-cta: clamp(1.75rem, 3.1vw, 2.5rem);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -39,7 +64,7 @@
     }
 
     html {
-      height: 100%;
+      scroll-behavior: smooth;
       background-color: var(--bg-mid);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
@@ -51,7 +76,7 @@
       min-height: 100svh;
       position: relative;
       overflow-x: clip;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       background:
         radial-gradient(120% 90% at 14% 8%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 58%),
         linear-gradient(128deg, var(--bg-light) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
@@ -110,14 +135,15 @@
       text-align: center;
     }
 
-    /* Editorial serif headline */
+    /* Editorial soft-serif headline (calm & playful) */
     .hero-title {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-family: var(--font-display);
       font-optical-sizing: auto;
-      font-weight: 400;
-      font-size: clamp(1.5rem, 5.6vw, 5.05rem);
-      line-height: 1.18;
-      letter-spacing: -0.03em;
+      font-weight: 380;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: var(--text-display);
+      line-height: var(--leading-display);
+      letter-spacing: var(--tracking-display);
       color: var(--ink);
       width: 100%;
       max-width: 100%;
@@ -132,7 +158,14 @@
       animation: heroRise 0.78s var(--ease-out) forwards;
     }
 
+    .hero-line:nth-child(1) {
+      position: relative;
+      z-index: 2;
+    }
+
     .hero-line:nth-child(2) {
+      position: relative;
+      z-index: 1;
       animation-delay: 0.09s;
     }
 
@@ -143,8 +176,9 @@
     .muted-italic {
       font-style: italic;
       color: var(--ink-italic);
-      font-weight: 400;
-      padding-right: 0.07em;
+      font-weight: 360;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      padding-right: 0.08em;
     }
 
     .hero-line:nth-child(2) .muted-italic {
@@ -162,6 +196,30 @@
       display: inline-block;
       margin-left: 0.02em;
       color: var(--ink);
+    }
+
+    /* Floating 3D Rocket replacing the 2nd pill */
+    .pill-rocket {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.18em;
+      height: 1.18em;
+      margin-inline: 0.04em;
+      vertical-align: middle;
+      transform: translateY(-0.05em);
+      transition: transform 0.35s var(--ease-out);
+      cursor: default;
+    }
+
+    .pill-rocket img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(17, 17, 16, 0.2));
+      transition: filter 0.35s var(--ease-out);
     }
 
     /* Inline bordered image capsules — sized in em so ratios lock to type scale */
@@ -183,12 +241,40 @@
         0 9px 18px -5px rgba(17, 17, 16, 0.22),
         6px 18px 32px -8px rgba(17, 17, 16, 0.14);
       transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-      will-change: transform;
     }
 
     .pill--avatar {
       margin-right: 0;
-      background-color: #f5f7f1;
+      overflow: visible;
+      background: radial-gradient(88% 82% at 50% 24%, #fafaf7 0%, #e7e6e1 68%, #d4d3cd 100%);
+      z-index: 3;
+    }
+
+    .pill-inner-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Shared exact coordinates so inner clipped body and popped head align to the sub-pixel */
+    .avatar-layer {
+      position: absolute;
+      left: 50%;
+      bottom: -0.02em;
+      width: 1.38em !important;
+      height: 1.38em !important;
+      transform: translateX(-50%);
+      object-fit: contain !important;
+      pointer-events: none;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    /* Upper head & hair float cleanly over the pill's top dark border for a 3D pop-out effect */
+    .avatar-pop {
+      z-index: 2;
+      clip-path: inset(-25% -25% 48% -25%);
     }
 
     .pill img {
@@ -197,6 +283,10 @@
       display: block;
       object-fit: cover;
       object-position: center;
+    }
+
+    .pill--bilaspur img {
+      filter: contrast(1.08) saturate(1.06);
     }
 
     .pill::after {
@@ -211,40 +301,42 @@
     }
 
     .pill--avatar::after {
+      z-index: 1;
       box-shadow:
         inset 0 1px 2px rgba(255, 255, 255, 0.55),
-        inset 0 0 14px rgba(17, 17, 16, 0.12);
+        inset 0 -8px 14px rgba(17, 17, 16, 0.12);
     }
 
     /* Tagline */
     .tagline {
-      margin-top: clamp(1.45rem, 2.7vw, 2.2rem);
-      max-width: min(90vw, 82ch);
-      font-size: clamp(0.84rem, 1.0vw, 0.95rem);
+      margin-top: var(--space-tagline);
+      max-width: min(90vw, 68ch);
+      font-size: var(--text-body);
       font-weight: 400;
-      line-height: 1.62;
-      letter-spacing: -0.005em;
+      line-height: var(--leading-body);
+      letter-spacing: var(--tracking-body);
       color: var(--muted);
+      text-wrap: balance;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(14px);
       animation: heroRise 0.72s var(--ease-out) 0.26s forwards;
     }
 
     /* Primary pill CTA */
     .cta {
-      margin-top: clamp(1.7rem, 3.1vw, 2.45rem);
+      margin-top: var(--space-cta);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
-      padding: 0.88rem 1.65rem;
+      padding: 0.9rem 1.7rem;
       border-radius: 999px;
       background-color: var(--cta-bg);
       color: var(--cta-ink);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: var(--text-cta);
       font-weight: 500;
-      letter-spacing: -0.005em;
+      letter-spacing: var(--tracking-body);
       line-height: 1;
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow:
@@ -253,7 +345,7 @@
         4px 18px 34px -10px rgba(17, 17, 16, 0.2);
       transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background-color 0.25s ease;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(14px);
       animation: heroRise 0.72s var(--ease-out) 0.34s forwards;
     }
 
@@ -269,6 +361,662 @@
       transition: transform 0.28s var(--ease-out), opacity 0.25s ease;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Subtle scroll cue for upcoming sections below the fold */
+    .scroll-cue {
+      position: absolute;
+      bottom: clamp(1.35rem, 3.2vh, 2.25rem);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: auto;
+      opacity: 0;
+      animation: cueReveal 0.8s var(--ease-out) 0.6s forwards;
+      transition: color 0.25s ease;
+    }
+
+    .scroll-cue:hover {
+      color: var(--ink);
+    }
+
+    .scroll-cue:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+      border-radius: 6px;
+    }
+
+    .scroll-cue-line {
+      position: relative;
+      width: 1px;
+      height: 26px;
+      background-color: rgba(82, 82, 78, 0.28);
+      overflow: hidden;
+    }
+
+    .scroll-cue-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 45%;
+      background-color: var(--ink);
+      animation: scrollPulse 2.2s var(--ease-out) infinite;
+    }
+
+    /* ==============================
+       Projects Section (3-col editorial showcase)
+       ============================== */
+    .projects {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: clamp(2.25rem, 4.5vh, 3.5rem) clamp(1.25rem, 3.2vw, 2.5rem);
+      scroll-margin-top: 0;
+    }
+
+    .projects-header {
+      text-align: center;
+      max-width: 82ch;
+      margin: 0 auto clamp(2.1rem, 4.2vh, 2.9rem);
+    }
+
+    .projects-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 390;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.85rem, 3.65vw, 3.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .projects-title-line {
+      display: block;
+    }
+
+    .title-icon-tail {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .title-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.02em;
+      height: 1.02em;
+      margin-inline: 0.07em;
+      vertical-align: middle;
+      transform: translateY(-0.08em);
+    }
+
+    .title-icon--folder {
+      margin-right: 0;
+    }
+
+    .title-icon--laptop {
+      width: 1.06em;
+      height: 1.06em;
+    }
+
+    .title-icon--rocket {
+      width: 1.02em;
+      height: 1.02em;
+      margin-left: 0.05em;
+    }
+
+    .title-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(17, 17, 16, 0.16));
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .projects-subtitle {
+      margin: clamp(1.1rem, 2.1vh, 1.45rem) auto 0;
+      max-width: min(90vw, 88ch);
+      font-size: clamp(0.86rem, 1vw, 0.94rem);
+      line-height: 1.54;
+      letter-spacing: var(--tracking-body);
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    /* 3-Column Showcase Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 1.55vw, 1.35rem);
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(0.95rem, 1.35vw, 1.15rem);
+      border-radius: var(--radius-card);
+      background-color: rgba(251, 250, 247, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(19, 19, 18, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 10px 26px -14px rgba(17, 17, 16, 0.14),
+        0 2px 6px rgba(17, 17, 16, 0.03);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s var(--ease-out), background-color 0.25s ease;
+    }
+
+    .project-card.is-reveal-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .project-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s var(--ease-out), background-color 0.25s ease;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-head-text {
+      min-width: 0;
+    }
+
+    .project-kicker {
+      font-size: var(--text-kicker);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.32rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 420;
+      font-variation-settings: "SOFT" 70, "WONK" 0;
+      font-size: clamp(1.22rem, 1.55vw, 1.46rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-badge {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(19, 19, 18, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .card-badge svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .card-badge--indigo { background: #e8e9fa; color: #3940a3; }
+    .card-badge--coral  { background: #faeae5; color: #a8422b; }
+    .card-badge--sage   { background: #e5f1ea; color: #2b6b4a; }
+    .card-badge--slate  { background: #e6eaee; color: #314254; }
+    .card-badge--amber  { background: #f8efdf; color: #8c5c19; }
+    .card-badge--sky    { background: #e5eff9; color: #235887; }
+    .card-badge--plum   { background: #efe8f6; color: #5f3c87; }
+
+    .project-subtitle {
+      margin-top: 0.42rem;
+      font-size: var(--text-card-body);
+      line-height: 1.48;
+      color: var(--muted);
+      min-height: 2.55em;
+    }
+
+    .project-plate {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 8.1;
+      margin-top: 0.78rem;
+      border-radius: var(--radius-plate);
+      overflow: hidden;
+      background-color: #f4f2ea;
+      border: 1px solid rgba(19, 19, 18, 0.08);
+      box-shadow: inset 0 1px 2px rgba(17, 17, 16, 0.04);
+    }
+
+    .project-plate img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .card-spacer {
+      flex: 1;
+      min-height: 0.72rem;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.3rem;
+      list-style: none;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .stack-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.58rem;
+      border-radius: 999px;
+      font-size: var(--text-chip);
+      font-weight: 500;
+      color: var(--muted);
+      background-color: rgba(17, 17, 16, 0.045);
+      border: 1px solid rgba(17, 17, 16, 0.08);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .card-cta-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.44rem 0.86rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(19, 19, 18, 0.22);
+      background-color: rgba(255, 255, 255, 0.62);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-card-cta);
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: none;
+      transition: transform 0.22s var(--ease-out), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s var(--ease-out);
+    }
+
+    .card-cta-pill:focus-visible {
+      background-color: var(--cta-bg);
+      border-color: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+
+    .card-cta-pill .btn-arrow {
+      display: inline-block;
+      font-size: 0.92em;
+      opacity: 0.85;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .card-cta-pill:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Bottom Action Area */
+    .projects-more {
+      margin-top: clamp(2.25rem, 4.5vh, 3.1rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .projects-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: var(--cta-bg);
+      color: var(--cta-ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-cta);
+      font-weight: 500;
+      letter-spacing: var(--tracking-body);
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 22px -6px rgba(17, 17, 16, 0.34),
+        4px 18px 34px -10px rgba(17, 17, 16, 0.2);
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background-color 0.22s ease;
+    }
+
+    .projects-toggle-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Case-Study Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem);
+      background-color: rgba(20, 19, 17, 0.44);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      max-height: min(90svh, 920px);
+      overflow-y: auto;
+      padding: clamp(1.25rem, 3vw, 2.2rem);
+      border-radius: 28px;
+      background:
+        radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(145deg, #f5f4f0 0%, #eae9e4 100%);
+      border: 1.5px solid rgba(19, 19, 18, 0.18);
+      box-shadow:
+        0 28px 64px -18px rgba(17, 17, 16, 0.36),
+        0 10px 24px -10px rgba(17, 17, 16, 0.2);
+      transform: translateY(14px) scale(0.985);
+      transition: transform 0.3s var(--ease-out);
+      overscroll-behavior: contain;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-meta .project-num {
+      font-size: 1.12rem;
+      margin-right: 0.15rem;
+    }
+
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1.5px solid rgba(19, 19, 18, 0.18);
+      background-color: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .modal-close:hover {
+      background-color: var(--cta-bg);
+      border-color: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+
+    .modal-close:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .modal-plate {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 340px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #f4f2ea;
+      border: 2px solid var(--rim);
+      box-shadow: 0 10px 24px -10px rgba(17, 17, 16, 0.22);
+    }
+
+    .modal-plate img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #f4f2ea;
+    }
+
+    .modal-title {
+      margin-top: 1.45rem;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 390;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .modal-subtitle {
+      margin-top: 0.35rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .modal-role {
+      display: inline-flex;
+      margin-top: 0.85rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      background-color: rgba(17, 17, 16, 0.055);
+      border: 1px solid rgba(17, 17, 16, 0.1);
+    }
+
+    .modal-sections {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .modal-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-copy {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .modal-highlights {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .modal-highlights li {
+      position: relative;
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .modal-highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--ink-italic);
+    }
+
+    .modal-actions {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(17, 17, 16, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .modal-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.24s var(--ease-out), background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .modal-btn--primary {
+      background-color: var(--cta-bg);
+      color: var(--cta-ink);
+      border: 1.5px solid var(--cta-bg);
+      box-shadow: 0 8px 18px -6px rgba(17, 17, 16, 0.3);
+    }
+
+    .modal-btn--secondary {
+      background-color: rgba(255, 255, 255, 0.62);
+      color: var(--ink);
+      border: 1.5px solid rgba(19, 19, 18, 0.18);
+    }
+
+    .modal-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .modal-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .modal-nav-btn {
+      padding: 0.56rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(19, 19, 18, 0.16);
+      background-color: rgba(255, 255, 255, 0.55);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-nav-btn:hover {
+      background-color: rgba(17, 17, 16, 0.08);
+      border-color: rgba(19, 19, 18, 0.32);
+    }
+
+    .modal-nav-btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .pill:hover {
         transform: translateY(-0.1em) scale(1.045);
@@ -277,9 +1025,21 @@
           8px 22px 38px -10px rgba(17, 17, 16, 0.16);
       }
 
+      .pill--avatar:hover .avatar-layer {
+        transform: translateX(-50%) translateY(-0.04em) scale(1.04);
+      }
+
+      .pill-rocket:hover {
+        transform: translate(0.08em, -0.14em) scale(1.07);
+      }
+
+      .pill-rocket:hover img {
+        filter: drop-shadow(0 12px 18px rgba(17, 17, 16, 0.24));
+      }
+
       .cta:hover {
         transform: translateY(-2px);
-        background-color: #1b1b19;
+        background-color: var(--cta-hover);
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.18),
           0 14px 28px -6px rgba(17, 17, 16, 0.38),
@@ -290,32 +1050,160 @@
         transform: translate(2px, -2px);
         opacity: 1;
       }
+
+      .title-icon:hover img {
+        transform: translateY(-0.08em) scale(1.06);
+      }
+
+      .project-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(19, 19, 18, 0.24);
+        background-color: rgba(253, 252, 249, 0.96);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.92),
+          0 16px 34px -14px rgba(17, 17, 16, 0.18),
+          0 4px 12px rgba(17, 17, 16, 0.04);
+      }
+
+      .project-card:hover .project-plate img {
+        transform: scale(1.03);
+      }
+
+      .project-card:hover .card-cta-pill {
+        background-color: var(--cta-bg);
+        border-color: var(--cta-bg);
+        color: var(--cta-ink);
+        box-shadow: 0 6px 14px -6px rgba(17, 17, 16, 0.34);
+      }
+
+      .project-card:hover .card-cta-pill .btn-arrow {
+        transform: translate(1.5px, -1.5px);
+      }
+
+      .projects-toggle-btn:hover {
+        transform: translateY(-2px);
+        background-color: var(--cta-hover);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 14px 28px -6px rgba(17, 17, 16, 0.38),
+          6px 22px 40px -10px rgba(17, 17, 16, 0.22);
+      }
+
+      .modal-btn--primary:hover {
+        background-color: var(--cta-hover);
+        transform: translateY(-1px);
+      }
+
+      .modal-btn--secondary:hover {
+        border-color: rgba(19, 19, 18, 0.42);
+        background-color: rgba(255, 255, 255, 0.9);
+        transform: translateY(-1px);
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .projects-grid .stack-chip:nth-child(n + 3) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .projects-title {
+        font-size: clamp(1.58rem, 6.9vw, 2.35rem);
+        line-height: 1.28;
+      }
+
+      .project-subtitle {
+        min-height: 0;
+      }
+
+      .project-plate {
+        aspect-ratio: 16 / 9;
+      }
     }
 
     @media (max-width: 560px) {
       .hero {
-        padding-inline: 1rem;
+        padding-inline: 0.75rem;
       }
 
       .hero-title {
-        font-size: clamp(1.45rem, 6.2vw, 2.35rem);
-        line-height: 1.28;
+        font-size: clamp(1.55rem, 6.8vw, 2.65rem);
+        line-height: 1.3;
         letter-spacing: -0.025em;
       }
 
       .pill {
-        width: 1.26em;
-        height: 0.85em;
-        margin-inline: 0.06em;
+        width: 1.38em;
+        height: 0.93em;
+        margin-inline: 0.05em;
+      }
+
+      .pill-rocket {
+        width: 1.14em;
+        height: 1.14em;
+        margin-inline: 0.02em;
       }
 
       .tagline {
-        max-width: 34ch;
-        font-size: 0.84rem;
+        margin-top: 1.65rem;
+        max-width: 36ch;
+        font-size: 0.96rem;
+        line-height: 1.6;
+      }
+
+      .cta {
+        margin-top: 1.9rem;
+        padding: 0.95rem 1.75rem;
+        font-size: 0.94rem;
       }
 
       .tagline-break {
         display: none;
+      }
+
+      .filter-row {
+        gap: 0.38rem;
+      }
+
+      .filter-pill {
+        padding: 0.5rem 0.78rem;
+        font-size: 0.78rem;
+        gap: 0.28rem;
+      }
+
+      .filter-pill .count {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .tagline-break {
+        display: none;
+      }
+
+      .filter-row {
+        gap: 0.38rem;
+      }
+
+      .filter-pill {
+        padding: 0.5rem 0.78rem;
+        font-size: 0.78rem;
+        gap: 0.28rem;
+      }
+
+      .filter-pill .count {
+        font-size: 0.72rem;
       }
     }
 
@@ -330,18 +1218,81 @@
       }
     }
 
+    @keyframes cueReveal {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 6px);
+      }
+      to {
+        opacity: 0.85;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0% {
+        transform: translateY(-110%);
+        opacity: 0;
+      }
+      25% {
+        opacity: 1;
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(240%);
+        opacity: 0;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       .hero-line,
       .tagline,
-      .cta {
+      .cta,
+      .scroll-cue {
         animation: none;
         opacity: 1;
         transform: none;
       }
 
+      .project-card.is-reveal-pending {
+        opacity: 1;
+        transform: none;
+      }
+
+      .scroll-cue {
+        opacity: 0.85;
+        transform: translateX(-50%);
+      }
+
+      .scroll-cue-line::after {
+        animation: none;
+        height: 45%;
+        top: 28%;
+      }
+
       .pill,
+      .pill-rocket,
+      .pill-rocket img,
+      .avatar-layer,
       .cta,
-      .cta-arrow {
+      .cta-arrow,
+      .title-icon img,
+      .project-card,
+      .project-plate img,
+      .card-cta-pill,
+      .card-cta-pill .btn-arrow,
+      .projects-toggle-btn,
+      .modal-backdrop,
+      .modal-dialog,
+      .modal-btn,
+      .modal-close,
+      .modal-nav-btn {
         transition: none;
       }
     }
@@ -350,33 +1301,534 @@
 <body>
   <div class="atmosphere" aria-hidden="true"></div>
 
-  <main class="hero">
-    <h1 class="hero-title">
-      <span class="hero-line">
-        I'm <em class="muted-italic">Sushil</em> <span class="pill-tail"><span class="pill pill--avatar"><img src="assets/avatar-pill.webp" width="600" height="405" alt="Portrait of Sushil Patel" decoding="async" /></span><span class="punct">,</span></span>
-      </span>
-      <span class="hero-line">
-        a Full-Stack <span class="pill pill--craft" aria-hidden="true"><img src="assets/pill-craft.webp" width="600" height="405" alt="" decoding="async" /></span> <em class="muted-italic">Engineer</em>
-      </span>
-      <span class="hero-line">
-        based in Bilaspur <span class="pill pill--bilaspur" aria-hidden="true"><img src="assets/pill-bilaspur.webp" width="600" height="405" alt="" decoding="async" /></span>
-      </span>
-    </h1>
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="hero-line">
+          I'm <em class="muted-italic">Sushil</em> <span class="pill-tail"><span class="pill pill--avatar"><span class="pill-inner-clip"><img class="avatar-layer" src="assets/avatar-popout.webp" width="560" height="560" alt="Portrait of Sushil Patel" decoding="sync" /></span><img class="avatar-layer avatar-pop" src="assets/avatar-popout.webp" width="560" height="560" alt="" aria-hidden="true" decoding="sync" /></span><span class="punct">,</span></span>
+        </span>
+        <span class="hero-line">
+          a Full-Stack <span class="pill-rocket" aria-hidden="true"><img src="assets/rocket.webp" width="512" height="512" alt="" decoding="sync" /></span> <em class="muted-italic">Engineer</em>
+        </span>
+        <span class="hero-line">
+          based in Bilaspur <span class="pill pill--bilaspur" aria-hidden="true"><img src="assets/pill-bilaspur.webp" width="600" height="405" alt="" decoding="sync" /></span>
+        </span>
+      </h1>
 
-    <p class="tagline">
-      A little obsessive about getting things right.<br class="tagline-break" />
-      I'd rather take the time to get something right than rush through it just to get it done.
-    </p>
+      <p class="tagline">
+        A little obsessive about getting things right.<br class="tagline-break" />
+        I'd rather take the time to get something right than rush through it just to get it done.
+      </p>
 
-    <a
-      class="cta"
-      href="https://drive.google.com/file/d/19K8J_pLNz4qTX0U4OFgJPKqgiG50Hxhm/view?usp=sharing"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>View Resume</span>
-      <span class="cta-arrow" aria-hidden="true">↗</span>
-    </a>
+      <a
+        class="cta"
+        href="https://drive.google.com/file/d/19K8J_pLNz4qTX0U4OFgJPKqgiG50Hxhm/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>View Resume</span>
+        <span class="cta-arrow" aria-hidden="true">↗</span>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to selected projects">
+        <span>Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section id="projects" class="projects" aria-labelledby="projects-heading">
+      <header class="projects-header">
+        <h2 id="projects-heading" class="projects-title">
+          <span class="projects-title-line">
+            Selected Projects <span class="title-icon-tail"><span class="title-icon title-icon--folder" aria-hidden="true"><img src="assets/3d-folder.webp" width="360" height="360" alt="" decoding="async" /></span><span>,</span></span>
+          </span>
+          <span class="projects-title-line">
+            crafted with <em class="muted-italic">code</em> <span class="title-icon title-icon--laptop" aria-hidden="true"><img src="assets/3d-laptop.webp" width="360" height="360" alt="" decoding="async" /></span> &amp; care,
+          </span>
+          <span class="projects-title-line">
+            shipped to <em class="muted-italic">production</em> <span class="title-icon title-icon--rocket" aria-hidden="true"><img src="assets/rocket.webp" width="512" height="512" alt="" decoding="async" /></span>
+          </span>
+        </h2>
+        <p class="projects-subtitle">
+          A curated selection of full-stack products, applied AI pipelines, and native Linux tooling.<br class="tagline-break" />
+          Focusing on polished user experiences, performant architecture, and thoughtful craft.
+        </p>
+      </header>
+
+      <div id="projects-grid" class="projects-grid"></div>
+
+      <div class="projects-more">
+        <button id="projects-toggle" class="projects-toggle-btn" type="button" aria-expanded="false">
+          <span>View All Projects (7)</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
   </main>
+
+  <!-- Case-Study Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-topbar">
+        <div class="modal-meta">
+          <span id="modal-num" class="project-num"></span>
+          <span id="modal-cat"></span>
+          <span aria-hidden="true">·</span>
+          <span id="modal-year"></span>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close project details">&times;</button>
+      </div>
+
+      <div class="modal-plate">
+        <img id="modal-img" src="" alt="" />
+      </div>
+
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+      <span id="modal-role" class="modal-role"></span>
+
+      <div class="modal-sections">
+        <div>
+          <p class="modal-label">Overview</p>
+          <p id="modal-summary" class="modal-copy"></p>
+        </div>
+        <div>
+          <p class="modal-label">Architecture</p>
+          <p id="modal-arch" class="modal-copy"></p>
+        </div>
+        <div>
+          <p class="modal-label">Highlights</p>
+          <ul id="modal-highlights" class="modal-highlights"></ul>
+        </div>
+        <div>
+          <p class="modal-label">Stack</p>
+          <ul id="modal-stack" class="stack-list" style="margin-top: 0; flex-wrap: wrap;"></ul>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <div id="modal-links" class="modal-cta-group"></div>
+        <div class="modal-nav">
+          <button id="modal-prev" class="modal-nav-btn" type="button" aria-label="Previous project">← Prev</button>
+          <button id="modal-next" class="modal-nav-btn" type="button" aria-label="Next project">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const BADGE_META = {
+        'ai-career-forge': { cls: 'card-badge--indigo', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/><path d="M3 13h18"/></svg>' },
+        'vision-attend':   { cls: 'card-badge--coral',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>' },
+        'neural-net-sim':  { cls: 'card-badge--sage',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M6.8 10.8 10.2 7.2M6.8 13.2 10.2 16.8M13.8 7.2 17.2 10.8M13.8 16.8 17.2 13.2"/></svg>' },
+        'susi':            { cls: 'card-badge--slate',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 5 19 12 7 19 7 5"/></svg>' },
+        'docuguard-ai':    { cls: 'card-badge--amber',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.5 3 8.1 7 9.5 4-1.4 7-5 7-9.5V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></svg>' },
+        'resoursehub':     { cls: 'card-badge--sky',    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5a2.5 2.5 0 0 0 0 5H20"/><path d="M8 7h8M8 11h6"/></svg>' },
+        'habit-flow':      { cls: 'card-badge--plum',   svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="m14 17 2 2 4-4"/></svg>' }
+      };
+
+      const KICKER_LABELS = {
+        fullstack: 'FULL-STACK',
+        ai: 'AI / ML',
+        systems: 'SYSTEMS'
+      };
+
+      const CATEGORY_LABELS = {
+        fullstack: 'Full-Stack',
+        ai: 'AI / ML',
+        systems: 'Systems'
+      };
+
+      const PROJECTS = [
+        {
+          id: 'ai-career-forge',
+          cardBlurb: 'Resume parsing, AI scoring, tailored cover letters, and job matching in one toolkit.',
+          cardStack: ['Gemini AI', 'Firebase', 'React'],
+          number: '01',
+          title: 'AI Career Forge',
+          subtitle: 'AI Resume Optimizer, Builder & Job Matching Platform',
+          category: 'fullstack',
+          year: '2025',
+          role: 'Full-Stack & AI Engineer',
+          stack: ['React', 'TypeScript', 'Express.js', 'Firebase', 'Gemini AI'],
+          repoUrl: 'https://github.com/sushil930/AI-Career-Forge',
+          liveUrl: 'https://ai-career-forge.vercel.app',
+          image: 'assets/plate-ai-career-forge.svg',
+          imageAlt: 'AI Career Forge resume parsing, Gemini match score gauge, and cover letter pipeline diagram',
+          summary:
+            'A full-stack career toolkit that parses PDF/DOCX resumes, runs AI-powered feedback and scoring with Google Generative AI, builds polished resumes, matches candidates against job descriptions, and generates tailored cover letters.',
+          architecture:
+            'React + Vite + TypeScript client using shadcn/ui, Tailwind CSS, and TanStack Query connected to a TypeScript Express API. Firebase Auth ID tokens secure protected routes, Multer/Mammoth/pdf-parse handle document ingestion, and Firestore stores user resumes and match outputs.',
+          highlights: [
+            'End-to-end resume upload, PDF/DOCX parsing, AI analysis & scoring, and job-description matching workflows.',
+            'Built-in AI resume builder with downloadable outputs, cover letter generator, and curated resume tips.',
+            'Authenticated user dashboard with Firebase Admin token verification and Firestore persistence.'
+          ]
+        },
+        {
+          id: 'vision-attend',
+          cardBlurb: 'CPU-friendly face detection and recognition with cosine matching and CSV logs.',
+          cardStack: ['FastAPI', 'InsightFace', 'OpenCV'],
+          number: '02',
+          title: 'VisionAttend',
+          subtitle: 'Automated Facial Recognition Attendance System',
+          category: 'ai',
+          year: '2026',
+          role: 'ML & Backend Engineer',
+          stack: ['FastAPI', 'InsightFace', 'ONNX Runtime', 'OpenCV', 'Gradio'],
+          repoUrl: 'https://github.com/sushil930/Vision-Based-Automated-Attendance-System',
+          image: 'assets/plate-vision-attend.webp',
+          imageAlt: 'Monochrome sculptural profile inside matte viewfinder frame with five vermilion landmark calibration dots',
+          summary:
+            'Real-time multi-face detection and identity verification system built for CPU-constrained environments using InsightFace (buffalo_l), SCRFD, and ArcFace embeddings.',
+          architecture:
+            'Extracts 512-dimensional normalized embeddings via ONNX Runtime, matches incoming frames against a registered gallery using vectorized cosine similarity, and exports auditable CSV attendance logs.',
+          highlights: [
+            'High-accuracy face detection (SCRFD) and recognition (ArcFace) running reliably on CPU via ONNX Runtime.',
+            'Configurable cosine-similarity threshold to balance false-accept and false-reject rates.',
+            'Instant structured CSV attendance export paired with an interactive Gradio & FastAPI interface.'
+          ]
+        },
+        {
+          id: 'neural-net-sim',
+          cardBlurb: 'Interactive network canvas for stepping through layers, weights, and gradients.',
+          cardStack: ['TypeScript', 'Vite', 'SVG'],
+          number: '03',
+          title: 'Neural Network Simulator',
+          subtitle: 'Interactive Backpropagation & Training Visualizer',
+          category: 'ai',
+          year: '2026',
+          role: 'Creator & Frontend Engineer',
+          stack: ['React', 'TypeScript', 'Vite', 'Tailwind v4', 'SVG Animation'],
+          repoUrl: 'https://github.com/sushil930/Neural-Network-simulators',
+          liveUrl: 'https://neural-network-simulators.vercel.app',
+          image: 'assets/plate-neural-net.svg',
+          imageAlt: 'Interactive neural network topology diagram highlighting forward and backward propagation paths',
+          summary:
+            'An interactive feedforward neural network simulator built with React, Vite, TypeScript, Tailwind CSS v4, and animated SVG edges. Configure hidden layers, tune weights inline, and step through every training phase with live activations and gradients.',
+          architecture:
+            'Central useNeuralNetwork hook owns the simulation state machine, forward/error/backward/update phase scheduler, auto-play epochs, and buffered 500-entry training log. Pure math helpers implement sigmoid activations, derivatives, and MSE loss.',
+          highlights: [
+            'Draggable, zoomable SVG network canvas supporting 1–4 hidden layers (1–5 neurons each) with animated forward, backward, and update pulses.',
+            'Click any neuron to inspect net input, activation, gradient, and bias, or click any edge to edit its weight inline via popover.',
+            'Includes phase-filterable "Log & Formulas" education view, guided onboarding tutorial tour, and auto-play/step playback controls.'
+          ]
+        },
+        {
+          id: 'susi',
+          cardBlurb: 'Lightweight native Linux video player built on GTK4, libmpv, and OpenGL.',
+          cardStack: ['Rust', 'GTK4', 'libmpv'],
+          number: '04',
+          title: 'susi',
+          subtitle: 'Native Linux Desktop Media Player',
+          category: 'systems',
+          year: '2026',
+          role: 'Creator & Systems Engineer',
+          stack: ['Rust', 'GTK4', 'libmpv', 'OpenGL / GLArea', 'Linux Packaging'],
+          repoUrl: 'https://github.com/sushil930/susi',
+          image: 'assets/plate-susi.webp',
+          imageAlt: 'susi native GTK4 desktop media player frame with floating dark translucent control dock',
+          summary:
+            'Lightweight, dark-themed GTK4 desktop video player for Linux powered by libmpv and OpenGL (GLArea). Ships prebuilt .deb, .rpm, .pkg.tar.zst, and universal tarball packages in GitHub Releases (v1.0.0).',
+          architecture:
+            'Hardware-accelerated decoding via libmpv (hwdec=auto-safe) rendered into a GTK4 GLArea, supporting both libmpv.so.2 and libmpv.so.1 across modern and LTS Linux distributions (GTK >= 4.6).',
+          highlights: [
+            'Embedded audio/subtitle switching, automatic folder subtitle discovery (.srt, .ass, .ssa, .vtt, .sub), and drag-and-drop playlists.',
+            'Gesture controls with auto-hiding dock/cursor after 2.5s idle, draggable borderless PiP, and PNG frame export to ~/Pictures/Screenshots.',
+            'Variable playback speed (0.25x–2.0x), cross-session resume memory, and native Debian/Fedora/Arch/universal installers.'
+          ]
+        },
+        {
+          id: 'docuguard-ai',
+          cardBlurb: 'Browser-local document risk classifier and review queue with zero server history.',
+          cardStack: ['Django', 'scikit-learn', 'React'],
+          number: '05',
+          title: 'DocuGuard AI',
+          subtitle: 'Browser-Local Document Risk Classifier & Triage App',
+          category: 'ai',
+          year: '2026',
+          role: 'Full-Stack & AI Engineer',
+          stack: ['React', 'TypeScript', 'Django REST', 'scikit-learn', 'Gemini / Groq'],
+          repoUrl: 'https://github.com/sushil930/AI_Document_Risk_Classifier',
+          liveUrl: 'https://ai-document-risk-classifier.vercel.app',
+          image: 'assets/plate-docuguard.svg',
+          imageAlt: 'DocuGuard AI document triage flow from PDF/DOCX extraction to TF-IDF risk priority and IndexedDB storage',
+          summary:
+            'A browser-local document triage and review application accepting PDF, DOCX, and TXT uploads. Extracts text and runs a local scikit-learn TF-IDF classifier via Django, then stores file copies, reports, and review decisions exclusively in browser IndexedDB.',
+          architecture:
+            'React + TypeScript + TanStack Query frontend paired with a transient Django REST API (PyMuPDF & python-docx extraction) that processes uploads in memory without persisting server-side document history. Optional structured LLM review and Ask AI Q&A use Google Gemini with Groq Cloud fallback.',
+          highlights: [
+            'Classifies documents into Low, Medium, or High review priority with class scores, influential terms, and similar-example explanations.',
+            'Includes manual-review queue, Markdown-enabled Ask AI chat, evaluation-report dashboard, and JSON/PDF report export.',
+            'Zero server-side document history for new uploads; provider API keys stay strictly server-side.'
+          ]
+        },
+        {
+          id: 'resoursehub',
+          cardBlurb: 'GGV question paper portal with KaTeX math, Mermaid diagrams, and AI extraction.',
+          cardStack: ['Next.js 16', 'Firebase', 'Gemini'],
+          number: '06',
+          title: 'GGV PYQ Hub',
+          subtitle: 'University Question Papers Portal & AI Digitization Engine',
+          category: 'fullstack',
+          year: '2026',
+          role: 'Full-Stack & AI Engineer',
+          stack: ['Next.js 16', 'React 19', 'TypeScript', 'Firebase', 'Gemini Vision'],
+          repoUrl: 'https://github.com/sushil930/resoursehub',
+          liveUrl: 'https://resoursehub.vercel.app',
+          image: 'assets/plate-resoursehub.svg',
+          imageAlt: 'GGV PYQ Hub catalog interface with KaTeX math rendering, Gemini Vision extraction, and PDF export',
+          summary:
+            'Previous Year Question Papers portal for Guru Ghasidas Vishwavidyalaya (GGV) enabling students to browse, search, filter, bookmark, and export End Semester and Class Test papers with verbatim LaTeX math and Mermaid diagrams.',
+          architecture:
+            'Built with Next.js 16 (App Router), React 19, TypeScript, Astryx, and Firebase Firestore/Auth. Features an admin multi-page uploader backed by a hardened chunked /api/extract-paper pipeline supporting OpenAI-compatible Vision, Gemini 3 Flash, and Groq Vision with rate limiting.',
+          highlights: [
+            'Full-width multi-facet catalog with KaTeX math, GFM Markdown, Mermaid diagrams, and one-click PDF/print export via html2pdf.js.',
+            'Resilient multipart chunking (< 4 MiB, resumable retries) and strict Firebase Admin ID token verification on extraction routes.',
+            'Public student bookmarks, community contributions showcase, missing paper request workflow, and adaptive paper light/dark themes.'
+          ]
+        },
+        {
+          id: 'habit-flow',
+          cardBlurb: 'Calm, offline-first desktop habit tracker built in Rust with local SQLite storage.',
+          cardStack: ['Rust', 'Iced', 'SQLite'],
+          number: '07',
+          title: 'Habit Flow',
+          subtitle: 'Offline-First Desktop Habit Tracker in Rust & Iced',
+          category: 'systems',
+          year: '2026',
+          role: 'Creator & Systems Engineer',
+          stack: ['Rust', 'Iced v0.13', 'SQLite', 'rusqlite', 'Lucide Icons'],
+          repoUrl: 'https://github.com/sushil930/HabitFlow-RustProject',
+          image: 'assets/plate-habitflow.svg',
+          imageAlt: 'Habit Flow Rust desktop UI showing Today checklist, 7-day completion matrix, and offline SQLite storage',
+          summary:
+            'A calm, distraction-free, 100% offline desktop habit tracker built in Rust with the Iced GUI framework and embedded SQLite storage—no accounts, no cloud sync, and no tracking.',
+          architecture:
+            'Modular Rust workspace separating SQLite persistence (rusqlite), Iced state/views (Today, Weekly Grid, Stats, Archived, Settings), Lucide icon integration, and portable JSON backup/restore.',
+          highlights: [
+            'Today checklist, Weekly completion grid, and Statistics dashboard tracking current/longest streaks and 30-day completion rates.',
+            '11 habit categories with custom Lucide icons, habit archiving without history loss, and full JSON export/import.',
+            'Size-optimized release profile (LTO, symbol stripping, opt-level = "s") with zero console window flicker on Windows.'
+          ]
+        }
+      ];
+
+      const grid = document.getElementById('projects-grid');
+      const toggleBtn = document.getElementById('projects-toggle');
+      const modalBackdrop = document.getElementById('project-modal');
+      const modalDialog = modalBackdrop.querySelector('.modal-dialog');
+      const modalClose = document.getElementById('modal-close');
+      const modalPrev = document.getElementById('modal-prev');
+      const modalNext = document.getElementById('modal-next');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let showAll = false;
+      let visibleProjects = PROJECTS.slice(0, 3);
+      let activeIndex = 0;
+      let lastTrigger = null;
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function observeCards() {
+        const cards = Array.from(grid.querySelectorAll('.project-card'));
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          cards.forEach((c) => c.classList.add('is-visible'));
+          return;
+        }
+        cards.forEach((c) => c.classList.add('is-reveal-pending'));
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove('is-reveal-pending');
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+        );
+        cards.forEach((c) => io.observe(c));
+      }
+
+      function renderGrid() {
+        grid.innerHTML = '';
+        visibleProjects = showAll ? [...PROJECTS] : PROJECTS.slice(0, 3);
+
+        visibleProjects.forEach((project, idx) => {
+          const card = el('article', 'project-card');
+          card.dataset.projectId = project.id;
+
+          const head = el('div', 'card-head');
+          const headText = el('div', 'card-head-text');
+          headText.appendChild(el('p', 'project-kicker', project.number + ' // ' + KICKER_LABELS[project.category]));
+          headText.appendChild(el('h3', 'project-title', project.title));
+
+          const bMeta = BADGE_META[project.id] || BADGE_META['ai-career-forge'];
+          const badge = el('span', 'card-badge ' + bMeta.cls);
+          badge.setAttribute('aria-hidden', 'true');
+          badge.innerHTML = bMeta.svg;
+
+          head.append(headText, badge);
+
+          const subtitle = el('p', 'project-subtitle', project.cardBlurb || project.summary);
+
+          const plate = el('div', 'project-plate');
+          const img = document.createElement('img');
+          img.src = project.image;
+          img.alt = project.imageAlt;
+          img.loading = 'eager';
+          img.decoding = 'async';
+          plate.appendChild(img);
+
+          const spacer = el('div', 'card-spacer');
+
+          const footer = el('div', 'project-footer');
+          const stackList = el('ul', 'stack-list');
+          (project.cardStack || project.stack.slice(0, 3)).forEach((tech) => stackList.appendChild(el('li', 'stack-chip', tech)));
+
+          const ctaBtn = el('button', 'card-cta-pill');
+          ctaBtn.type = 'button';
+          ctaBtn.innerHTML = '<span>View Project</span><span class="btn-arrow" aria-hidden="true">↗</span>';
+          ctaBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openModal(idx, ctaBtn);
+          });
+
+          footer.append(stackList, ctaBtn);
+
+          card.append(head, subtitle, plate, spacer, footer);
+          card.addEventListener('click', () => openModal(idx, ctaBtn));
+          grid.appendChild(card);
+        });
+
+        toggleBtn.setAttribute('aria-expanded', String(showAll));
+        toggleBtn.innerHTML = showAll
+          ? '<span>Show Featured (3)</span><span aria-hidden="true">↑</span>'
+          : '<span>View All Projects (7)</span><span aria-hidden="true">↗</span>';
+
+        observeCards();
+      }
+
+      function populateModal(project) {
+        document.getElementById('modal-num').textContent = project.number;
+        document.getElementById('modal-cat').textContent = CATEGORY_LABELS[project.category];
+        document.getElementById('modal-year').textContent = project.year;
+
+        const mImg = document.getElementById('modal-img');
+        mImg.src = project.image;
+        mImg.alt = project.imageAlt;
+
+        document.getElementById('modal-title').textContent = project.title;
+        document.getElementById('modal-subtitle').textContent = project.subtitle;
+        document.getElementById('modal-role').textContent = project.role;
+        document.getElementById('modal-summary').textContent = project.summary;
+        document.getElementById('modal-arch').textContent = project.architecture;
+
+        const hl = document.getElementById('modal-highlights');
+        hl.innerHTML = '';
+        project.highlights.forEach((h) => hl.appendChild(el('li', '', h)));
+
+        const st = document.getElementById('modal-stack');
+        st.innerHTML = '';
+        project.stack.forEach((t) => st.appendChild(el('li', 'stack-chip', t)));
+
+        const links = document.getElementById('modal-links');
+        links.innerHTML = '';
+        if (project.liveUrl) {
+          const liveBtn = el('a', 'modal-btn modal-btn--primary');
+          liveBtn.href = project.liveUrl;
+          liveBtn.target = '_blank';
+          liveBtn.rel = 'noopener noreferrer';
+          liveBtn.innerHTML = '<span>Live Demo</span><span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
+          links.appendChild(liveBtn);
+        }
+        const repoBtn = el('a', project.liveUrl ? 'modal-btn modal-btn--secondary' : 'modal-btn modal-btn--primary');
+        repoBtn.href = project.repoUrl;
+        repoBtn.target = '_blank';
+        repoBtn.rel = 'noopener noreferrer';
+        repoBtn.innerHTML = '<span>View Source</span><span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
+        links.appendChild(repoBtn);
+
+        const navVisible = visibleProjects.length > 1;
+        modalPrev.hidden = !navVisible;
+        modalNext.hidden = !navVisible;
+      }
+
+      function openModal(idx, trigger) {
+        activeIndex = idx;
+        lastTrigger = trigger || document.activeElement;
+        populateModal(visibleProjects[activeIndex]);
+        modalBackdrop.classList.add('is-open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalDialog.scrollTop = 0;
+        modalClose.focus({ preventScroll: true });
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('is-open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus({ preventScroll: true });
+        }
+      }
+
+      function stepModal(delta) {
+        if (!visibleProjects.length) return;
+        activeIndex = (activeIndex + delta + visibleProjects.length) % visibleProjects.length;
+        populateModal(visibleProjects[activeIndex]);
+        modalDialog.scrollTop = 0;
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        showAll = !showAll;
+        renderGrid();
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modalPrev.addEventListener('click', () => stepModal(-1));
+      modalNext.addEventListener('click', () => stepModal(1));
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modalBackdrop.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          closeModal();
+        } else if (e.key === 'ArrowRight') {
+          stepModal(1);
+        } else if (e.key === 'ArrowLeft') {
+          stepModal(-1);
+        } else if (e.key === 'Tab') {
+          const focusable = Array.from(
+            modalDialog.querySelectorAll('a[href], button:not([disabled]):not([hidden])')
+          );
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      renderGrid();
+    })();
+  </script>
 </body>
 </html>
