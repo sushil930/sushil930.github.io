@@ -1188,6 +1188,318 @@
       transform: translate(-50%, 0) perspective(240px) rotateX(0deg) scale(1);
     }
 
+    /* ==============================
+       About Section (Bento Layout)
+       ============================== */
+    .about {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(1.75rem, 3.6vh, 2.75rem) clamp(1.25rem, 3.2vw, 2.5rem);
+    }
+
+    .about-header {
+      text-align: center;
+      width: 100%;
+      margin: 0 auto clamp(1.35rem, 2.6vh, 1.9rem);
+    }
+
+    .about-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 390;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.42rem, 3.15vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .about-title-line {
+      display: block;
+    }
+
+    .about-title-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.96em;
+      height: 0.96em;
+      margin-inline: 0.06em;
+      vertical-align: middle;
+      transform: translateY(-0.08em);
+    }
+
+    .about-title-icon--avatar {
+      margin-right: 0;
+      width: 1.04em;
+      height: 1.04em;
+    }
+
+    .about-title-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .about-subtitle {
+      margin: clamp(0.6rem, 1.2vh, 0.85rem) auto 0;
+      max-width: 62ch;
+      font-size: clamp(0.86rem, 1vw, 0.94rem);
+      line-height: 1.5;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    /* 2-Column Bento Grid */
+    .about-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .about-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-card {
+      border-radius: 22px;
+      background-color: rgba(251, 250, 247, 0.95);
+      border: 1px solid rgba(19, 19, 18, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 8px 20px -12px rgba(17, 17, 16, 0.12);
+    }
+
+    /* Profile Card */
+    .about-profile {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(1.15rem, 2vw, 1.55rem) clamp(1.1rem, 1.8vw, 1.45rem);
+    }
+
+    .about-avatar-ring {
+      width: clamp(112px, 8.8vw, 128px);
+      height: clamp(112px, 8.8vw, 128px);
+      border-radius: 999px;
+      overflow: hidden;
+      background-color: #e4e3db;
+      border: 1.5px solid rgba(19, 19, 18, 0.14);
+      box-shadow:
+        0 10px 24px -10px rgba(17, 17, 16, 0.18),
+        0 0 0 4px rgba(255, 255, 255, 0.72);
+      margin-bottom: 0.9rem;
+      position: relative;
+      isolation: isolate;
+      transform: translateZ(0);
+    }
+
+    .about-avatar-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .about-name {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 420;
+      font-variation-settings: "SOFT" 70, "WONK" 0;
+      font-size: clamp(1.55rem, 2.2vw, 1.88rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .about-role {
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .about-chips {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .about-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: rgba(244, 243, 239, 0.9);
+      border: 1px solid rgba(19, 19, 18, 0.1);
+    }
+
+    .about-chip svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .about-quote {
+      margin-top: auto;
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 14px;
+      background-color: rgba(243, 242, 238, 0.85);
+      border: 1px solid rgba(19, 19, 18, 0.08);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 380;
+      font-variation-settings: "SOFT" 90, "WONK" 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    /* Stats Card */
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+      padding: 0.6rem;
+    }
+
+    .about-stat {
+      padding: 0.7rem 0.45rem;
+      border-radius: 13px;
+      background-color: rgba(243, 242, 238, 0.85);
+      border: 1px solid rgba(19, 19, 18, 0.07);
+      text-align: center;
+    }
+
+    .about-stat-val {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-stat-label {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Story Card */
+    .about-story {
+      padding: clamp(1.15rem, 1.9vw, 1.5rem) clamp(1.25rem, 2.2vw, 1.85rem);
+    }
+
+    .about-story-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 410;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .about-story-heading img {
+      width: 1.02em;
+      height: 1.02em;
+      object-fit: contain;
+    }
+
+    .about-story p {
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .about-story p + p {
+      margin-top: 0.65rem;
+      color: var(--muted);
+    }
+
+    /* Values Card */
+    .about-values {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem;
+    }
+
+    .about-value {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.62rem 0.9rem;
+      border-radius: 13px;
+      background-color: rgba(243, 242, 238, 0.82);
+      border: 1px solid rgba(19, 19, 18, 0.07);
+    }
+
+    .about-value-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(19, 19, 18, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .about-value-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .about-value-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-value-desc {
+      margin-top: 0.12rem;
+      font-size: 0.79rem;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .pill:hover {
         transform: translateY(-0.1em) scale(1.045);
@@ -1284,6 +1596,10 @@
         background-color: rgba(255, 255, 255, 0.9);
         transform: translateY(-1px);
       }
+
+      .about-title-icon img {
+        filter: drop-shadow(0 6px 10px rgba(17, 17, 16, 0.14));
+      }
     }
 
     @media (max-width: 1240px) {
@@ -1295,6 +1611,12 @@
     @media (max-width: 1080px) {
       .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -1346,6 +1668,35 @@
       .tech-item {
         width: 56px;
         height: 56px;
+      }
+
+      .about {
+        padding-block: 3rem;
+      }
+
+      .about-title {
+        font-size: clamp(1.26rem, 5.2vw, 2.15rem);
+      }
+
+      .about-quote {
+        margin-top: 1rem;
+      }
+
+      .about-stats {
+        gap: 0.4rem;
+        padding: 0.55rem;
+      }
+
+      .about-stat {
+        padding: 0.7rem 0.3rem;
+      }
+
+      .about-stat-val {
+        font-size: 0.86rem;
+      }
+
+      .about-stat-label {
+        font-size: 0.68rem;
       }
     }
 
@@ -1652,6 +2003,124 @@
         <li class="tech-item" tabindex="0" aria-label="Netlify"><img src="assets/tech/netlify.webp" width="192" height="192" alt="Netlify" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Netlify</span></li>
         <li class="tech-item" tabindex="0" aria-label="Cloudflare"><img src="assets/tech/cloudflare.webp" width="192" height="192" alt="Cloudflare" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Cloudflare</span></li>
       </ul>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <header class="about-header">
+        <h2 id="about-heading" class="about-title">
+          <span class="about-title-line">
+            A bit about <em class="muted-italic">me</em> <span class="title-icon-tail"><span class="about-title-icon about-title-icon--avatar" aria-hidden="true"><img src="assets/avatar-popout.webp" width="560" height="560" alt="" decoding="async" /></span><span>,</span></span>
+          </span>
+          <span class="about-title-line">
+            how I <em class="muted-italic">think</em> <span class="about-title-icon" aria-hidden="true"><img src="assets/3d-brain.webp" width="220" height="220" alt="" decoding="async" /></span> &amp; what <span class="title-icon-tail">drives me <span class="about-title-icon" aria-hidden="true"><img src="assets/rocket.webp" width="512" height="512" alt="" decoding="async" /></span></span>
+          </span>
+        </h2>
+        <p class="about-subtitle">
+          Full-Stack Engineer in Bilaspur, India,<br class="tagline-break" />
+          pursuing an MCA in Data Science.
+        </p>
+      </header>
+
+      <div class="about-grid">
+        <!-- Left Column: Profile + Stats -->
+        <div class="about-col">
+          <article class="about-card about-profile">
+            <div class="about-avatar-ring">
+              <video
+                class="about-avatar-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="assets/avatar-about-poster.webp"
+                width="512"
+                height="512"
+                aria-label="Animated portrait of Sushil Patel"
+              >
+                <source src="assets/avatar-about.webm" type="video/webm" />
+                <source src="assets/avatar-about.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <h3 class="about-name">Sushil Patel</h3>
+            <p class="about-role">Full-Stack Engineer · MCA in Data Science</p>
+            <div class="about-chips">
+              <span class="about-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.8a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21Z" fill="#df4a3a" fill-opacity="0.16" stroke="#c83d2e" stroke-width="1.9"/><circle cx="12" cy="10.2" r="2.2" fill="#c83d2e"/></svg>
+                <span>Bilaspur, India</span>
+              </span>
+              <span class="about-chip">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13h6.5l-1 9L19.5 10.5H13l0-8.5Z" fill="#e59a1a" fill-opacity="0.2" stroke="#b8760b" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                <span>Open to opportunities</span>
+              </span>
+            </div>
+            <blockquote class="about-quote">
+              "I'd rather take the time to get something right than rush through it just to get it done."
+            </blockquote>
+          </article>
+
+          <div class="about-card about-stats" aria-label="Quick highlights">
+            <div class="about-stat">
+              <span class="about-stat-val">07 Projects</span>
+              <span class="about-stat-label">Built &amp; shipped</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-val">40 Tools</span>
+              <span class="about-stat-label">Web, AI &amp; systems</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-val">MCA Student</span>
+              <span class="about-stat-label">Data Science</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Story + Principles -->
+        <div class="about-col">
+          <article class="about-card about-story">
+            <h3 class="about-story-heading">
+              <span>What I build</span>
+              <img src="assets/tech/sparkles.webp" width="192" height="192" alt="" aria-hidden="true" decoding="async" />
+            </h3>
+            <p>
+              Most of my projects start because I want to figure out how something works under the hood. That curiosity has pulled me from web apps into computer vision and native Linux software.
+            </p>
+            <p>
+              I care more about getting the details right than shipping fast. I build web apps in React and Next.js, AI tools in Python, and small desktop apps in Rust, mostly because I still enjoy learning something new with each one.
+            </p>
+          </article>
+
+          <div class="about-card about-values" aria-label="Working principles">
+            <div class="about-value">
+              <span class="about-value-icon" aria-hidden="true">
+                <img src="assets/tech/tools.webp" width="192" height="192" alt="" decoding="async" />
+              </span>
+              <div>
+                <p class="about-value-title">01 / Craft over speed</p>
+                <p class="about-value-desc">I test what I build and clean up the rough edges before calling it done.</p>
+              </div>
+            </div>
+            <div class="about-value">
+              <span class="about-value-icon" aria-hidden="true">
+                <img src="assets/3d-globe.webp" width="220" height="220" alt="" decoding="async" />
+              </span>
+              <div>
+                <p class="about-value-title">02 / Full-stack ownership</p>
+                <p class="about-value-desc">Python and Rust on the backend, React and Next.js up front.</p>
+              </div>
+            </div>
+            <div class="about-value">
+              <span class="about-value-icon" aria-hidden="true">
+                <img src="assets/3d-lightbulb.webp" width="220" height="220" alt="" decoding="async" />
+              </span>
+              <div>
+                <p class="about-value-title">03 / Always curious</p>
+                <p class="about-value-desc">I pick up side projects in AI, 3D graphics, and Linux tooling to keep learning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -2114,6 +2583,29 @@
           }
         }
       });
+
+      const avatarVideo = document.querySelector('.about-avatar-video');
+      if (avatarVideo) {
+        avatarVideo.muted = true;
+        if (reducedMotion) {
+          avatarVideo.removeAttribute('autoplay');
+          avatarVideo.pause();
+        } else if ('IntersectionObserver' in window) {
+          const avatarObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  avatarVideo.play().catch(() => {});
+                } else {
+                  avatarVideo.pause();
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+          avatarObserver.observe(avatarVideo);
+        }
+      }
 
       renderGrid();
     })();
