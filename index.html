@@ -1099,7 +1099,7 @@
       text-wrap: balance;
     }
 
-    /* Centered 7 · 7 · 7 · 6 matte-3D icon field */
+    /* Centered 8 × 5 matte-3D icon field (40 tools, zero orphans across breakpoints) */
     .tech-grid {
       list-style: none;
       display: flex;
@@ -1107,9 +1107,9 @@
       justify-content: center;
       align-items: center;
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
-      gap: clamp(1.4rem, 3.2vh, 2.5rem) clamp(1.4rem, 3.3vw, 2.85rem);
+      gap: clamp(1.15rem, 2.4vh, 1.95rem) clamp(1.2rem, 2.7vw, 2.45rem);
     }
 
     .tech-item {
@@ -1117,9 +1117,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: clamp(54px, 6.2vw, 80px);
-      height: clamp(54px, 6.2vw, 80px);
-      border-radius: 18px;
+      width: clamp(54px, 5.6vw, 72px);
+      height: clamp(54px, 5.6vw, 72px);
+      border-radius: 16px;
       cursor: default;
       transition: transform 0.28s var(--ease-out);
     }
@@ -1134,31 +1134,58 @@
     .tech-item:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 6px;
+      z-index: 10;
     }
 
-    /* Quiet tooltip revealed only on hover or keyboard focus */
+    /* Tactile 3D black message-box tooltip popping smoothly above each icon */
     .tech-tip {
       position: absolute;
-      top: calc(100% + 0.4rem);
+      bottom: calc(100% + 12px);
       left: 50%;
-      transform: translate(-50%, 4px);
-      padding: 0.24rem 0.58rem;
-      border-radius: 999px;
-      background-color: var(--cta-bg);
-      color: var(--cta-ink);
-      font-size: 0.72rem;
+      padding: 0.44rem 0.82rem;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #32322f 0%, #191917 58%, #0c0c0b 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
       font-weight: 500;
+      letter-spacing: -0.005em;
       line-height: 1.2;
       white-space: nowrap;
       pointer-events: none;
+      transform-origin: center bottom;
+      transform: translate(-50%, 8px) perspective(240px) rotateX(-16deg) scale(0.86);
       opacity: 0;
-      transition: opacity 0.18s ease, transform 0.22s var(--ease-out);
-      z-index: 4;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 1px 0 0 rgba(255, 255, 255, 0.08),
+        inset -1px 0 0 rgba(255, 255, 255, 0.08),
+        0 3px 0 #040403,
+        0 10px 20px -4px rgba(17, 17, 16, 0.36),
+        0 4px 8px -2px rgba(17, 17, 16, 0.22);
+      transition:
+        opacity 0.22s ease,
+        transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 12;
     }
 
-    .tech-item:focus-visible .tech-tip {
+    /* Seamless 3D speech-bubble pointer tail */
+    .tech-tip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -4.5px;
+      width: 10px;
+      height: 10px;
+      background-color: #0c0c0b;
+      transform: translateX(-50%) rotate(45deg);
+      border-bottom-right-radius: 2px;
+      box-shadow: 2.2px 2.2px 0 #040403;
+    }
+
+    .tech-item:focus-visible .tech-tip,
+    .tech-item:active .tech-tip {
       opacity: 1;
-      transform: translate(-50%, 0);
+      transform: translate(-50%, 0) perspective(240px) rotateX(0deg) scale(1);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1197,11 +1224,12 @@
 
       .tech-item:hover {
         transform: translateY(-6px) scale(1.09);
+        z-index: 10;
       }
 
       .tech-item:hover .tech-tip {
         opacity: 1;
-        transform: translate(-50%, 0);
+        transform: translate(-50%, 0) perspective(240px) rotateX(0deg) scale(1);
       }
 
       .tech-title-icon img {
@@ -1306,14 +1334,18 @@
         line-height: 1.26;
       }
 
+      .tech-header {
+        margin-bottom: clamp(2rem, 4vh, 2.85rem);
+      }
+
       .tech-grid {
-        max-width: 340px;
-        gap: 1.25rem 1.25rem;
+        max-width: 320px;
+        gap: 1.1rem 1.15rem;
       }
 
       .tech-item {
-        width: 58px;
-        height: 58px;
+        width: 56px;
+        height: 56px;
       }
     }
 
@@ -1570,38 +1602,53 @@
       </header>
 
       <ul class="tech-grid" aria-label="Technologies and tools">
-        <!-- Row 1: Frontend & Core Web (7) -->
-        <li class="tech-item" tabindex="0" aria-label="React"><img src="assets/tech/react.webp" width="192" height="192" alt="React" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">React</span></li>
+        <!-- Row 1: Frontend (6) + Backend start (2) -->
+        <li class="tech-item" tabindex="0" aria-label="React 19"><img src="assets/tech/react.webp" width="192" height="192" alt="React 19" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">React 19</span></li>
         <li class="tech-item" tabindex="0" aria-label="Next.js"><img src="assets/tech/nextjs.webp" width="192" height="192" alt="Next.js" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Next.js</span></li>
         <li class="tech-item" tabindex="0" aria-label="TypeScript"><img src="assets/tech/typescript.webp" width="192" height="192" alt="TypeScript" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">TypeScript</span></li>
         <li class="tech-item" tabindex="0" aria-label="Tailwind CSS"><img src="assets/tech/tailwind.webp" width="192" height="192" alt="Tailwind CSS" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Tailwind CSS</span></li>
-        <li class="tech-item" tabindex="0" aria-label="Three.js"><img src="assets/tech/threejs.webp" width="192" height="192" alt="Three.js" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Three.js</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Three.js / WebGL"><img src="assets/tech/threejs.webp" width="192" height="192" alt="Three.js / WebGL" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Three.js / WebGL</span></li>
         <li class="tech-item" tabindex="0" aria-label="Vite"><img src="assets/tech/vite.webp" width="192" height="192" alt="Vite" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Vite</span></li>
         <li class="tech-item" tabindex="0" aria-label="Node.js"><img src="assets/tech/nodejs.webp" width="192" height="192" alt="Node.js" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Node.js</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Express"><img src="assets/tech/express.webp" width="192" height="192" alt="Express" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Express</span></li>
 
-        <!-- Row 2: Python, Backend, ML & SQL (7) -->
+        <!-- Row 2: Backend (4) + Mobile (2) + ML start (2) -->
         <li class="tech-item" tabindex="0" aria-label="Python"><img src="assets/tech/python.webp" width="192" height="192" alt="Python" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Python</span></li>
         <li class="tech-item" tabindex="0" aria-label="FastAPI"><img src="assets/tech/fastapi.webp" width="192" height="192" alt="FastAPI" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">FastAPI</span></li>
         <li class="tech-item" tabindex="0" aria-label="Django"><img src="assets/tech/django.webp" width="192" height="192" alt="Django" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Django</span></li>
         <li class="tech-item" tabindex="0" aria-label="Flask"><img src="assets/tech/flask.webp" width="192" height="192" alt="Flask" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Flask</span></li>
+        <li class="tech-item" tabindex="0" aria-label="React Native"><img src="assets/tech/react-native.webp" width="192" height="192" alt="React Native" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">React Native</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Expo Go"><img src="assets/tech/expo.webp" width="192" height="192" alt="Expo Go" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Expo Go</span></li>
         <li class="tech-item" tabindex="0" aria-label="TensorFlow"><img src="assets/tech/tensorflow.webp" width="192" height="192" alt="TensorFlow" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">TensorFlow</span></li>
-        <li class="tech-item" tabindex="0" aria-label="OpenCV"><img src="assets/tech/opencv.webp" width="192" height="192" alt="OpenCV" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">OpenCV</span></li>
-        <li class="tech-item" tabindex="0" aria-label="PostgreSQL"><img src="assets/tech/postgresql.webp" width="192" height="192" alt="PostgreSQL" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">PostgreSQL</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Keras"><img src="assets/tech/keras.webp" width="192" height="192" alt="Keras" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Keras</span></li>
 
-        <!-- Row 3: Data, Systems & AI (7) -->
+        <!-- Row 3: ML & Vision (4) + Databases (4) -->
+        <li class="tech-item" tabindex="0" aria-label="OpenCV"><img src="assets/tech/opencv.webp" width="192" height="192" alt="OpenCV" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">OpenCV</span></li>
+        <li class="tech-item" tabindex="0" aria-label="ONNX Runtime"><img src="assets/tech/onnx.webp" width="192" height="192" alt="ONNX Runtime" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">ONNX Runtime</span></li>
+        <li class="tech-item" tabindex="0" aria-label="scikit-learn"><img src="assets/tech/scikit-learn.webp" width="192" height="192" alt="scikit-learn" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">scikit-learn</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Gradio"><img src="assets/tech/gradio.webp" width="192" height="192" alt="Gradio" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Gradio</span></li>
+        <li class="tech-item" tabindex="0" aria-label="PostgreSQL"><img src="assets/tech/postgresql.webp" width="192" height="192" alt="PostgreSQL" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">PostgreSQL</span></li>
         <li class="tech-item" tabindex="0" aria-label="MongoDB"><img src="assets/tech/mongodb.webp" width="192" height="192" alt="MongoDB" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">MongoDB</span></li>
         <li class="tech-item" tabindex="0" aria-label="Supabase"><img src="assets/tech/supabase.webp" width="192" height="192" alt="Supabase" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Supabase</span></li>
         <li class="tech-item" tabindex="0" aria-label="Firebase"><img src="assets/tech/firebase.webp" width="192" height="192" alt="Firebase" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Firebase</span></li>
+
+        <!-- Row 4: Dev Tools (5) + AI Assistants (3) -->
         <li class="tech-item" tabindex="0" aria-label="Git"><img src="assets/tech/git.webp" width="192" height="192" alt="Git" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Git</span></li>
         <li class="tech-item" tabindex="0" aria-label="Rust"><img src="assets/tech/rust.webp" width="192" height="192" alt="Rust" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Rust</span></li>
-        <li class="tech-item" tabindex="0" aria-label="OpenAI"><img src="assets/tech/openai.webp" width="192" height="192" alt="OpenAI" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">OpenAI</span></li>
+        <li class="tech-item" tabindex="0" aria-label="GTK4-rs"><img src="assets/tech/gtk.webp" width="192" height="192" alt="GTK4-rs" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">GTK4-rs</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Google Antigravity"><img src="assets/tech/antigravity.webp" width="192" height="192" alt="Google Antigravity" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Google Antigravity</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Kilo Code"><img src="assets/tech/kilocode.webp" width="192" height="192" alt="Kilo Code" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Kilo Code</span></li>
+        <li class="tech-item" tabindex="0" aria-label="ChatGPT"><img src="assets/tech/openai.webp" width="192" height="192" alt="ChatGPT" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">ChatGPT</span></li>
         <li class="tech-item" tabindex="0" aria-label="Gemini"><img src="assets/tech/gemini.webp" width="192" height="192" alt="Gemini" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Gemini</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Qwen Chat"><img src="assets/tech/qwen.webp" width="192" height="192" alt="Qwen Chat" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Qwen Chat</span></li>
 
-        <!-- Row 4: Research & Cloud (6) -->
+        <!-- Row 5: AI (1) + ML Platforms (2) + Cloud & Deployment (5) -->
+        <li class="tech-item" tabindex="0" aria-label="GLM Chat"><img src="assets/tech/glm.webp" width="192" height="192" alt="GLM Chat" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">GLM Chat</span></li>
         <li class="tech-item" tabindex="0" aria-label="Kaggle"><img src="assets/tech/kaggle.webp" width="192" height="192" alt="Kaggle" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Kaggle</span></li>
         <li class="tech-item" tabindex="0" aria-label="Google Colab"><img src="assets/tech/colab.webp" width="192" height="192" alt="Google Colab" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Google Colab</span></li>
-        <li class="tech-item" tabindex="0" aria-label="Google Cloud"><img src="assets/tech/gcloud.webp" width="192" height="192" alt="Google Cloud" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Google Cloud</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Google Cloud Console"><img src="assets/tech/gcloud.webp" width="192" height="192" alt="Google Cloud Console" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Google Cloud Console</span></li>
         <li class="tech-item" tabindex="0" aria-label="Vercel"><img src="assets/tech/vercel.webp" width="192" height="192" alt="Vercel" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Vercel</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Render"><img src="assets/tech/render.webp" width="192" height="192" alt="Render" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Render</span></li>
         <li class="tech-item" tabindex="0" aria-label="Netlify"><img src="assets/tech/netlify.webp" width="192" height="192" alt="Netlify" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Netlify</span></li>
         <li class="tech-item" tabindex="0" aria-label="Cloudflare"><img src="assets/tech/cloudflare.webp" width="192" height="192" alt="Cloudflare" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Cloudflare</span></li>
       </ul>
