@@ -63,6 +63,21 @@
       padding: 0;
     }
 
+    html,
+    body,
+    * {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-mid);
@@ -1199,15 +1214,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: clamp(1.75rem, 3.6vh, 2.75rem) clamp(1.25rem, 3.2vw, 2.5rem);
+      padding: clamp(2rem, 4vh, 3.25rem) clamp(1.25rem, 3.2vw, 2.5rem);
     }
 
     .about-header {
       text-align: center;
       width: 100%;
-      margin: 0 auto clamp(1.35rem, 2.6vh, 1.9rem);
+      margin: 0 auto clamp(1.85rem, 3.6vh, 2.65rem);
     }
 
     .about-title {
@@ -1249,32 +1264,18 @@
       object-fit: contain;
     }
 
-    .about-subtitle {
-      margin: clamp(0.6rem, 1.2vh, 0.85rem) auto 0;
-      max-width: 62ch;
-      font-size: clamp(0.86rem, 1vw, 0.94rem);
-      line-height: 1.5;
-      color: var(--muted);
-      text-wrap: balance;
-    }
-
     /* 2-Column Bento Grid */
     .about-grid {
       width: 100%;
+      max-width: 1200px;
       display: grid;
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-      gap: 1rem;
+      grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+      gap: clamp(1.1rem, 1.8vw, 1.45rem);
       align-items: stretch;
     }
 
-    .about-col {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
     .about-card {
-      border-radius: 22px;
+      border-radius: 24px;
       background-color: rgba(251, 250, 247, 0.95);
       border: 1px solid rgba(19, 19, 18, 0.1);
       box-shadow:
@@ -1284,25 +1285,25 @@
 
     /* Profile Card */
     .about-profile {
-      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: clamp(1.15rem, 2vw, 1.55rem) clamp(1.1rem, 1.8vw, 1.45rem);
+      padding: clamp(1.75rem, 2.9vw, 2.45rem) clamp(1.35rem, 2.3vw, 2rem);
     }
 
     .about-avatar-ring {
-      width: clamp(112px, 8.8vw, 128px);
-      height: clamp(112px, 8.8vw, 128px);
+      width: clamp(132px, 10.6vw, 156px);
+      height: clamp(132px, 10.6vw, 156px);
       border-radius: 999px;
       overflow: hidden;
       background-color: #e4e3db;
       border: 1.5px solid rgba(19, 19, 18, 0.14);
       box-shadow:
-        0 10px 24px -10px rgba(17, 17, 16, 0.18),
-        0 0 0 4px rgba(255, 255, 255, 0.72);
-      margin-bottom: 0.9rem;
+        0 12px 28px -10px rgba(17, 17, 16, 0.2),
+        0 0 0 5px rgba(255, 255, 255, 0.74);
+      margin-bottom: 1.15rem;
       position: relative;
       isolation: isolate;
       transform: translateZ(0);
@@ -1322,33 +1323,33 @@
       font-optical-sizing: auto;
       font-weight: 420;
       font-variation-settings: "SOFT" 70, "WONK" 0;
-      font-size: clamp(1.55rem, 2.2vw, 1.88rem);
+      font-size: clamp(1.75rem, 2.5vw, 2.15rem);
       line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .about-role {
-      margin-top: 0.25rem;
-      font-size: 0.88rem;
+      margin-top: 0.34rem;
+      font-size: 0.96rem;
       color: var(--muted);
     }
 
     .about-chips {
-      margin-top: 0.9rem;
+      margin-top: 1.15rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.55rem;
     }
 
     .about-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.32rem 0.72rem;
+      gap: 0.38rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--ink);
       background-color: rgba(244, 243, 239, 0.9);
@@ -1356,77 +1357,32 @@
     }
 
     .about-chip svg {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
-    }
-
-    .about-quote {
-      margin-top: auto;
-      width: 100%;
-      padding: 0.8rem 0.95rem;
-      border-radius: 14px;
-      background-color: rgba(243, 242, 238, 0.85);
-      border: 1px solid rgba(19, 19, 18, 0.08);
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 380;
-      font-variation-settings: "SOFT" 90, "WONK" 0;
-      font-size: 0.86rem;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-
-    /* Stats Card */
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.55rem;
-      padding: 0.6rem;
-    }
-
-    .about-stat {
-      padding: 0.7rem 0.45rem;
-      border-radius: 13px;
-      background-color: rgba(243, 242, 238, 0.85);
-      border: 1px solid rgba(19, 19, 18, 0.07);
-      text-align: center;
-    }
-
-    .about-stat-val {
-      display: block;
-      font-size: 0.96rem;
-      font-weight: 500;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .about-stat-label {
-      display: block;
-      margin-top: 0.2rem;
-      font-size: 0.72rem;
-      color: var(--muted);
     }
 
     /* Story Card */
     .about-story {
-      padding: clamp(1.15rem, 1.9vw, 1.5rem) clamp(1.25rem, 2.2vw, 1.85rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.75rem, 2.9vw, 2.45rem) clamp(1.6rem, 3vw, 2.5rem);
     }
 
     .about-story-heading {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.48rem;
       font-family: var(--font-display);
       font-optical-sizing: auto;
       font-weight: 410;
       font-variation-settings: "SOFT" 75, "WONK" 0;
-      font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+      font-size: clamp(1.45rem, 2.15vw, 1.82rem);
       line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
     }
 
     .about-story-heading img {
@@ -1436,68 +1392,548 @@
     }
 
     .about-story p {
-      font-size: 0.89rem;
-      line-height: 1.58;
+      font-size: clamp(0.95rem, 1.05vw, 1.03rem);
+      line-height: 1.62;
       color: var(--ink);
     }
 
     .about-story p + p {
-      margin-top: 0.65rem;
+      margin-top: 0.8rem;
+      color: #2c2c29;
+    }
+
+    .about-story p strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ==============================
+       Contact Section (Reference Bento Layout)
+       ============================== */
+    .contact {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(1.35rem, 2.4vh, 1.9rem) clamp(1.25rem, 3vw, 2.25rem) clamp(0.95rem, 1.8vh, 1.3rem);
+    }
+
+    .contact-header {
+      text-align: center;
+      width: 100%;
+      margin: 0 auto clamp(0.95rem, 1.9vh, 1.35rem);
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 390;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.58rem, 2.9vw, 2.48rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .contact-title-line {
+      display: block;
+    }
+
+    .contact-title-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.02em;
+      height: 1.02em;
+      margin-inline: 0.06em;
+      vertical-align: middle;
+      transform: translateY(-0.08em);
+    }
+
+    .contact-title-icon--handshake {
+      width: 1.08em;
+      height: 1.08em;
+      margin-right: 0;
+    }
+
+    .contact-title-icon--sparkles {
+      width: 0.96em;
+      height: 0.96em;
+      margin-left: 0.04em;
+    }
+
+    .contact-title-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-subtitle {
+      margin: clamp(0.45rem, 0.9vh, 0.65rem) auto 0;
+      max-width: 58ch;
+      font-size: clamp(0.84rem, 0.96vw, 0.92rem);
+      line-height: 1.48;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    /* 2-Column Bento Grid matching reference (~37% / ~63%) */
+    .contact-grid {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.37fr) minmax(0, 0.63fr);
+      gap: 0.95rem;
+      align-items: stretch;
+    }
+
+    .contact-col-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .contact-card {
+      border-radius: 20px;
+      background-color: rgba(251, 250, 247, 0.95);
+      border: 1px solid rgba(19, 19, 18, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 8px 22px -12px rgba(17, 17, 16, 0.12);
+      padding: clamp(0.95rem, 1.45vw, 1.15rem) clamp(1.05rem, 1.6vw, 1.25rem);
+    }
+
+    /* Left Card 1: Profile + Email + Location */
+    .contact-profile-head {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .contact-avatar {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(88% 82% at 50% 24%, #fafaf7 0%, #eae9e4 70%, #d8d7d1 100%);
+      border: 1.5px solid rgba(19, 19, 18, 0.12);
+      box-shadow:
+        0 6px 14px -8px rgba(17, 17, 16, 0.22),
+        0 0 0 3px rgba(255, 255, 255, 0.85);
+    }
+
+    .contact-avatar img {
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+
+    .contact-profile-meta {
+      min-width: 0;
+    }
+
+    .contact-profile-name {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 420;
+      font-variation-settings: "SOFT" 70, "WONK" 0;
+      font-size: 1.38rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .contact-profile-role {
+      margin-top: 0.12rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
-    /* Values Card */
-    .about-values {
-      flex: 1;
+    .contact-avail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      margin-top: 0.45rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #faf0d7 0%, #f3e4be 100%);
+      border: 1px solid rgba(182, 134, 42, 0.26);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #6b4d12;
+      white-space: nowrap;
+    }
+
+    .contact-avail-pill svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .contact-tiles {
+      margin-top: 0.72rem;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem;
+      gap: 0.48rem;
     }
 
-    .about-value {
+    .contact-info-tile {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      padding: 0.62rem 0.9rem;
-      border-radius: 13px;
+      gap: 0.72rem;
+      padding: 0.56rem 0.76rem;
+      border-radius: 14px;
       background-color: rgba(243, 242, 238, 0.82);
-      border: 1px solid rgba(19, 19, 18, 0.07);
+      border: 1px solid rgba(19, 19, 18, 0.08);
+      text-align: left;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
     }
 
-    .about-value-icon {
+    button.contact-info-tile {
+      cursor: pointer;
+    }
+
+    button.contact-info-tile:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    button.contact-info-tile.is-copied {
+      background-color: rgba(47, 122, 77, 0.09);
+      border-color: rgba(47, 122, 77, 0.28);
+    }
+
+    .contact-icon-well {
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background-color: rgba(255, 255, 255, 0.9);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background-color: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(19, 19, 18, 0.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 2px 6px -2px rgba(17, 17, 16, 0.1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 6px;
     }
 
-    .about-value-icon img {
+    .contact-icon-well img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
 
-    .about-value-title {
-      font-size: 0.85rem;
+    .contact-tile-text {
+      min-width: 0;
+    }
+
+    .contact-tile-title {
+      display: block;
+      font-size: 0.87rem;
       font-weight: 500;
-      color: var(--ink);
       line-height: 1.25;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-tile-sub {
+      display: block;
+      margin-top: 0.12rem;
+      font-size: 0.74rem;
+      color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
 
-    .about-value-desc {
-      margin-top: 0.12rem;
-      font-size: 0.79rem;
-      line-height: 1.38;
+    button.contact-info-tile.is-copied .contact-tile-sub {
+      color: #215937;
+      font-weight: 500;
+    }
+
+    /* Left Card 2: Find Me Online */
+    .contact-mini-heading {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 410;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: 1.06rem;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 0.58rem;
+    }
+
+    .contact-online-card {
+      text-align: center;
+    }
+
+    .contact-social-list {
+      list-style: none;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(0.85rem, 1.8vw, 1.35rem);
+      margin-top: 0.35rem;
+    }
+
+    .contact-social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      text-decoration: none;
+      transition: transform 0.24s var(--ease-out), filter 0.24s ease;
+    }
+
+    .contact-social-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-social-icon:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Left Card 3: Response Time */
+    .contact-response-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Right Card: Send a Message Form */
+    .contact-form-card {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.1rem, 1.8vw, 1.45rem) clamp(1.2rem, 2.1vw, 1.7rem);
+    }
+
+    .contact-form-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 410;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.32rem, 1.85vw, 1.58rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .contact-form-heading img {
+      width: 1.04em;
+      height: 1.04em;
+      object-fit: contain;
+    }
+
+    .contact-inquiry-row {
+      margin-top: 0.72rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-inquiry-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-right: 0.2rem;
+    }
+
+    .contact-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 19, 18, 0.13);
+      background-color: rgba(255, 255, 255, 0.8);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s var(--ease-out);
+    }
+
+    .contact-type-pill img {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+    }
+
+    .contact-type-pill[aria-pressed="true"] {
+      background: linear-gradient(180deg, #faf0d7 0%, #f1e3c4 100%);
+      border-color: rgba(182, 134, 42, 0.42);
+      color: #3a2a0a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .contact-type-pill:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .contact-form {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+      flex: 1;
+    }
+
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .contact-field--grow {
+      flex: 1;
+    }
+
+    .contact-field label {
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
+    }
+
+    .contact-input,
+    .contact-textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(19, 19, 18, 0.13);
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.44;
+      padding: 0.5rem 0.82rem;
+      box-shadow: inset 0 1px 2px rgba(17, 17, 16, 0.04);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-input::placeholder,
+    .contact-textarea::placeholder {
+      color: #777771;
+    }
+
+    .contact-input:focus-visible,
+    .contact-textarea:focus-visible {
+      outline: none;
+      background-color: #ffffff;
+      border-color: rgba(19, 19, 18, 0.42);
+      box-shadow: 0 0 0 3px rgba(17, 17, 16, 0.07);
+    }
+
+    .contact-textarea {
+      resize: none;
+      min-height: 86px;
+      flex: 1;
+    }
+
+    .contact-submit {
+      margin-top: 0.2rem;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, #3a3a37 0%, #161614 48%, #0b0b0a 100%);
+      color: var(--cta-ink);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: var(--tracking-body);
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 10px 24px -8px rgba(17, 17, 16, 0.42),
+        0 4px 10px -4px rgba(17, 17, 16, 0.22);
+      transition: transform 0.24s var(--ease-out), filter 0.22s ease, box-shadow 0.24s var(--ease-out);
+    }
+
+    .contact-submit img {
+      width: 1.25em;
+      height: 1.25em;
+      object-fit: contain;
+      display: block;
+    }
+
+    .contact-submit:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .contact-note {
+      margin-top: 0.28rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .contact-note.is-error {
+      color: #9e2a2b;
+      font-weight: 500;
+    }
+
+    .contact-note.is-ok {
+      color: #215937;
+      font-weight: 500;
+    }
+
+    /* Quiet seamless footer (no divider line) */
+    .site-footer {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: clamp(0.85rem, 1.7vh, 1.25rem);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1600,6 +2036,35 @@
       .about-title-icon img {
         filter: drop-shadow(0 6px 10px rgba(17, 17, 16, 0.14));
       }
+
+      .contact-title-icon img {
+        filter: drop-shadow(0 6px 10px rgba(17, 17, 16, 0.14));
+      }
+
+      button.contact-info-tile:hover:not(.is-copied) {
+        background-color: rgba(255, 255, 255, 0.94);
+        border-color: rgba(19, 19, 18, 0.18);
+        transform: translateY(-1px);
+      }
+
+      .contact-social-icon:hover {
+        transform: translateY(-3px) scale(1.09);
+        filter: drop-shadow(0 8px 14px rgba(17, 17, 16, 0.18));
+      }
+
+      .contact-type-pill:hover:not([aria-pressed="true"]) {
+        background-color: #ffffff;
+        border-color: rgba(19, 19, 18, 0.26);
+      }
+
+      .contact-submit:hover {
+        transform: translateY(-1.5px);
+        filter: brightness(1.08);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          0 14px 28px -8px rgba(17, 17, 16, 0.48),
+          0 6px 14px -4px rgba(17, 17, 16, 0.25);
+      }
     }
 
     @media (max-width: 1240px) {
@@ -1615,7 +2080,8 @@
     }
 
     @media (max-width: 860px) {
-      .about-grid {
+      .about-grid,
+      .contact-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -1678,25 +2144,16 @@
         font-size: clamp(1.26rem, 5.2vw, 2.15rem);
       }
 
-      .about-quote {
-        margin-top: 1rem;
+      .contact {
+        padding-block: 3rem 2rem;
       }
 
-      .about-stats {
-        gap: 0.4rem;
-        padding: 0.55rem;
+      .contact-title {
+        font-size: clamp(1.42rem, 6.1vw, 2.2rem);
       }
 
-      .about-stat {
-        padding: 0.7rem 0.3rem;
-      }
-
-      .about-stat-val {
-        font-size: 0.86rem;
-      }
-
-      .about-stat-label {
-        font-size: 0.68rem;
+      .contact-avail-pill {
+        white-space: normal;
       }
     }
 
@@ -1862,7 +2319,13 @@
       .modal-dialog,
       .modal-btn,
       .modal-close,
-      .modal-nav-btn {
+      .modal-nav-btn,
+      .contact-info-tile,
+      .contact-social-icon,
+      .contact-type-pill,
+      .contact-submit,
+      .contact-input,
+      .contact-textarea {
         transition: none;
       }
     }
@@ -1881,7 +2344,7 @@
           a Full-Stack <span class="pill-rocket" aria-hidden="true"><img src="assets/rocket.webp" width="512" height="512" alt="" decoding="sync" /></span> <em class="muted-italic">Engineer</em>
         </span>
         <span class="hero-line">
-          based in Bilaspur <span class="pill pill--bilaspur" aria-hidden="true"><img src="assets/pill-bilaspur.webp" width="600" height="405" alt="" decoding="sync" /></span>
+          based in Bilaspur <span class="pill pill--bilaspur" aria-hidden="true"><img src="assets/pill-bilaspur.webp?v=2" width="600" height="405" alt="" decoding="sync" /></span>
         </span>
       </h1>
 
@@ -2015,112 +2478,213 @@
             how I <em class="muted-italic">think</em> <span class="about-title-icon" aria-hidden="true"><img src="assets/3d-brain.webp" width="220" height="220" alt="" decoding="async" /></span> &amp; what <span class="title-icon-tail">drives me <span class="about-title-icon" aria-hidden="true"><img src="assets/rocket.webp" width="512" height="512" alt="" decoding="async" /></span></span>
           </span>
         </h2>
-        <p class="about-subtitle">
-          Full-Stack Engineer in Bilaspur, India,<br class="tagline-break" />
-          pursuing an MCA in Data Science.
-        </p>
       </header>
 
       <div class="about-grid">
-        <!-- Left Column: Profile + Stats -->
-        <div class="about-col">
-          <article class="about-card about-profile">
-            <div class="about-avatar-ring">
-              <video
-                class="about-avatar-video"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-                poster="assets/avatar-about-poster.webp"
-                width="512"
-                height="512"
-                aria-label="Animated portrait of Sushil Patel"
-              >
-                <source src="assets/avatar-about.webm" type="video/webm" />
-                <source src="assets/avatar-about.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <h3 class="about-name">Sushil Patel</h3>
-            <p class="about-role">Full-Stack Engineer · MCA in Data Science</p>
-            <div class="about-chips">
-              <span class="about-chip">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.8a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21Z" fill="#df4a3a" fill-opacity="0.16" stroke="#c83d2e" stroke-width="1.9"/><circle cx="12" cy="10.2" r="2.2" fill="#c83d2e"/></svg>
-                <span>Bilaspur, India</span>
-              </span>
-              <span class="about-chip">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13h6.5l-1 9L19.5 10.5H13l0-8.5Z" fill="#e59a1a" fill-opacity="0.2" stroke="#b8760b" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                <span>Open to opportunities</span>
-              </span>
-            </div>
-            <blockquote class="about-quote">
-              "I'd rather take the time to get something right than rush through it just to get it done."
-            </blockquote>
-          </article>
-
-          <div class="about-card about-stats" aria-label="Quick highlights">
-            <div class="about-stat">
-              <span class="about-stat-val">07 Projects</span>
-              <span class="about-stat-label">Built &amp; shipped</span>
-            </div>
-            <div class="about-stat">
-              <span class="about-stat-val">40 Tools</span>
-              <span class="about-stat-label">Web, AI &amp; systems</span>
-            </div>
-            <div class="about-stat">
-              <span class="about-stat-val">MCA Student</span>
-              <span class="about-stat-label">Data Science</span>
-            </div>
+        <!-- Left Card: Profile -->
+        <article class="about-card about-profile">
+          <div class="about-avatar-ring">
+            <video
+              class="about-avatar-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              poster="assets/avatar-about-poster.webp"
+              width="512"
+              height="512"
+              aria-label="Animated portrait of Sushil Patel"
+            >
+              <source src="assets/avatar-about.webm" type="video/webm" />
+              <source src="assets/avatar-about.mp4" type="video/mp4" />
+            </video>
           </div>
-        </div>
-
-        <!-- Right Column: Story + Principles -->
-        <div class="about-col">
-          <article class="about-card about-story">
-            <h3 class="about-story-heading">
-              <span>What I build</span>
-              <img src="assets/tech/sparkles.webp" width="192" height="192" alt="" aria-hidden="true" decoding="async" />
-            </h3>
-            <p>
-              Most of my projects start because I want to figure out how something works under the hood. That curiosity has pulled me from web apps into computer vision and native Linux software.
-            </p>
-            <p>
-              I care more about getting the details right than shipping fast. I build web apps in React and Next.js, AI tools in Python, and small desktop apps in Rust, mostly because I still enjoy learning something new with each one.
-            </p>
-          </article>
-
-          <div class="about-card about-values" aria-label="Working principles">
-            <div class="about-value">
-              <span class="about-value-icon" aria-hidden="true">
-                <img src="assets/tech/tools.webp" width="192" height="192" alt="" decoding="async" />
-              </span>
-              <div>
-                <p class="about-value-title">01 / Craft over speed</p>
-                <p class="about-value-desc">I test what I build and clean up the rough edges before calling it done.</p>
-              </div>
-            </div>
-            <div class="about-value">
-              <span class="about-value-icon" aria-hidden="true">
-                <img src="assets/3d-globe.webp" width="220" height="220" alt="" decoding="async" />
-              </span>
-              <div>
-                <p class="about-value-title">02 / Full-stack ownership</p>
-                <p class="about-value-desc">Python and Rust on the backend, React and Next.js up front.</p>
-              </div>
-            </div>
-            <div class="about-value">
-              <span class="about-value-icon" aria-hidden="true">
-                <img src="assets/3d-lightbulb.webp" width="220" height="220" alt="" decoding="async" />
-              </span>
-              <div>
-                <p class="about-value-title">03 / Always curious</p>
-                <p class="about-value-desc">I pick up side projects in AI, 3D graphics, and Linux tooling to keep learning.</p>
-              </div>
-            </div>
+          <h3 class="about-name">Sushil Patel</h3>
+          <p class="about-role">Full-Stack Engineer · MCA in Data Science</p>
+          <div class="about-chips">
+            <span class="about-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-10.8a6.5 6.5 0 1 1 13 0C18.5 15.3 12 21 12 21Z" fill="#df4a3a" fill-opacity="0.16" stroke="#c83d2e" stroke-width="1.9"/><circle cx="12" cy="10.2" r="2.2" fill="#c83d2e"/></svg>
+              <span>Bilaspur, India</span>
+            </span>
+            <span class="about-chip">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13h6.5l-1 9L19.5 10.5H13l0-8.5Z" fill="#e59a1a" fill-opacity="0.2" stroke="#b8760b" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span>Open to opportunities</span>
+            </span>
           </div>
-        </div>
+        </article>
+
+        <!-- Right Card: Story -->
+        <article class="about-card about-story">
+          <h3 class="about-story-heading">
+            <span>Who I am</span>
+            <img src="assets/tech/sparkles.webp" width="192" height="192" alt="" aria-hidden="true" decoding="async" />
+          </h3>
+          <p>
+            Hey, I'm Sushil Patel, from Bilaspur, Chhattisgarh, India.
+          </p>
+          <p>
+            I'm in the final year of my MCA at <strong>Guru Ghasidas Vishwavidyalaya</strong>, where I also did my BCA. Now I'm looking for job and internship opportunities as I finish college.
+          </p>
+          <p>
+            I like learning things I don't know much about yet. I'm a bit of a perfectionist, so I have a hard time settling when work could still be better, and I don't enjoy doing things just to finish them.
+          </p>
+          <p>
+            Outside college and coding, I love taking photos and travelling alone. Exploring a new place at my own pace, without following anyone else's plan, is hard to beat.
+          </p>
+        </article>
       </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <header class="contact-header">
+        <h2 id="contact-heading" class="contact-title">
+          <span class="contact-title-line">
+            Let's build <em class="muted-italic">together</em> <span class="title-icon-tail"><span class="contact-title-icon contact-title-icon--handshake" aria-hidden="true"><img src="assets/3d-handshake.webp" width="240" height="240" alt="" decoding="async" /></span><span>,</span></span>
+          </span>
+          <span class="contact-title-line">
+            say <em class="muted-italic">hello</em> <span class="contact-title-icon" aria-hidden="true"><img src="assets/3d-mail.webp" width="240" height="240" alt="" decoding="async" /></span> &amp; start <span class="title-icon-tail">something <span class="contact-title-icon contact-title-icon--sparkles" aria-hidden="true"><img src="assets/tech/sparkles.webp" width="192" height="192" alt="" decoding="async" /></span></span>
+          </span>
+        </h2>
+        <p class="contact-subtitle">
+          Have a project idea, internship, or full-time role in mind?<br class="tagline-break" />
+          Drop a line and I'll get back to you.
+        </p>
+      </header>
+
+      <div class="contact-grid">
+        <!-- Left Column: 3 stacked cards -->
+        <div class="contact-col-left">
+          <!-- Card 1: Profile + Copy Email + Location -->
+          <article class="contact-card">
+            <div class="contact-profile-head">
+              <div class="contact-avatar">
+                <img src="assets/avatar-popout.webp" width="560" height="560" alt="Portrait of Sushil Patel" decoding="async" />
+              </div>
+              <div class="contact-profile-meta">
+                <h3 class="contact-profile-name">Sushil Patel</h3>
+                <p class="contact-profile-role">Full-Stack Engineer</p>
+                <span class="contact-avail-pill">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13h6.5l-1 9L19.5 10.5H13l0-8.5Z" fill="#d99418" stroke="#9f6708" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>Open to internships &amp; jobs</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="contact-tiles">
+              <button id="copy-email-btn" class="contact-info-tile" type="button" aria-label="Copy email address sushilpatel5113@gmail.com">
+                <span class="contact-icon-well" aria-hidden="true">
+                  <img src="assets/3d-mail.webp" width="240" height="240" alt="" decoding="async" />
+                </span>
+                <span class="contact-tile-text">
+                  <span class="contact-tile-title">sushilpatel5113@gmail.com</span>
+                  <span id="copy-email-sub" class="contact-tile-sub">Copy email ↗</span>
+                </span>
+              </button>
+
+              <div class="contact-info-tile">
+                <span class="contact-icon-well" aria-hidden="true">
+                  <img src="assets/3d-pin.webp" width="240" height="240" alt="" decoding="async" />
+                </span>
+                <span class="contact-tile-text">
+                  <span class="contact-tile-title">Bilaspur, CG, India</span>
+                  <span id="contact-local-time" class="contact-tile-sub">Local Time: GMT +5:30</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Find Me Online -->
+          <article class="contact-card contact-online-card">
+            <h3 class="contact-mini-heading">Find Me Online</h3>
+            <ul class="contact-social-list" aria-label="Online profiles and messaging">
+              <li>
+                <a class="contact-social-icon" href="https://github.com/sushil930" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+                  <img src="assets/3d-github.webp" width="240" height="240" alt="" aria-hidden="true" decoding="async" />
+                </a>
+              </li>
+              <li>
+                <a class="contact-social-icon" href="https://linkedin.com/in/sushil-patel-dev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+                  <img src="assets/3d-linkedin.webp" width="240" height="240" alt="" aria-hidden="true" decoding="async" />
+                </a>
+              </li>
+              <li>
+                <a class="contact-social-icon" href="https://www.instagram.com/suseal__" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)" title="Instagram">
+                  <img src="assets/3d-instagram.webp" width="240" height="240" alt="" aria-hidden="true" decoding="async" />
+                </a>
+              </li>
+              <li>
+                <a class="contact-social-icon" href="https://wa.me/919302298310" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +91 9302298310 (opens in a new tab)" title="WhatsApp">
+                  <img src="assets/3d-whatsapp.webp" width="240" height="240" alt="" aria-hidden="true" decoding="async" />
+                </a>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Response Time -->
+          <article class="contact-card contact-response-card">
+            <h3 class="contact-mini-heading">Response Time</h3>
+            <div class="contact-info-tile">
+              <span class="contact-icon-well" aria-hidden="true">
+                <img src="assets/3d-chat.webp" width="240" height="240" alt="" decoding="async" />
+              </span>
+              <span class="contact-tile-text">
+                <span class="contact-tile-title">Replies within 24 hours</span>
+                <span class="contact-tile-sub">I read and reply to every email personally.</span>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Column: Send a Message Form -->
+        <article class="contact-card contact-form-card">
+          <h3 class="contact-form-heading">
+            <span>Send a Message</span>
+            <img src="assets/3d-memo.webp" width="240" height="240" alt="" aria-hidden="true" decoding="async" />
+          </h3>
+
+          <div class="contact-inquiry-row" role="group" aria-label="Inquiry type">
+            <span class="contact-inquiry-label">Inquiry type:</span>
+            <button class="contact-type-pill" type="button" data-topic="Full-time role" aria-pressed="true">Full-time role</button>
+            <button class="contact-type-pill" type="button" data-topic="Internship" aria-pressed="false">Internship</button>
+            <button class="contact-type-pill" type="button" data-topic="Project" aria-pressed="false">Project</button>
+            <button class="contact-type-pill" type="button" data-topic="Just saying hi" aria-pressed="false">
+              <span>Just saying hi</span>
+              <img src="assets/3d-wave.webp" width="240" height="240" alt="" aria-hidden="true" decoding="async" />
+            </button>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="contact-field">
+              <label for="contact-name">Your Name</label>
+              <input id="contact-name" class="contact-input" type="text" name="name" autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="contact-field">
+              <label for="contact-email">Your Email</label>
+              <input id="contact-email" class="contact-input" type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+            </div>
+            <div class="contact-field">
+              <label for="contact-subject">Subject / Topic</label>
+              <input id="contact-subject" class="contact-input" type="text" name="subject" placeholder="What's this about?" />
+            </div>
+            <div class="contact-field contact-field--grow">
+              <label for="contact-message">Your Message</label>
+              <textarea id="contact-message" class="contact-textarea" name="message" rows="4" placeholder="Tell me about your project, idea, or role..."></textarea>
+            </div>
+            <button class="contact-submit" type="submit">
+              <span>Send Message</span>
+              <img src="assets/rocket.webp" width="512" height="512" alt="" aria-hidden="true" decoding="async" />
+            </button>
+            <p id="contact-feedback" class="contact-note" role="status" aria-live="polite">
+              Opens your email app with this drafted for sushilpatel5113@gmail.com.
+            </p>
+          </form>
+        </article>
+      </div>
+
+      <footer class="site-footer">
+        <p>Sushil Patel · Based in Bilaspur, CG, India · <a href="#">Back to top ↑</a> · © 2026</p>
+      </footer>
     </section>
   </main>
 
@@ -2212,7 +2776,7 @@
           stack: ['React', 'TypeScript', 'Express.js', 'Firebase', 'Gemini AI'],
           repoUrl: 'https://github.com/sushil930/AI-Career-Forge',
           liveUrl: 'https://ai-career-forge.vercel.app',
-          image: 'assets/plate-ai-career-forge.svg',
+          image: 'assets/plate-ai-career-forge.webp',
           imageAlt: 'AI Career Forge resume parsing, Gemini match score gauge, and cover letter pipeline diagram',
           summary:
             'A full-stack career toolkit that parses PDF/DOCX resumes, runs AI-powered feedback and scoring with Google Generative AI, builds polished resumes, matches candidates against job descriptions, and generates tailored cover letters.',
@@ -2236,7 +2800,7 @@
           role: 'ML & Backend Engineer',
           stack: ['FastAPI', 'InsightFace', 'ONNX Runtime', 'OpenCV', 'Gradio'],
           repoUrl: 'https://github.com/sushil930/Vision-Based-Automated-Attendance-System',
-          image: 'assets/plate-vision-attend.webp',
+          image: 'assets/plate-vision-attend.webp?v=2',
           imageAlt: 'Monochrome sculptural profile inside matte viewfinder frame with five vermilion landmark calibration dots',
           summary:
             'Real-time multi-face detection and identity verification system built for CPU-constrained environments using InsightFace (buffalo_l), SCRFD, and ArcFace embeddings.',
@@ -2261,7 +2825,7 @@
           stack: ['React', 'TypeScript', 'Vite', 'Tailwind v4', 'SVG Animation'],
           repoUrl: 'https://github.com/sushil930/Neural-Network-simulators',
           liveUrl: 'https://neural-network-simulators.vercel.app',
-          image: 'assets/plate-neural-net.svg',
+          image: 'assets/plate-neural-net.webp',
           imageAlt: 'Interactive neural network topology diagram highlighting forward and backward propagation paths',
           summary:
             'An interactive feedforward neural network simulator built with React, Vite, TypeScript, Tailwind CSS v4, and animated SVG edges. Configure hidden layers, tune weights inline, and step through every training phase with live activations and gradients.',
@@ -2285,7 +2849,7 @@
           role: 'Creator & Systems Engineer',
           stack: ['Rust', 'GTK4', 'libmpv', 'OpenGL / GLArea', 'Linux Packaging'],
           repoUrl: 'https://github.com/sushil930/susi',
-          image: 'assets/plate-susi.webp',
+          image: 'assets/plate-susi-v2.webp',
           imageAlt: 'susi native GTK4 desktop media player frame with floating dark translucent control dock',
           summary:
             'Lightweight, dark-themed GTK4 desktop video player for Linux powered by libmpv and OpenGL (GLArea). Ships prebuilt .deb, .rpm, .pkg.tar.zst, and universal tarball packages in GitHub Releases (v1.0.0).',
@@ -2310,7 +2874,7 @@
           stack: ['React', 'TypeScript', 'Django REST', 'scikit-learn', 'Gemini / Groq'],
           repoUrl: 'https://github.com/sushil930/AI_Document_Risk_Classifier',
           liveUrl: 'https://ai-document-risk-classifier.vercel.app',
-          image: 'assets/plate-docuguard.svg',
+          image: 'assets/plate-docuguard.webp',
           imageAlt: 'DocuGuard AI document triage flow from PDF/DOCX extraction to TF-IDF risk priority and IndexedDB storage',
           summary:
             'A browser-local document triage and review application accepting PDF, DOCX, and TXT uploads. Extracts text and runs a local scikit-learn TF-IDF classifier via Django, then stores file copies, reports, and review decisions exclusively in browser IndexedDB.',
@@ -2335,7 +2899,7 @@
           stack: ['Next.js 16', 'React 19', 'TypeScript', 'Firebase', 'Gemini Vision'],
           repoUrl: 'https://github.com/sushil930/resoursehub',
           liveUrl: 'https://resoursehub.vercel.app',
-          image: 'assets/plate-resoursehub.svg',
+          image: 'assets/plate-resoursehub.webp',
           imageAlt: 'GGV PYQ Hub catalog interface with KaTeX math rendering, Gemini Vision extraction, and PDF export',
           summary:
             'Previous Year Question Papers portal for Guru Ghasidas Vishwavidyalaya (GGV) enabling students to browse, search, filter, bookmark, and export End Semester and Class Test papers with verbatim LaTeX math and Mermaid diagrams.',
@@ -2359,7 +2923,7 @@
           role: 'Creator & Systems Engineer',
           stack: ['Rust', 'Iced v0.13', 'SQLite', 'rusqlite', 'Lucide Icons'],
           repoUrl: 'https://github.com/sushil930/HabitFlow-RustProject',
-          image: 'assets/plate-habitflow.svg',
+          image: 'assets/plate-habitflow.webp',
           imageAlt: 'Habit Flow Rust desktop UI showing Today checklist, 7-day completion matrix, and offline SQLite storage',
           summary:
             'A calm, distraction-free, 100% offline desktop habit tracker built in Rust with the Iced GUI framework and embedded SQLite storage—no accounts, no cloud sync, and no tracking.',
@@ -2383,7 +2947,7 @@
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       let showAll = false;
-      let visibleProjects = PROJECTS.slice(0, 3);
+      let visibleProjects = PROJECTS.slice(0, 6);
       let activeIndex = 0;
       let lastTrigger = null;
 
@@ -2418,7 +2982,7 @@
 
       function renderGrid() {
         grid.innerHTML = '';
-        visibleProjects = showAll ? [...PROJECTS] : PROJECTS.slice(0, 3);
+        visibleProjects = showAll ? [...PROJECTS] : PROJECTS.slice(0, 6);
 
         visibleProjects.forEach((project, idx) => {
           const card = el('article', 'project-card');
@@ -2469,7 +3033,7 @@
 
         toggleBtn.setAttribute('aria-expanded', String(showAll));
         toggleBtn.innerHTML = showAll
-          ? '<span>Show Featured (3)</span><span aria-hidden="true">↑</span>'
+          ? '<span>Show Featured (6)</span><span aria-hidden="true">↑</span>'
           : '<span>View All Projects (7)</span><span aria-hidden="true">↗</span>';
 
         observeCards();
@@ -2605,6 +3169,115 @@
           );
           avatarObserver.observe(avatarVideo);
         }
+      }
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailSub = document.getElementById('copy-email-sub');
+      if (copyEmailBtn && copyEmailSub) {
+        const emailAddr = 'sushilpatel5113@gmail.com';
+        let copyTimer = null;
+
+        copyEmailBtn.addEventListener('click', () => {
+          const onCopied = () => {
+            copyEmailBtn.classList.add('is-copied');
+            copyEmailSub.textContent = 'Copied to clipboard ✓';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyEmailBtn.classList.remove('is-copied');
+              copyEmailSub.textContent = 'Copy email ↗';
+            }, 2200);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailAddr).then(onCopied).catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = emailAddr;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); onCopied(); } catch (_) {}
+              document.body.removeChild(ta);
+            });
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = emailAddr;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); onCopied(); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      const localTimeEl = document.getElementById('contact-local-time');
+      if (localTimeEl) {
+        const updateIST = () => {
+          try {
+            const fmt = new Intl.DateTimeFormat('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            });
+            localTimeEl.textContent = 'Local Time: ' + fmt.format(new Date()) + ' (GMT +5:30)';
+          } catch (_) {
+            localTimeEl.textContent = 'Local Time: GMT +5:30';
+          }
+        };
+        updateIST();
+        setInterval(updateIST, 60000);
+      }
+
+      let selectedTopic = 'Full-time role';
+      const typePills = Array.from(document.querySelectorAll('.contact-type-pill'));
+      typePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectedTopic = pill.dataset.topic || 'Full-time role';
+          typePills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+        });
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        const nameInput = document.getElementById('contact-name');
+        const emailInput = document.getElementById('contact-email');
+        const subjectInput = document.getElementById('contact-subject');
+        const msgInput = document.getElementById('contact-message');
+        const feedback = document.getElementById('contact-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const replyEmail = emailInput.value.trim();
+          const customSubject = subjectInput.value.trim();
+          const message = msgInput.value.trim();
+
+          if (!message) {
+            feedback.textContent = 'Write a short message first.';
+            feedback.className = 'contact-note is-error';
+            msgInput.focus();
+            return;
+          }
+
+          const baseSubject = customSubject || (name ? selectedTopic + ' — from ' + name : selectedTopic);
+          const subject = encodeURIComponent(baseSubject);
+          const lines = [message];
+          if (name || replyEmail || selectedTopic) {
+            lines.push('');
+            lines.push('Inquiry: ' + selectedTopic);
+            if (name) lines.push('Name: ' + name);
+            if (replyEmail) lines.push('Reply to: ' + replyEmail);
+          }
+          const body = encodeURIComponent(lines.join('\n'));
+          feedback.textContent = 'Opened in your email app.';
+          feedback.className = 'contact-note is-ok';
+          window.location.href = 'mailto:sushilpatel5113@gmail.com?subject=' + subject + '&body=' + body;
+        });
       }
 
       renderGrid();
