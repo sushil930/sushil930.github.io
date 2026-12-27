@@ -1024,6 +1024,143 @@
       outline-offset: 2px;
     }
 
+    /* ==============================
+       Tech Stack Section
+       ============================== */
+    .tech {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(3.5rem, 7vh, 5.5rem) clamp(1.25rem, 4vw, 2.5rem);
+      text-align: center;
+    }
+
+    .tech-header {
+      max-width: 72ch;
+      margin: 0 auto clamp(2.6rem, 5.5vh, 4rem);
+    }
+
+    .tech-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 390;
+      font-variation-settings: "SOFT" 75, "WONK" 0;
+      font-size: clamp(1.85rem, 3.8vw, 3.25rem);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .tech-title-line {
+      display: block;
+    }
+
+    .tech-title-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.96em;
+      height: 0.96em;
+      margin-inline: 0.06em;
+      vertical-align: middle;
+      transform: translateY(-0.08em);
+    }
+
+    .tech-title-icon--tools {
+      margin-right: 0;
+    }
+
+    .tech-title-icon--sparkles {
+      width: 0.88em;
+      height: 0.88em;
+      margin-left: 0.02em;
+    }
+
+    .tech-title-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tech-subtitle {
+      margin: clamp(0.95rem, 1.9vh, 1.35rem) auto 0;
+      max-width: min(90vw, 80ch);
+      font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+      line-height: 1.58;
+      letter-spacing: var(--tracking-body);
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    /* Centered 7 · 7 · 7 · 6 matte-3D icon field */
+    .tech-grid {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      gap: clamp(1.4rem, 3.2vh, 2.5rem) clamp(1.4rem, 3.3vw, 2.85rem);
+    }
+
+    .tech-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(54px, 6.2vw, 80px);
+      height: clamp(54px, 6.2vw, 80px);
+      border-radius: 18px;
+      cursor: default;
+      transition: transform 0.28s var(--ease-out);
+    }
+
+    .tech-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tech-item:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+    }
+
+    /* Quiet tooltip revealed only on hover or keyboard focus */
+    .tech-tip {
+      position: absolute;
+      top: calc(100% + 0.4rem);
+      left: 50%;
+      transform: translate(-50%, 4px);
+      padding: 0.24rem 0.58rem;
+      border-radius: 999px;
+      background-color: var(--cta-bg);
+      color: var(--cta-ink);
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.22s var(--ease-out);
+      z-index: 4;
+    }
+
+    .tech-item:focus-visible .tech-tip {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .pill:hover {
         transform: translateY(-0.1em) scale(1.045);
@@ -1056,6 +1193,19 @@
       .cta:hover .cta-arrow {
         transform: translate(2px, -2px);
         opacity: 1;
+      }
+
+      .tech-item:hover {
+        transform: translateY(-6px) scale(1.09);
+      }
+
+      .tech-item:hover .tech-tip {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .tech-title-icon img {
+        filter: drop-shadow(0 6px 10px rgba(17, 17, 16, 0.14));
       }
 
       .title-icon:hover img {
@@ -1145,6 +1295,25 @@
 
       .project-card {
         box-shadow: 0 4px 12px -6px rgba(17, 17, 16, 0.14);
+      }
+
+      .tech {
+        padding-block: 3.5rem;
+      }
+
+      .tech-title {
+        font-size: clamp(1.55rem, 6.8vw, 2.35rem);
+        line-height: 1.26;
+      }
+
+      .tech-grid {
+        max-width: 340px;
+        gap: 1.25rem 1.25rem;
+      }
+
+      .tech-item {
+        width: 58px;
+        height: 58px;
       }
     }
 
@@ -1299,6 +1468,8 @@
       .cta,
       .cta-arrow,
       .title-icon img,
+      .tech-item,
+      .tech-tip,
       .project-card,
       .project-plate img,
       .card-cta-pill,
@@ -1380,6 +1551,60 @@
           <span aria-hidden="true">↗</span>
         </button>
       </div>
+    </section>
+
+    <section id="tech-stack" class="tech" aria-labelledby="tech-heading">
+      <header class="tech-header">
+        <h2 id="tech-heading" class="tech-title">
+          <span class="tech-title-line">
+            Tools &amp; Technologies <span class="title-icon-tail"><span class="tech-title-icon tech-title-icon--tools" aria-hidden="true"><img src="assets/tech/tools.webp" width="192" height="192" alt="" decoding="async" /></span><span>,</span></span>
+          </span>
+          <span class="tech-title-line">
+            I <em class="muted-italic">build</em> with every day <span class="tech-title-icon" aria-hidden="true"><img src="assets/3d-laptop.webp" width="360" height="360" alt="" decoding="async" /></span><span class="tech-title-icon tech-title-icon--sparkles" aria-hidden="true"><img src="assets/tech/sparkles.webp" width="192" height="192" alt="" decoding="async" /></span>
+          </span>
+        </h2>
+        <p class="tech-subtitle">
+          A curated stack of languages, frameworks, and developer tools used to craft<br class="tagline-break" />
+          intelligent, high-performance applications.
+        </p>
+      </header>
+
+      <ul class="tech-grid" aria-label="Technologies and tools">
+        <!-- Row 1: Frontend & Core Web (7) -->
+        <li class="tech-item" tabindex="0" aria-label="React"><img src="assets/tech/react.webp" width="192" height="192" alt="React" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">React</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Next.js"><img src="assets/tech/nextjs.webp" width="192" height="192" alt="Next.js" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Next.js</span></li>
+        <li class="tech-item" tabindex="0" aria-label="TypeScript"><img src="assets/tech/typescript.webp" width="192" height="192" alt="TypeScript" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">TypeScript</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Tailwind CSS"><img src="assets/tech/tailwind.webp" width="192" height="192" alt="Tailwind CSS" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Tailwind CSS</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Three.js"><img src="assets/tech/threejs.webp" width="192" height="192" alt="Three.js" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Three.js</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Vite"><img src="assets/tech/vite.webp" width="192" height="192" alt="Vite" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Vite</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Node.js"><img src="assets/tech/nodejs.webp" width="192" height="192" alt="Node.js" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Node.js</span></li>
+
+        <!-- Row 2: Python, Backend, ML & SQL (7) -->
+        <li class="tech-item" tabindex="0" aria-label="Python"><img src="assets/tech/python.webp" width="192" height="192" alt="Python" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Python</span></li>
+        <li class="tech-item" tabindex="0" aria-label="FastAPI"><img src="assets/tech/fastapi.webp" width="192" height="192" alt="FastAPI" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">FastAPI</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Django"><img src="assets/tech/django.webp" width="192" height="192" alt="Django" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Django</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Flask"><img src="assets/tech/flask.webp" width="192" height="192" alt="Flask" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Flask</span></li>
+        <li class="tech-item" tabindex="0" aria-label="TensorFlow"><img src="assets/tech/tensorflow.webp" width="192" height="192" alt="TensorFlow" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">TensorFlow</span></li>
+        <li class="tech-item" tabindex="0" aria-label="OpenCV"><img src="assets/tech/opencv.webp" width="192" height="192" alt="OpenCV" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">OpenCV</span></li>
+        <li class="tech-item" tabindex="0" aria-label="PostgreSQL"><img src="assets/tech/postgresql.webp" width="192" height="192" alt="PostgreSQL" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">PostgreSQL</span></li>
+
+        <!-- Row 3: Data, Systems & AI (7) -->
+        <li class="tech-item" tabindex="0" aria-label="MongoDB"><img src="assets/tech/mongodb.webp" width="192" height="192" alt="MongoDB" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">MongoDB</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Supabase"><img src="assets/tech/supabase.webp" width="192" height="192" alt="Supabase" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Supabase</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Firebase"><img src="assets/tech/firebase.webp" width="192" height="192" alt="Firebase" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Firebase</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Git"><img src="assets/tech/git.webp" width="192" height="192" alt="Git" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Git</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Rust"><img src="assets/tech/rust.webp" width="192" height="192" alt="Rust" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Rust</span></li>
+        <li class="tech-item" tabindex="0" aria-label="OpenAI"><img src="assets/tech/openai.webp" width="192" height="192" alt="OpenAI" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">OpenAI</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Gemini"><img src="assets/tech/gemini.webp" width="192" height="192" alt="Gemini" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Gemini</span></li>
+
+        <!-- Row 4: Research & Cloud (6) -->
+        <li class="tech-item" tabindex="0" aria-label="Kaggle"><img src="assets/tech/kaggle.webp" width="192" height="192" alt="Kaggle" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Kaggle</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Google Colab"><img src="assets/tech/colab.webp" width="192" height="192" alt="Google Colab" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Google Colab</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Google Cloud"><img src="assets/tech/gcloud.webp" width="192" height="192" alt="Google Cloud" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Google Cloud</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Vercel"><img src="assets/tech/vercel.webp" width="192" height="192" alt="Vercel" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Vercel</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Netlify"><img src="assets/tech/netlify.webp" width="192" height="192" alt="Netlify" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Netlify</span></li>
+        <li class="tech-item" tabindex="0" aria-label="Cloudflare"><img src="assets/tech/cloudflare.webp" width="192" height="192" alt="Cloudflare" loading="eager" decoding="async" /><span class="tech-tip" aria-hidden="true">Cloudflare</span></li>
+      </ul>
     </section>
   </main>
 
